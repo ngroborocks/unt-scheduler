@@ -2,8 +2,6 @@
 // Based on TAMS Class of 2027 Summer/Fall 2026 Registration Instructions
 // Validates a full schedule (map of groupId→section) against all TAMS rules.
 
-import { DAY_TO_KEY, fmtTime } from './courseData.js';
-
 // ─── VALIDATE SCHEDULE ────────────────────────────────────────────────────────
 // Returns array of { severity: 'error'|'warn', rule, message }
 export function validateTAMS(groups, selected) {
@@ -161,102 +159,4 @@ export function validateTAMS(groups, selected) {
   }
 
   return violations;
-}
-
-// ─── GENERATE ALL VALID PERMUTATIONS ─────────────────────────────────────────
-// Returns sorted array of schedules (each = map of groupId→sectionId)
-// Sorted by: 1) no violations, 2) avg RMP score, 3) preferred prefs
-export function generatePermutations(groups, eliminated, constraints, rmpScores, maxResults = 50) {
-  const { noEarly = false, noLate = false, preferRMP = true, freeDays = false, minDays = false } = constraints;
-
-  // Build filtered option lists per group
-  const groupOptions = groups.map(g => {
-    let opts = [];
-    g.courses.forEach(c => {
-      (c.sections || []).forEach(s => {
-        if (!eliminated[s.id]) opts.push({ ...s, groupId: g.groupId, courseKey: c.key, credits: c.credits });
-      });
-    });
-    // Apply hard constraint filters
-    opts = opts.filter(s => {
-      const hasMeetings = (s.meetings||[]).some(m => m.days?.length > 0);
-      if (!hasMeetings) return true;
-      for (const m of s.meetings||[]) {
-        if (!m.days?.length) continue;
-        if (noEarly && m.startH < 9) return false;
-        if (noLate  && m.endH   >= 18) return false;
-        if (freeDays) {
-          const keys = m.days.map(d => DAY_TO_KEY[d]).filter(Boolean);
-          if (!keys.every(k => ['M','W','F'].includes(k)) && !keys.every(k => ['T','R'].includes(k))) return false;
-        }
-      }
-      return true;
-    });
-    return { groupId: g.groupId, options: opts };
-  });
-
-  function sectionScore(s) {
-    let score = 0;
-    const rmp = rmpScores[s.instructor];
-    if (preferRMP && rmp?.rating) score += rmp.rating * 10;
-    if (minDays) {
-      const days = new Set((s.meetings||[]).flatMap(m => m.days||[]));
-      score -= days.size * 3;
-    }
-    if (s.tamsDesignated) score += 5; // bonus for TAMS-designated sections
-    return score;
-  }
-
-  const results = [];
-  let attempts = 0;
-
-  function bt(idx, chosen) {
-    if (attempts++ > 20000 || results.length >= maxResults * 3) return;
-    if (idx === groupOptions.length) {
-      // Build a schedule map
-      const schedule = {};
-      chosen.forEach(s => { schedule[s.groupId] = s.id; });
-      results.push({ schedule, score: chosen.reduce((s, x) => s + sectionScore(x), 0), sections: [...chosen] });
-      return;
-    }
-    const g = groupOptions[idx];
-    if (!g.options.length) { bt(idx + 1, chosen); return; }
-
-    // Sort options by score for greedy ordering
-    const sorted = [...g.options].sort((a, b) => sectionScore(b) - sectionScore(a));
-
-    for (const s of sorted) {
-      if (!checkNoClash(s, chosen)) continue;
-      bt(idx + 1, [...chosen, s]);
-    }
-  }
-
-  bt(0, []);
-
-  // Deduplicate and sort by score descending
-  const seen = new Set();
-  const unique = results.filter(r => {
-    const key = Object.entries(r.schedule).sort().map(([g,s])=>`${g}:${s}`).join('|');
-    if (seen.has(key)) return false;
-    seen.add(key); return true;
-  });
-
-  return unique.sort((a, b) => b.score - a.score).slice(0, maxResults);
-}
-
-function checkNoClash(sec, chosen) {
-  for (const c of chosen) {
-    for (const sm of sec.meetings || []) {
-      if (!sm.days?.length) continue;
-      for (const cm of c.meetings || []) {
-        if (!cm.days?.length) continue;
-        const dayOverlap = sm.days.some(d => cm.days.includes(d));
-        if (!dayOverlap) continue;
-        const s1 = sm.startH*60+sm.startM, e1 = sm.endH*60+sm.endM;
-        const s2 = cm.startH*60+cm.startM, e2 = cm.endH*60+cm.endM;
-        if (s1 < e2 && e1 > s2) return false;
-      }
-    }
-  }
-  return true;
 }

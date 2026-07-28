@@ -1,6 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
-import { DAY_TO_KEY } from './courseData.js';
-import { generatePermutations } from './tamsRules.js';
+import { generateSchedules } from './scheduleSearch.js';
 
 const LS_KEY = 'unt_sched_v4';
 
@@ -15,15 +14,19 @@ export function useScheduler() {
   const [selected,  setSelected] = useState({});
   const [colorMap,  setColorMap] = useState({});
 
-  // Permutation browser state
-  const [permutations, setPermutations] = useState([]);
-  const [permIdx,      setPermIdx]      = useState(0);
+  // Generated-schedule browser state
+  const [schedules,   setSchedules]   = useState([]);
+  const [scheduleIdx, setScheduleIdx] = useState(0);
+  const [searchStats, setSearchStats] = useState(null);
 
   useEffect(() => {
     const s = load();
     if (s) { setGroups(s.groups||[]); setElim(s.eliminated||{}); setSelected(s.selected||{}); setColorMap(s.colorMap||{}); }
   }, []);
   useEffect(() => { save({ groups, eliminated, selected, colorMap }); }, [groups, eliminated, selected, colorMap]);
+
+  // Any change to the course list or eliminations invalidates generated results.
+  const dropResults = useCallback(() => { setSchedules([]); setScheduleIdx(0); setSearchStats(null); }, []);
 
   const addGroup = useCallback((courseObjects) => {
     let added = false;
@@ -35,20 +38,26 @@ export function useScheduler() {
       added = true;
       return [...prev, { groupId:gid, courses:courseObjects }];
     });
+    if (added) dropResults();
     return added;
-  }, []);
+  }, [dropResults]);
 
   const removeGroup = useCallback((gid) => {
     setGroups(p=>p.filter(g=>g.groupId!==gid));
     setSelected(p=>{ const n={...p}; delete n[gid]; return n; });
-    setPermutations([]);
-  }, []);
+    dropResults();
+  }, [dropResults]);
 
   const eliminateSection  = useCallback((sid) => {
     setElim(p=>({...p,[sid]:true}));
     setSelected(p=>{ const n={...p}; for(const[g,s] of Object.entries(n))if(s===sid)delete n[g]; return n; });
-  }, []);
-  const restoreSection = useCallback((sid) => { setElim(p=>{ const n={...p}; delete n[sid]; return n; }); }, []);
+    dropResults();
+  }, [dropResults]);
+
+  const restoreSection = useCallback((sid) => {
+    setElim(p=>{ const n={...p}; delete n[sid]; return n; });
+    dropResults();
+  }, [dropResults]);
 
   const selectSection = useCallback((gid, sid, allGroups) => {
     const g = allGroups.find(x=>x.groupId===gid); if(!g) return {ok:false,error:'Group not found'};
@@ -59,57 +68,60 @@ export function useScheduler() {
     const clash = checkClash(gid, sec, selected, allGroups);
     if(clash) return {ok:false,error:`Time clash with ${clash}`};
     setSelected(p=>({...p,[gid]:sid}));
-    setPermutations([]);
     return {ok:true};
   }, [eliminated, selected]);
 
   const deselectSection = useCallback((gid) => {
     setSelected(p=>{ const n={...p}; delete n[gid]; return n; });
-    setPermutations([]);
   }, []);
 
-  const clearSchedule = useCallback(() => { setSelected({}); setPermutations([]); }, []);
+  const clearSchedule = useCallback(() => { setSelected({}); dropResults(); }, [dropResults]);
 
-  // Apply a permutation by index
-  const applyPermutation = useCallback((idx, perms) => {
-    const list = perms ?? permutations;
-    if (!list.length) return;
-    const clamped = Math.max(0, Math.min(list.length - 1, idx));
-    setPermIdx(clamped);
-    setSelected(list[clamped].schedule);
-  }, [permutations]);
+  // Leave the generated-schedule browser but keep whatever is on the calendar.
+  const exitBrowsing = useCallback(() => { setSchedules([]); setScheduleIdx(0); }, []);
 
-  const runPermutations = useCallback((constraints, rmpScores) => {
-    const perms = generatePermutations(groups, eliminated, constraints, rmpScores, 100);
-    setPermutations(perms);
-    setPermIdx(0);
-    if (perms.length) setSelected(perms[0].schedule);
-    return perms.length;
+  const applySchedule = useCallback((idx, list) => {
+    const all = list ?? schedules;
+    if (!all.length) return;
+    const clamped = Math.max(0, Math.min(all.length - 1, idx));
+    setScheduleIdx(clamped);
+    setSelected(all[clamped].schedule);
+  }, [schedules]);
+
+  const runSearch = useCallback((prefs, rmpScores) => {
+    const { schedules: found, stats } = generateSchedules(groups, eliminated, prefs, rmpScores, 100);
+    setSchedules(found);
+    setScheduleIdx(0);
+    setSearchStats(stats);
+    if (found.length) setSelected(found[0].schedule);
+    return { count: found.length, stats };
   }, [groups, eliminated]);
 
-  const nextPerm = useCallback(() => {
-    if (!permutations.length) return;
-    const next = (permIdx + 1) % permutations.length;
-    applyPermutation(next, permutations);
-  }, [permIdx, permutations, applyPermutation]);
+  const nextSchedule = useCallback(() => {
+    if (!schedules.length) return;
+    applySchedule((scheduleIdx + 1) % schedules.length, schedules);
+  }, [scheduleIdx, schedules, applySchedule]);
 
-  const prevPerm = useCallback(() => {
-    if (!permutations.length) return;
-    const prev = (permIdx - 1 + permutations.length) % permutations.length;
-    applyPermutation(prev, permutations);
-  }, [permIdx, permutations, applyPermutation]);
+  const prevSchedule = useCallback(() => {
+    if (!schedules.length) return;
+    applySchedule((scheduleIdx - 1 + schedules.length) % schedules.length, schedules);
+  }, [scheduleIdx, schedules, applySchedule]);
 
-  const totalCredits = Object.entries(selected).reduce((sum, [gid]) => {
-    const g = groups.find(x=>x.groupId===gid);
-    return sum + (g?.courses[0]?.credits || 0);
+  // Credit total must come from the course the selected section belongs to —
+  // in an alternates group (HIST 2610 / HIST 2620) they can differ.
+  const totalCredits = Object.entries(selected).reduce((sum, [gid, sid]) => {
+    const g = groups.find(x => x.groupId === gid);
+    if (!g) return sum;
+    const course = g.courses.find(c => c.sections?.some(s => s.id === sid)) || g.courses[0];
+    return sum + (course?.credits || 0);
   }, 0);
 
   return {
     groups, eliminated, selected, colorMap, totalCredits,
-    permutations, permIdx,
+    schedules, scheduleIdx, searchStats,
     addGroup, removeGroup, eliminateSection, restoreSection,
-    selectSection, deselectSection, clearSchedule,
-    runPermutations, nextPerm, prevPerm, applyPermutation,
+    selectSection, deselectSection, clearSchedule, exitBrowsing,
+    runSearch, nextSchedule, prevSchedule, applySchedule,
   };
 }
 

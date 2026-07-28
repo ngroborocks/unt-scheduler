@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const axios = require('axios');
+const { lookupProfessor, lookupMany, selfTest, SCHOOL_ID } = require('./rmp.js');
 
 const app = express();
 app.use(cors());
@@ -74,95 +75,25 @@ app.get('/api/sections', async (req, res) => {
 });
 
 // ─── RMP PROXY ───────────────────────────────────────────────────────────────
-// Names come in as "First Last" (e.g. "Stephanie Liu", "Paul Marshall")
-// UNT Denton RMP School ID = School-1172, base64 encoded
-const UNT_RMP_ID = 'U2Nob29sLTExNzI=';
-
+// All the matching, caching and rate limiting lives in rmp.js.
 app.get('/api/rmp', async (req, res) => {
   const name = (req.query.name || '').trim();
-  if (!name || ['Staff','None','TBA','TAMS Staff'].includes(name))
-    return res.json({ rmp: null });
+  res.json({ rmp: await lookupProfessor(name) });
+});
 
+// Batch lookup — the frontend coalesces a whole course's instructors into one
+// call instead of firing a request per section.
+app.post('/api/rmp/batch', async (req, res) => {
+  const names = Array.isArray(req.body?.names) ? req.body.names.slice(0, 120) : [];
+  res.json({ results: await lookupMany(names) });
+});
+
+// Tells you immediately whether RMP changed its schema or school IDs again.
+app.get('/api/rmp/health', async (_, res) => {
   try {
-    const gql = `
-      query TeacherSearchQuery($text: String!, $schoolID: ID) {
-        newSearch {
-          teachers(query: $text, schoolID: $schoolID, first: 8) {
-            edges {
-              node {
-                id
-                firstName
-                lastName
-                avgRating
-                numRatings
-                wouldTakeAgainPercent
-                avgDifficulty
-                department
-              }
-            }
-          }
-        }
-      }
-    `;
-
-    const r = await axios.post(
-      'https://www.ratemyprofessors.com/graphql',
-      { query: gql, variables: { text: name, schoolID: UNT_RMP_ID } },
-      {
-        headers: {
-          'Content-Type': 'application/json',
-          // RMP requires this auth header
-          'Authorization': 'Basic dGVzdDp0ZXN0',
-          'Referer': 'https://www.ratemyprofessors.com/',
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120',
-          'X-Requested-With': 'XMLHttpRequest',
-        },
-        timeout: 10000,
-      }
-    );
-
-    const edges = r.data?.data?.newSearch?.teachers?.edges || [];
-    if (!edges.length) return res.json({ rmp: null });
-
-    // Name is "First Last" — try to match by last name, then full name
-    const parts    = name.toLowerCase().split(/\s+/);
-    const lastName = parts[parts.length - 1];
-    const firstName = parts[0];
-
-    // Score each result for best match
-    let best = null, bestScore = -1;
-    for (const { node: t } of edges) {
-      const tFirst = t.firstName.toLowerCase();
-      const tLast  = t.lastName.toLowerCase();
-      let score = 0;
-      if (tLast.includes(lastName))   score += 3;
-      if (tFirst.includes(firstName)) score += 2;
-      if (score > bestScore) { bestScore = score; best = t; }
-    }
-
-    if (!best || bestScore < 2) return res.json({ rmp: null }); // no confident match
-
-    // Decode base64 teacher ID to get numeric ID for URL
-    let profId = '';
-    try {
-      const decoded = Buffer.from(best.id, 'base64').toString(); // "Teacher-NNNN"
-      profId = decoded.replace('Teacher-', '');
-    } catch {}
-
-    return res.json({
-      rmp: {
-        rating:         best.avgRating,
-        count:          best.numRatings,
-        difficulty:     best.avgDifficulty,
-        wouldTakeAgain: best.wouldTakeAgainPercent,
-        department:     best.department,
-        url: profId ? `https://www.ratemyprofessors.com/professor/${profId}` : null,
-      },
-    });
-
+    res.json(await selfTest());
   } catch (e) {
-    console.error('[rmp] error for', name, e.message);
-    res.json({ rmp: null });
+    res.status(502).json({ ok: false, schoolId: SCHOOL_ID, error: e.message });
   }
 });
 
@@ -170,7 +101,7 @@ app.get('/api/rmp', async (req, res) => {
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`\n🦅  UNT Scheduler API  →  http://localhost:${PORT}`);
-  console.log(`    RMP school:  UNT Denton (ID 1172)`);
+  console.log(`    RMP school:  UNT Denton (${Buffer.from(SCHOOL_ID, 'base64').toString()})`);
   console.log(`    PeopleSoft:  STRM ${PS_STRM}`);
   console.log(`    Auth cookie: ${PS_COOKIE ? '✓ set' : 'not set'}\n`);
 });

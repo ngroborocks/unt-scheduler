@@ -1,12 +1,20 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { fetchSectionsForCourse, fetchRMP } from './api.js';
-import { searchCourses, DAY_TO_KEY, fmtTime } from './courseData.js';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { fetchSectionsForCourse, fetchRMP, rmpUnavailable } from './api.js';
+import { searchCourses, lookupCourse, fmtTime, instructorsForCourse } from './courseSearch.js';
+import { ensureCatalog, prefetchSubject, catalogMeta } from './catalog.js';
 import { useScheduler } from './useScheduler.js';
+import { useTheme } from './useTheme.js';
 import { validateTAMS } from './tamsRules.js';
+import { DEFAULT_PREFS } from './scheduleSearch.js';
+import { CookieModal } from './CookieModal.jsx';
 
 const DAY_LABELS = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
+const DAY_TO_LETTER = { Monday:'M', Tuesday:'T', Wednesday:'W', Thursday:'R', Friday:'F' };
 const HOURS = Array.from({ length: 14 }, (_, i) => i + 7);
-const CAL_H = 48, HDR_H = 28;
+const CAL_H = 46, HDR_H = 26;
+
+// Course block fills. Deep, desaturated hues that hold white text in both
+// themes and sit alongside the green without fighting it.
 const COLORS = ['#1B6B3A','#1A5C7A','#6B3A1B','#5C1A6B','#1B4A6B','#6B5C1A','#1A6B5C','#6B1A3A','#3A6B1B','#6B1A5C'];
 
 function fmtHour(h) { return `${h>12?h-12:h}${h>=12?'PM':'AM'}`; }
@@ -15,863 +23,963 @@ function parseCourseCode(raw) {
   const m = c.match(/^([A-Z]+)\s*(\d+[A-Z]?)$/);
   return m ? { subject:m[1], course:m[2], key:`${m[1]} ${m[2]}` } : null;
 }
-
-// ─── SMALL COMPONENTS ────────────────────────────────────────────────────────
-function Spinner({ size=13 }) {
-  return <div style={{width:size,height:size,border:'2px solid #222',borderTopColor:'#00853E',borderRadius:'50%',animation:'spin .6s linear infinite',display:'inline-block',flexShrink:0}}/>;
+function sectionTimes(sec) {
+  const lines = (sec.meetings||[]).filter(m=>m.days?.length).map(m=>{
+    const days = m.days.map(d=>DAY_TO_LETTER[d]||d[0]).join('');
+    const comp = m.component&&m.component!=='Lecture'?` ${m.component}`:'';
+    return `${days} ${fmtTime(m.startH,m.startM)}–${fmtTime(m.endH,m.endM)}${comp}`;
+  });
+  return lines;
 }
+// Does this professor's RMP history actually cover the course you're taking?
+function courseRelevance(rmp, courseKey) {
+  if (!rmp?.courses?.length || !courseKey) return null;
+  const flat = courseKey.replace(/\s/g,'').toUpperCase();
+  const num  = courseKey.split(' ')[1];
+  const hit = rmp.courses.find(c => c.code === flat)
+           || rmp.courses.find(c => c.code === num);
+  return hit ? hit.count : 0;
+}
+
+// ─── SMALL PIECES ────────────────────────────────────────────────────────────
+function Spinner({ size=13 }) {
+  return <div style={{width:size,height:size,border:'2px solid var(--color-neutral-200)',borderTopColor:'var(--color-accent)',borderRadius:'50%',animation:'spin .6s linear infinite',display:'inline-block',flexShrink:0}}/>;
+}
+
 function Toast({ msg, type }) {
   if (!msg) return null;
-  return <div style={{position:'fixed',bottom:24,left:'50%',transform:'translateX(-50%)',background:type==='error'?'#2a1010':'#0d2016',border:`1px solid ${type==='error'?'#C0392B':'#00853E'}`,color:type==='error'?'#F08080':'#4CAF50',padding:'9px 20px',borderRadius:8,fontSize:13,fontWeight:500,zIndex:9999,whiteSpace:'nowrap',pointerEvents:'none',animation:'fadeIn .2s ease'}}>{msg}</div>;
-}
-function RmpBadge({ rmp, loading }) {
-  if (loading) return <div style={{textAlign:'right',paddingTop:2}}><Spinner size={11}/></div>;
-  if (!rmp) return <span style={{fontSize:10,color:'#333'}}>RMP N/A</span>;
-  const c = rmp.rating>=4?'#4CAF50':rmp.rating>=3?'#F4C542':'#F08080';
+  const err = type==='error';
   return (
-    <div style={{textAlign:'right'}}>
-      <div style={{display:'flex',alignItems:'center',gap:3,justifyContent:'flex-end'}}>
-        <span style={{color:'#F4C542',fontSize:11}}>★</span>
-        <span style={{fontSize:13,fontWeight:700,color:c}}>{rmp.rating.toFixed(1)}</span>
-      </div>
-      <div style={{fontSize:10,color:'#444'}}>{rmp.count} ratings</div>
-      {rmp.wouldTakeAgain!=null&&rmp.wouldTakeAgain>=0&&<div style={{fontSize:9,color:'#555'}}>{Math.round(rmp.wouldTakeAgain)}% again</div>}
-      {rmp.url&&<a href={rmp.url} target="_blank" rel="noreferrer" style={{fontSize:9,color:'#00853E',textDecoration:'none'}}>View ↗</a>}
-    </div>
+    <div role="status" style={{position:'fixed',bottom:24,left:'50%',transform:'translateX(-50%)',
+      background:err?'var(--color-danger-soft)':'var(--color-accent-soft)',
+      border:`1px solid ${err?'var(--color-danger-line)':'var(--color-accent-line)'}`,
+      color:err?'var(--color-danger)':'var(--color-accent-text)',
+      padding:'9px 18px',borderRadius:'var(--radius-sm)',fontSize:13,fontWeight:600,zIndex:9999,
+      pointerEvents:'none',animation:'fadeIn .2s ease',boxShadow:'var(--shadow-lg)'}}>{msg}</div>
   );
 }
 
-// ─── TAMS VIOLATIONS PANEL ───────────────────────────────────────────────────
-function TAMSPanel({ violations }) {
-  if (!violations.length) {
-    return (
-      <div style={{padding:'8px 14px',background:'#0d1f12',borderBottom:'1px solid #1a3a22',flexShrink:0}}>
-        <span style={{fontSize:11,color:'#4CAF50',fontWeight:600}}>✓ TAMS Mode — No violations</span>
-      </div>
-    );
+// Rating, difficulty and retake in one compact block.
+export function RmpStat({ rmp, courseKey }) {
+  if (!rmp || rmp.rating == null) {
+    return <span className="text-muted" style={{fontSize:10}}
+      title={rmpUnavailable()?'Rating service unreachable — is the backend running?':'No Rate My Professor page for this instructor'}>
+      {rmpUnavailable() ? 'ratings offline' : 'unrated'}
+    </span>;
   }
-  const errors = violations.filter(v=>v.severity==='error');
-  const warns  = violations.filter(v=>v.severity==='warn');
+  const rel = courseRelevance(rmp, courseKey);
   return (
-    <div style={{borderBottom:'1px solid #1a1a1a',flexShrink:0,maxHeight:120,overflowY:'auto'}}>
-      {errors.map((v,i)=>(
-        <div key={i} style={{padding:'5px 14px',background:'#2a1010',borderBottom:'1px solid #3a1515',display:'flex',gap:8,alignItems:'flex-start'}}>
-          <span style={{fontSize:10,color:'#F08080',flexShrink:0,marginTop:1}}>✕</span>
-          <div>
-            <span style={{fontSize:10,fontWeight:700,color:'#F08080'}}>{v.rule}: </span>
-            <span style={{fontSize:10,color:'#d0a0a0'}}>{v.message}</span>
-          </div>
+    <span style={{display:'inline-flex',gap:4,alignItems:'center',flexWrap:'wrap'}}>
+      <span className="tag tag-accent" title={`${rmp.count} ratings${rmp.name?` · matched ${rmp.name}`:''}`}>★ {rmp.rating.toFixed(1)}</span>
+      {rmp.difficulty!=null && <span className="tag tag-neutral">Diff {rmp.difficulty.toFixed(1)}</span>}
+      {rel > 0 && <span className="tag tag-outline" title={`${rel} of this professor's ratings are for ${courseKey}`}>{rel} for {courseKey.split(' ')[1]}</span>}
+    </span>
+  );
+}
+
+// Five bars: does a 4.0 mean "consistently good" or "polarizing"?
+export function Distribution({ dist }) {
+  if (!dist || !dist.some(Boolean)) return null;
+  const max = Math.max(...dist);
+  return (
+    <div style={{display:'flex',alignItems:'flex-end',gap:3,height:28}} aria-hidden="true">
+      {dist.map((n,i)=>(
+        <div key={i} title={`${n} rated ${i+1}★`} style={{flex:1,display:'flex',flexDirection:'column',justifyContent:'flex-end',height:'100%'}}>
+          <div style={{height:`${max?Math.max(8,(n/max)*100):0}%`,background:i>=3?'var(--color-accent)':i===2?'var(--color-accent-2)':'var(--color-danger)',opacity:n?.85:.18,borderRadius:2}}/>
         </div>
       ))}
-      {warns.map((v,i)=>(
-        <div key={i} style={{padding:'5px 14px',background:'#1f1a0a',borderBottom:'1px solid #3a2a10',display:'flex',gap:8,alignItems:'flex-start'}}>
-          <span style={{fontSize:10,color:'#E5A020',flexShrink:0,marginTop:1}}>⚠</span>
-          <div>
-            <span style={{fontSize:10,fontWeight:700,color:'#E5A020'}}>{v.rule}: </span>
-            <span style={{fontSize:10,color:'#c0a060'}}>{v.message}</span>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// ─── PERMUTATION BROWSER ─────────────────────────────────────────────────────
-function PermBrowser({ permIdx, total, onPrev, onNext, onClose }) {
-  if (!total) return null;
-  return (
-    <div style={{display:'flex',alignItems:'center',gap:8,padding:'7px 14px',background:'#0d1825',borderBottom:'1px solid #1a2a3a',flexShrink:0}}>
-      <span style={{fontSize:11,color:'#60A0E0',fontWeight:600}}>Schedule</span>
-      <div style={{display:'flex',alignItems:'center',gap:4}}>
-        <button onClick={onPrev} style={{background:'#1a2a3a',border:'1px solid #2a3a4a',borderRadius:5,color:'#60A0E0',width:26,height:26,cursor:'pointer',fontSize:13,display:'flex',alignItems:'center',justifyContent:'center'}}>‹</button>
-        <span style={{fontSize:12,fontWeight:700,color:'#fff',minWidth:60,textAlign:'center'}}>{permIdx+1} / {total}</span>
-        <button onClick={onNext} style={{background:'#1a2a3a',border:'1px solid #2a3a4a',borderRadius:5,color:'#60A0E0',width:26,height:26,cursor:'pointer',fontSize:13,display:'flex',alignItems:'center',justifyContent:'center'}}>›</button>
-      </div>
-      <span style={{fontSize:10,color:'#444'}}>← → arrow keys</span>
-      <button onClick={onClose} style={{marginLeft:'auto',background:'transparent',border:'none',color:'#444',fontSize:12,cursor:'pointer'}}>✕ Exit</button>
-    </div>
-  );
-}
-
-// ─── TYPE FILTER ─────────────────────────────────────────────────────────────
-function TypeFilter({ active, onChange }) {
-  return (
-    <div style={{display:'flex',gap:4,padding:'8px 12px',borderBottom:'1px solid #1a1a1a',flexShrink:0}}>
-      {[['all','All'],['inperson','In-Person'],['flipped','Flipped/Hybrid'],['online','Online']].map(([id,label])=>(
-        <button key={id} onClick={()=>onChange(id)} style={{padding:'3px 8px',borderRadius:20,fontSize:10,fontWeight:600,cursor:'pointer',fontFamily:'inherit',transition:'all .15s',background:active===id?'#00853E':'transparent',color:active===id?'#fff':'#555',border:`1px solid ${active===id?'#00853E':'#2a2a2a'}`}}>{label}</button>
-      ))}
-    </div>
-  );
-}
-
-// ─── CREDIT COUNTER ──────────────────────────────────────────────────────────
-function CreditCounter({ total, tamsMode }) {
-  const overMax   = total > 19;
-  const underMin  = tamsMode && total > 0 && total < 12;
-  const color = overMax ? '#F08080' : total > 0 ? '#fff' : '#2a2a2a';
-  return (
-    <div style={{display:'flex',alignItems:'center',gap:10,padding:'6px 14px',background:'#0d0d0d',borderBottom:'1px solid #1a1a1a',flexShrink:0}}>
-      <span style={{fontSize:10,fontWeight:700,textTransform:'uppercase',letterSpacing:'.07em',color:'#3a3a3a'}}>Credit Hours</span>
-      <span style={{fontSize:24,fontWeight:700,fontFamily:'DM Mono,monospace',lineHeight:1,color}}>{total}</span>
-      {overMax  && <span style={{fontSize:11,color:'#F08080'}}>⚠ over UNT max (19)</span>}
-      {underMin && <span style={{fontSize:11,color:'#E5A020'}}>⚠ below TAMS min (12)</span>}
     </div>
   );
 }
 
 // ─── SECTION ROW ─────────────────────────────────────────────────────────────
-function SectionRow({ sec, isSel, isElim, color, rmp, rmpLoading, tamsMode, onAdd, onRemove, onElim, onRestore }) {
-  const timeLines = (sec.meetings||[]).filter(m=>m.days?.length>0).map(m=>{
-    const days = m.days.join(', ');
-    const time = `${fmtTime(m.startH,m.startM)}–${fmtTime(m.endH,m.endM)}`;
-    const comp = m.component&&m.component!=='Lecture'?` (${m.component})`:'';
-    return `${days}  ${time}${comp}`;
-  });
-  const isAsync = timeLines.length===0;
+export function SectionRow({ sec, courseKey, isSel, isElim, color, rmp, rmpLoading, tamsMode, onAdd, onRemove, onElim, onRestore }) {
+  const times = sectionTimes(sec);
+  const isAsync = times.length === 0;
+  const typeTag = {
+    inperson:{label:'In-person', cls:'tag-neutral'},
+    online:  {label:'Online',    cls:'tag-info'},
+    hybrid:  {label:'Hybrid',    cls:'tag-info'},
+    flipped: {label:'Flipped',   cls:'tag-violet'},
+  }[sec.type] || {label:'In-person', cls:'tag-neutral'};
 
-  const typeInfo = {
-    inperson:{label:'In-Person',  color:'#4CAF50',bg:'#0d1f12'},
-    online:  {label:'Online',     color:'#60A0E0',bg:'#0d1825'},
-    hybrid:  {label:'Hybrid',     color:'#40C0A0',bg:'#0d1f1f'},
-    flipped: {label:'Flipped',    color:'#C080F0',bg:'#1a0d25'},
-  }[sec.type] || {label:'In-Person',color:'#4CAF50',bg:'#0d1f12'};
-
-  const seatsText = sec.seats!=null?(sec.seats===0?'Full':sec.seats<=5?`${sec.seats} seats`:null):null;
-  const isOnlineProhibited = tamsMode && sec.type==='online' && !isAsync===false;
+  const full = sec.seats === 0;
+  const low  = sec.seats != null && sec.seats > 0 && sec.seats <= 5;
 
   return (
-    <div style={{padding:'10px 12px',borderTop:'1px solid #141414',display:'flex',gap:8,alignItems:'flex-start',opacity:isElim?0.28:1,background:isSel?'#0a1a10':'transparent',borderLeft:`2px solid ${isSel?color:'transparent'}`}}>
-      <div style={{flex:1,minWidth:0}}>
-        {/* TAMS only badge */}
-        {sec.tamsOnly && tamsMode && <div style={{fontSize:9,fontWeight:700,color:'#C080F0',marginBottom:2}}>★ TAMS ONLY SECTION</div>}
-        {sec.tamsDesignated && tamsMode && <div style={{fontSize:9,fontWeight:700,color:'#00853E',marginBottom:2}}>★ TAMS DESIGNATED</div>}
-        {/* Sec info */}
-        <div style={{fontSize:10,fontFamily:'DM Mono,monospace',color:'#3a3a3a',marginBottom:3}}>
-          Sec {sec.num} · CRN {sec.crn} {sec.meetings?.[0]?.room?`· ${sec.meetings[0].room}`:''}
-        </div>
-        <div style={{fontSize:13,fontWeight:600,color:'#e0e0e0',marginBottom:4,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{sec.instructor}</div>
-        <div style={{marginBottom:5}}>
-          {isAsync
-            ? <div style={{fontSize:11,color:sec.type==='flipped'?'#C080F0':'#60A0E0',fontWeight:600}}>
-                {sec.type==='flipped'?'Online Lecture + In-Person Recitation':'Async Online'}
-              </div>
-            : timeLines.map((line,i)=>(
-                <div key={i} style={{fontSize:11,color:i===0?'#00853E':'#2a9060',fontWeight:600,lineHeight:1.6}}>{line}</div>
-              ))
-          }
-          {sec.notes && <div style={{fontSize:10,color:'#555',marginTop:3,lineHeight:1.4}}>{sec.notes}</div>}
-        </div>
-        <div style={{display:'flex',gap:5,flexWrap:'wrap',alignItems:'center'}}>
-          {isSel
-            ?<button onClick={onRemove} style={bsty('#666','#1e1e1e')}>Remove</button>
-            :<button onClick={onAdd}    style={bsty('#4CAF50','#0d1f12')}>+ Add</button>
-          }
-          {isElim
-            ?<button onClick={onRestore} style={bsty('#E5A020','#1a1500')}>↩ Restore</button>
-            :<button onClick={onElim}    style={bsty('#3a3a3a','#161616')}>✕ Elim</button>
-          }
-          <span style={{padding:'2px 7px',borderRadius:4,fontSize:10,fontWeight:600,background:typeInfo.bg,color:typeInfo.color}}>{typeInfo.label}</span>
-          {seatsText&&<span style={{padding:'2px 7px',borderRadius:4,fontSize:10,fontWeight:600,background:'#2a1010',color:'#F08080'}}>{seatsText}</span>}
-          {tamsMode && sec.type==='online' && <span style={{padding:'2px 7px',borderRadius:4,fontSize:10,fontWeight:600,background:'#2a1010',color:'#F08080'}}>⚠ TAMS: Prohibited</span>}
-        </div>
+    <div style={{padding:'10px 12px',borderTop:'1px solid var(--color-neutral-100)',opacity:isElim?0.45:1,
+      background:isSel?'var(--color-accent-soft)':'transparent',
+      borderLeft:`3px solid ${isSel?color:'transparent'}`}}>
+
+      {sec.tamsOnly && tamsMode && <div style={{fontSize:9,fontWeight:700,color:'var(--color-violet)',marginBottom:3}}>TAMS ONLY</div>}
+      {sec.tamsDesignated && tamsMode && <div style={{fontSize:9,fontWeight:700,color:'var(--color-accent-text)',marginBottom:3}}>TAMS DESIGNATED</div>}
+
+      <div style={{display:'flex',justifyContent:'space-between',gap:8,alignItems:'baseline'}}>
+        <span className="mono" style={{fontSize:11,color:'var(--color-text-muted)'}}>
+          {sec.num}{sec.crn?` · ${sec.crn}`:''}
+        </span>
+        {rmpLoading ? <Spinner size={10}/> : <RmpStat rmp={rmp} courseKey={courseKey}/>}
       </div>
-      <div style={{flexShrink:0,minWidth:56}}><RmpBadge rmp={rmp} loading={rmpLoading}/></div>
+
+      <div style={{fontSize:13,fontWeight:600,margin:'2px 0 3px',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{sec.instructor}</div>
+
+      <div style={{marginBottom:6}}>
+        {sec.timesUnknown
+          ? <div style={{fontSize:12,color:'var(--color-accent-2)',fontWeight:600}}>Meeting times not in this data — check myUNT</div>
+          : isAsync
+          ? <div style={{fontSize:12,color:'var(--color-info)',fontWeight:600}}>{sec.type==='flipped'?'Online lecture + in-person recitation':'Asynchronous online'}</div>
+          : times.map((line,i)=>(
+              <div key={i} className="mono" style={{fontSize:12,color:i===0?'var(--color-accent-text)':'var(--color-text-2)',lineHeight:1.6}}>{line}</div>
+            ))}
+        {sec.meetings?.[0]?.room && !isAsync && <div className="text-muted" style={{fontSize:11}}>{sec.meetings[0].room}</div>}
+        {sec.notes && <div className="text-muted" style={{fontSize:11,marginTop:3,lineHeight:1.45}}>{sec.notes}</div>}
+      </div>
+
+      <div style={{display:'flex',gap:5,flexWrap:'wrap',alignItems:'center'}}>
+        {isSel
+          ? <button className="btn btn-secondary btn-sm" onClick={onRemove}>Remove</button>
+          : <button className="btn btn-primary btn-sm" onClick={onAdd} disabled={isElim}>Add</button>}
+        {isElim
+          ? <button className="btn btn-ghost btn-sm" onClick={onRestore}>Restore</button>
+          : <button className="btn btn-ghost btn-sm" onClick={onElim} title="Hide this section from auto-generate">Rule out</button>}
+        <span className={`tag ${typeTag.cls}`}>{typeTag.label}</span>
+        {full && <span className="tag tag-danger">Full</span>}
+        {low  && <span className="tag tag-accent-2">{sec.seats} seats</span>}
+        {!full && !low && sec.seats!=null && <span className="tag tag-outline">{sec.seats} seats</span>}
+        {sec.timesUnknown && <span className="tag tag-accent-2" title="This section can't be auto-scheduled until its meeting times are loaded">no times</span>}
+        {tamsMode && sec.type==='online' && <span className="tag tag-danger">TAMS: not allowed</span>}
+      </div>
     </div>
   );
 }
-function bsty(c,bg){return{padding:'2px 8px',borderRadius:4,fontSize:11,fontWeight:600,background:bg,color:c,border:`1px solid ${c}30`,cursor:'pointer',fontFamily:'inherit'};}
 
-// ─── COURSE GROUP ─────────────────────────────────────────────────────────────
-function CourseGroup({ group, gi, color, eliminated, selected, typeFilter, tamsMode, onRemoveGroup, onSelect, onDeselect, onElim, onRestore, onRmpLoaded }) {
+// ─── COURSE GROUP ────────────────────────────────────────────────────────────
+export function CourseGroup({ group, color, eliminated, selected, typeFilter, seatsFilter, tamsMode,
+                       onRemoveGroup, onSelect, onDeselect, onElim, onRestore, onRmpLoaded, onCompare }) {
   const [open, setOpen] = useState(true);
   const [rmpMap, setRmpMap] = useState({});
 
-  const allSections = group.courses.flatMap(c=>(c.sections||[]).map(s=>({...s,courseKey:c.key})));
-
-  // In non-TAMS mode: hide sections marked tamsOnly (exclusively for TAMS students)
-  // In TAMS mode: show everything, but highlight tamsDesignated
-  const sectionsForMode = tamsMode
-    ? allSections
-    : allSections.filter(s => !s.tamsOnly);
-
-  const visible = typeFilter==='all' ? sectionsForMode : sectionsForMode.filter(s=>s.type===typeFilter);
+  const allSections = useMemo(
+    () => group.courses.flatMap(c => (c.sections||[]).map(s => ({...s, courseKey:c.key}))),
+    [group],
+  );
 
   useEffect(() => {
-    const names = [...new Set(allSections.map(s=>s.instructor).filter(n=>n&&!['Staff','None','TAMS Staff'].includes(n)))];
+    const names = [...new Set(allSections.map(s=>s.instructor).filter(n=>n&&!['Staff','None','TAMS Staff','TBA'].includes(n)))];
     names.forEach(async name => {
-      if (name in rmpMap) return;
-      setRmpMap(p=>({...p,[name]:{loading:true,data:null}}));
+      setRmpMap(p => (name in p ? p : {...p, [name]:{loading:true,data:null}}));
       const rmp = await fetchRMP(name);
-      setRmpMap(p=>({...p,[name]:{loading:false,data:rmp}}));
+      setRmpMap(p => ({...p, [name]:{loading:false,data:rmp}}));
       if (rmp && onRmpLoaded) onRmpLoaded(name, rmp);
     });
   }, [group.groupId]);
 
-  const isAlt = group.courses.length>1;
-  const label = isAlt?group.courses.map(c=>c.key).join(' / '):group.courses[0]?.key;
-  const sub   = isAlt?`Alternates · ${group.courses.length} options`:group.courses[0]?.name;
-  const cr    = group.courses[0]?.credits;
-  const src   = group.courses[0]?.source;
-  const notes = group.courses[0]?.notes;
-  const isVerified = group.courses[0]?.verified !== false; // true if verified field is true or absent
+  const visible = allSections
+    .filter(s => tamsMode || !s.tamsOnly)
+    .filter(s => typeFilter==='all' || s.type===typeFilter)
+    .filter(s => seatsFilter==='all' || s.seats==null || s.seats > 0);
+
+  const isAlt  = group.courses.length > 1;
+  const label  = group.courses.map(c=>c.key).join(' / ');
+  const course = group.courses[0];
+  const unverified = course?.verified === false;
 
   return (
-    <div style={{marginBottom:10,border:`1px solid ${isVerified?'#1a1a1a':'#2a1f0a'}`,borderRadius:10,overflow:'hidden'}}>
-      <div onClick={()=>setOpen(o=>!o)} style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'9px 12px',background:'#181818',cursor:'pointer'}}>
-        <div style={{display:'flex',alignItems:'center',gap:8,minWidth:0}}>
-          <div style={{width:3,height:26,borderRadius:2,background:color,flexShrink:0}}/>
-          {isAlt&&<span style={{background:'#1f2d24',border:'1px solid #00853E',color:'#00853E',padding:'1px 6px',borderRadius:10,fontSize:9,fontWeight:700,flexShrink:0}}>ALT</span>}
-          <div style={{minWidth:0}}>
-            <div style={{display:'flex',alignItems:'center',gap:6,flexWrap:'wrap'}}>
-              <span style={{fontSize:13,fontWeight:700,color:'#fff',fontFamily:'DM Mono,monospace'}}>{label}</span>
-              {isVerified
-                ? <span style={{fontSize:9,fontWeight:700,padding:'1px 5px',borderRadius:4,background:'#0d1f12',color:'#4CAF50',border:'1px solid #4CAF5025',flexShrink:0}}>✓ Verified</span>
-                : <span style={{fontSize:9,fontWeight:700,padding:'1px 5px',borderRadius:4,background:'#1f1500',color:'#E5A020',border:'1px solid #E5A02040',flexShrink:0}}>⚠ Verify in myUNT</span>
-              }
-            </div>
-            <div style={{fontSize:11,color:'#444',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{sub}{cr?` · ${cr} cr`:''}</div>
+    <div className="card elev-sm" style={{padding:0,gap:0,overflow:'hidden'}}>
+      <div onClick={()=>setOpen(o=>!o)} role="button" tabIndex={0}
+        onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(o=>!o);}}}
+        style={{display:'flex',alignItems:'center',gap:10,padding:'11px 12px',cursor:'pointer',background:'var(--color-surface-2)'}}>
+        <div style={{width:3,alignSelf:'stretch',minHeight:26,borderRadius:2,background:color,flexShrink:0}}/>
+        <div style={{minWidth:0,flex:1}}>
+          <div style={{display:'flex',alignItems:'center',gap:6,flexWrap:'wrap'}}>
+            <span className="mono" style={{fontSize:13,fontWeight:600}}>{label}</span>
+            {isAlt && <span className="tag tag-accent">Alternates</span>}
+            {unverified && <span className="tag tag-accent-2">Verify in myUNT</span>}
+          </div>
+          <div className="text-muted" style={{fontSize:12,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>
+            {isAlt ? `${group.courses.length} options` : course?.name}{course?.credits?` · ${course.credits} hrs`:''} · {visible.length} section{visible.length===1?'':'s'}
           </div>
         </div>
-        <div style={{display:'flex',alignItems:'center',gap:8,flexShrink:0}}>
-          <button onClick={e=>{e.stopPropagation();onRemoveGroup(group.groupId);}} style={{background:'transparent',border:'none',color:'#3a3a3a',fontSize:18,lineHeight:1,cursor:'pointer',padding:'0 2px'}}>×</button>
-          <span style={{color:'#333',fontSize:11,display:'inline-block',transform:open?'rotate(180deg)':'none',transition:'transform .2s'}}>▾</span>
-        </div>
+        <button className="btn btn-secondary btn-sm" title="Compare professors side by side"
+          onClick={e=>{e.stopPropagation();onCompare(group);}}>Profs</button>
+        <button className="btn btn-ghost btn-sm" title="Remove course"
+          onClick={e=>{e.stopPropagation();onRemoveGroup(group.groupId);}}>✕</button>
+        <span className="text-muted" style={{fontSize:11,transform:open?'rotate(180deg)':'none',transition:'transform .2s'}}>▾</span>
       </div>
-      {notes&&open&&<div style={{padding:'6px 12px',background:'#0d1520',borderBottom:'1px solid #1a2a3a',fontSize:11,color:'#5090c0',lineHeight:1.5}}>{notes}</div>}
-      {open&&(visible.length===0
-        ?<div style={{padding:12,color:'#444',fontSize:12,textAlign:'center'}}>{typeFilter!=='all'?`No ${typeFilter} sections`:'No sections'}</div>
-        :visible.map(sec=>{
-          const rm=rmpMap[sec.instructor];
-          return <SectionRow key={sec.id} sec={sec}
-            isSel={selected[group.groupId]===sec.id} isElim={!!eliminated[sec.id]}
-            color={color} rmp={rm?.data} rmpLoading={!!rm?.loading} tamsMode={tamsMode}
-            onAdd={()=>onSelect(group.groupId,sec.id)}
-            onRemove={()=>onDeselect(group.groupId)}
-            onElim={()=>onElim(sec.id)}
-            onRestore={()=>onRestore(sec.id)}
-          />;
-        })
+
+      {course?.notes && open && (
+        <div style={{padding:'7px 12px',background:'var(--color-info-soft)',borderTop:'1px solid var(--color-info-line)',fontSize:11,color:'var(--color-info)',lineHeight:1.5}}>{course.notes}</div>
       )}
+
+      {open && (visible.length===0
+        ? <div className="text-muted" style={{padding:14,fontSize:12,textAlign:'center'}}>No sections match the current filters.</div>
+        : visible.map(sec=>{
+            const rm = rmpMap[sec.instructor];
+            return <SectionRow key={sec.id} sec={sec} courseKey={sec.courseKey}
+              isSel={selected[group.groupId]===sec.id} isElim={!!eliminated[sec.id]}
+              color={color} rmp={rm?.data} rmpLoading={!!rm?.loading} tamsMode={tamsMode}
+              onAdd={()=>onSelect(group.groupId,sec.id)}
+              onRemove={()=>onDeselect(group.groupId)}
+              onElim={()=>onElim(sec.id)}
+              onRestore={()=>onRestore(sec.id)}/>;
+          }))}
     </div>
   );
 }
 
-// ─── CALENDAR ─────────────────────────────────────────────────────────────────
-function Calendar({ groups, selected, colorMap, tamsMode }) {
+// ─── CALENDAR ────────────────────────────────────────────────────────────────
+// The signature surface: a drafting sheet. Hairline hour rules, blueprint
+// corner ticks, blocks pinned to the grid.
+export function Calendar({ groups, selected, colorMap, tamsMode }) {
   const blocks = [];
   for (const [gid,sid] of Object.entries(selected)) {
-    const g=groups.find(x=>x.groupId===gid); if(!g) continue;
-    let sec=null,ck=null;
-    for(const c of g.courses){sec=c.sections?.find(s=>s.id===sid);if(sec){ck=c.key;break;}}
+    const g = groups.find(x=>x.groupId===gid); if(!g) continue;
+    let sec=null, ck=null;
+    for (const c of g.courses) { sec=c.sections?.find(s=>s.id===sid); if(sec){ck=c.key;break;} }
     if(!sec) continue;
-    const color=colorMap[gid]||'#1B6B3A';
-    for(const m of sec.meetings||[]){
+    const color = colorMap[gid] || COLORS[0];
+    for (const m of sec.meetings||[]) {
       if(!m.days?.length) continue;
-      for(const day of m.days){
-        const ci=DAY_LABELS.indexOf(day);
+      for (const day of m.days) {
+        const ci = DAY_LABELS.indexOf(day);
         if(ci<0) continue;
-        const isRec=m.component&&m.component!=='Lecture'&&m.component!=='Online';
-        blocks.push({ci,startH:m.startH,startM:m.startM,endH:m.endH,endM:m.endM,courseKey:ck,instructor:sec.instructor,room:m.room,component:m.component,color,isRec});
+        blocks.push({ci,startH:m.startH,startM:m.startM,endH:m.endH,endM:m.endM,
+          courseKey:ck,instructor:sec.instructor,room:m.room,component:m.component,color,
+          isRec:m.component&&m.component!=='Lecture'&&m.component!=='Online'});
       }
     }
   }
 
   return (
-    <div style={{flex:1,overflow:'auto',display:'flex',padding:'0 20px 20px'}}>
-      <div style={{width:42,flexShrink:0,paddingTop:HDR_H}}>
-        {HOURS.map(h=><div key={h} style={{height:CAL_H,fontSize:10,fontFamily:'DM Mono,monospace',color:'#333',textAlign:'right',paddingRight:8,paddingTop:3,borderTop:'1px solid #1a1a1a'}}>{fmtHour(h)}</div>)}
-      </div>
-      {DAY_LABELS.map((day,di)=>{
-        const col=blocks.filter(b=>b.ci===di);
-        return (
-          <div key={day} style={{flex:1,borderLeft:'1px solid #1a1a1a',position:'relative',minWidth:0}}>
-            <div style={{height:HDR_H,display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,fontWeight:700,textTransform:'uppercase',letterSpacing:'.05em',color:'#3a3a3a',borderBottom:'1px solid #1a1a1a'}}>{day.slice(0,3)}</div>
-            {HOURS.map(h=><div key={h} style={{height:CAL_H,borderTop:'1px solid #111'}}/>)}
-            {/* TAMS Seminar block — only in TAMS mode */}
-            {di===0&&tamsMode&&<div style={{position:'absolute',top:HDR_H+(17-7)*CAL_H+1,height:CAL_H-2,left:2,right:2,background:'#1a0d25',borderRadius:5,border:'1px dashed #5a2a8a',padding:'3px 5px',zIndex:1,pointerEvents:'none'}}>
-              <div style={{fontSize:9,fontWeight:700,color:'#8040c0'}}>TAMS Seminar</div>
-              <div style={{fontSize:8,color:'#5a3a7a'}}>5:00–6:00 PM</div>
-            </div>}
-            {col.map((b,i)=>{
-              const top=HDR_H+(b.startH-7)*CAL_H+(b.startM/60)*CAL_H;
-              const h=Math.max((HDR_H+(b.endH-7)*CAL_H+(b.endM/60)*CAL_H)-top,20);
-              return <div key={i} title={`${b.courseKey}${b.isRec?' ('+b.component+')':''}\n${b.instructor}\n${b.room}\n${fmtTime(b.startH,b.startM)}–${fmtTime(b.endH,b.endM)}`}
-                style={{position:'absolute',top:top+1,height:h-2,left:2,right:2,background:b.color,opacity:b.isRec?.75:1,borderRadius:5,padding:'3px 5px',overflow:'hidden',cursor:'pointer',zIndex:2,border:b.isRec?'1.5px dashed rgba(255,255,255,.4)':'none'}}>
-                <div style={{fontSize:10,fontWeight:700,color:'#fff',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{b.courseKey}{b.isRec?` ·Rec`:''}</div>
-                {h>34&&<div style={{fontSize:9,color:'rgba(255,255,255,.7)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{b.instructor.split(' ').pop()}</div>}
-                {h>50&&<div style={{fontSize:9,color:'rgba(255,255,255,.6)'}}>{b.room}</div>}
-              </div>;
+    <div className="card blueprint" style={{padding:'var(--space-4)',overflow:'auto'}}>
+      <i className="corner tl"/><i className="corner tr"/><i className="corner bl"/><i className="corner br"/>
+      <div style={{display:'flex',minWidth:620}}>
+        <div style={{width:44,flexShrink:0,paddingTop:HDR_H}}>
+          {HOURS.map(h=>(
+            <div key={h} className="mono text-muted" style={{height:CAL_H,fontSize:10,textAlign:'right',paddingRight:8,transform:'translateY(-6px)'}}>{fmtHour(h)}</div>
+          ))}
+        </div>
+        {DAY_LABELS.map((day,di)=>(
+          <div key={day} style={{flex:1,borderLeft:'1px solid var(--color-divider)',position:'relative',minWidth:0}}>
+            <div className="text-muted" style={{height:HDR_H,display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight:600,textTransform:'uppercase',letterSpacing:'.08em',borderBottom:'1px solid var(--color-divider)'}}>{day.slice(0,3)}</div>
+            <div style={{height:HOURS.length*CAL_H,background:`repeating-linear-gradient(to bottom, var(--grid-line) 0 1px, transparent 1px ${CAL_H}px)`}}/>
+            {di===0 && tamsMode && (
+              <div style={{position:'absolute',top:HDR_H+(17-7)*CAL_H+1,height:CAL_H-2,left:3,right:3,
+                background:'var(--color-violet-soft)',borderRadius:'var(--radius-sm)',border:'1px dashed var(--color-violet-line)',padding:'3px 5px',zIndex:1,pointerEvents:'none'}}>
+                <div style={{fontSize:9,fontWeight:700,color:'var(--color-violet)'}}>TAMS Seminar</div>
+              </div>
+            )}
+            {blocks.filter(b=>b.ci===di).map((b,i)=>{
+              const top = HDR_H+(b.startH-7)*CAL_H+(b.startM/60)*CAL_H;
+              const h = Math.max((HDR_H+(b.endH-7)*CAL_H+(b.endM/60)*CAL_H)-top, 20);
+              return (
+                <div key={i} title={`${b.courseKey}${b.isRec?` (${b.component})`:''}\n${b.instructor}\n${b.room}\n${fmtTime(b.startH,b.startM)}–${fmtTime(b.endH,b.endM)}`}
+                  style={{position:'absolute',top:top+1,height:h-2,left:3,right:3,background:b.color,
+                    opacity:b.isRec?.8:1,borderRadius:'var(--radius-sm)',padding:'3px 6px',overflow:'hidden',zIndex:2,
+                    border:b.isRec?'1.5px dashed rgba(255,255,255,.45)':'none'}}>
+                  <div style={{fontSize:10,fontWeight:700,color:'#fff',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>
+                    {b.courseKey}{b.isRec?' ·Rec':''}
+                  </div>
+                  {h>34 && <div style={{fontSize:9,color:'rgba(255,255,255,.78)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{b.instructor.split(' ').pop()}</div>}
+                  {h>50 && <div style={{fontSize:9,color:'rgba(255,255,255,.66)'}}>{b.room}</div>}
+                </div>
+              );
             })}
           </div>
-        );
-      })}
+        ))}
+      </div>
     </div>
   );
 }
 
-// ─── AUTO MODAL ──────────────────────────────────────────────────────────────
-function AutoModal({ onClose, onGenerate }) {
-  const [prefs, setPrefs] = useState({noEarly:false,noLate:false,preferRMP:true,freeDays:false,minDays:false});
+// ─── COMPARE PROFESSORS ──────────────────────────────────────────────────────
+export function CompareModal({ group, onClose, onPick, selectedId, eliminated }) {
+  const [rows, setRows] = useState(null);
+  const [sortBy, setSortBy] = useState('rating');
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const perCourse = await Promise.all(group.courses.map(async c => {
+        const teachers = await instructorsForCourse(c.key);
+        return teachers.map(t => ({ ...t, courseKey: c.key }));
+      }));
+      const withRmp = await Promise.all(perCourse.flat().map(async t => ({ ...t, rmp: await fetchRMP(t.name) })));
+      if (alive) setRows(withRmp);
+    })();
+    return () => { alive = false; };
+  }, [group.groupId]);
+
+  useEffect(() => {
+    const esc = e => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [onClose]);
+
+  const sorted = !rows ? [] : [...rows].sort((a,b)=>{
+    if (sortBy==='rating')  return (b.rmp?.rating ?? -1) - (a.rmp?.rating ?? -1);
+    if (sortBy==='easiest') return (a.rmp?.difficulty ?? 99) - (b.rmp?.difficulty ?? 99);
+    if (sortBy==='again')   return (b.rmp?.wouldTakeAgain ?? -1) - (a.rmp?.wouldTakeAgain ?? -1);
+    if (sortBy==='course')  return (courseRelevance(b.rmp,b.courseKey) ?? -1) - (courseRelevance(a.rmp,a.courseKey) ?? -1);
+    return a.name.localeCompare(b.name);
+  });
+
+  const rated = sorted.filter(r=>r.rmp?.rating!=null);
+  const best  = sorted.find(r=>r.rmp?.rating!=null);
+  const avg   = rated.length ? rated.reduce((s,r)=>s+r.rmp.rating,0)/rated.length : null;
+  const SORTS = [['rating','Best rated'],['easiest','Easiest'],['again','Would retake'],['course','Taught it most'],['name','Name']];
+
+  return (
+    <div onClick={onClose} style={{position:'fixed',inset:0,background:'var(--scrim)',zIndex:250,display:'flex',alignItems:'center',justifyContent:'center',padding:16}}>
+      <div onClick={e=>e.stopPropagation()} role="dialog" aria-label="Compare professors"
+        className="card blueprint" style={{width:1000,maxWidth:'100%',maxHeight:'88vh',padding:0,gap:0,boxShadow:'var(--shadow-lg)'}}>
+        <i className="corner tl"/><i className="corner tr"/><i className="corner bl"/><i className="corner br"/>
+
+        <div style={{padding:'14px 18px',borderBottom:'1px solid var(--color-divider)',display:'flex',alignItems:'center',gap:12,flexWrap:'wrap'}}>
+          <div style={{marginRight:'auto'}}>
+            <h3 style={{margin:0}}>Compare professors</h3>
+            <span className="text-muted" style={{fontSize:12}}>
+              <span className="mono">{group.courses.map(c=>c.key).join(' / ')}</span>
+              {rows ? ` · ${rows.length} instructor${rows.length===1?'':'s'}${avg!=null?` · course average ${avg.toFixed(2)}`:''}` : ' · loading ratings…'}
+            </span>
+          </div>
+          <div className="seg">
+            {SORTS.map(([id,label])=>(
+              <label key={id} className="seg-opt">
+                <input type="radio" name="profsort" checked={sortBy===id} onChange={()=>setSortBy(id)}/>{label}
+              </label>
+            ))}
+          </div>
+          <button className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Close">✕</button>
+        </div>
+
+        <div style={{overflow:'auto',padding:'var(--space-4)',display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(272px,1fr))',gap:'var(--space-3)',alignContent:'start'}}>
+          {!rows && <div style={{padding:24,display:'flex',justifyContent:'center'}}><Spinner size={20}/></div>}
+
+          {sorted.map(t=>{
+            const r = t.rmp;
+            const isBest = best && t.name===best.name && rated.length>1;
+            const rel = courseRelevance(r, t.courseKey);
+            return (
+              <div key={`${t.courseKey}-${t.name}`} className="card elev-sm"
+                style={{padding:0,gap:0,borderColor:isBest?'var(--color-accent)':'var(--color-divider)'}}>
+
+                <div style={{padding:'10px 12px',borderBottom:'1px solid var(--color-divider)'}}>
+                  {isBest && <div style={{fontSize:9,fontWeight:700,color:'var(--color-accent-text)',letterSpacing:'.05em',marginBottom:3}}>HIGHEST RATED</div>}
+                  <div className="card-title" style={{fontSize:14,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{t.name}</div>
+                  <div className="text-muted" style={{fontSize:11}}>
+                    {group.courses.length>1?`${t.courseKey} · `:''}{t.sections.length} section{t.sections.length===1?'':'s'}{r?.department?` · ${r.department}`:''}
+                  </div>
+                </div>
+
+                <div style={{display:'flex',borderBottom:'1px solid var(--color-divider)'}}>
+                  {[
+                    ['Overall',    r?.rating!=null ? r.rating.toFixed(1) : '—'],
+                    ['Difficulty', r?.difficulty!=null ? r.difficulty.toFixed(1) : '—'],
+                    ['Retake',     r?.wouldTakeAgain!=null ? `${Math.round(r.wouldTakeAgain)}%` : '—'],
+                  ].map(([label,value],i)=>(
+                    <div key={label} style={{flex:1,padding:'9px 6px',textAlign:'center',borderRight:i<2?'1px solid var(--color-divider)':'none'}}>
+                      <div className="mono" style={{fontSize:17,fontWeight:600,lineHeight:1.15,
+                        color:label==='Overall'&&r?.rating!=null ? (r.rating>=4?'var(--color-accent-text)':r.rating>=3?'var(--color-accent-2)':'var(--color-danger)') : 'var(--color-text)'}}>{value}</div>
+                      <div className="text-muted" style={{fontSize:9,textTransform:'uppercase',letterSpacing:'.06em'}}>{label}</div>
+                    </div>
+                  ))}
+                </div>
+
+                {r?.distribution && (
+                  <div style={{padding:'8px 12px',borderBottom:'1px solid var(--color-divider)'}}>
+                    <Distribution dist={r.distribution}/>
+                    <div className="text-muted" style={{fontSize:9,display:'flex',justifyContent:'space-between',marginTop:2}}>
+                      <span>1★</span><span>spread of {r.count} ratings</span><span>5★</span>
+                    </div>
+                  </div>
+                )}
+
+                <div style={{padding:'7px 12px',fontSize:11,borderBottom:'1px solid var(--color-divider)'}}>
+                  {r ? (
+                    rel > 0
+                      ? <span style={{color:'var(--color-accent-text)',fontWeight:600}}>{rel} rating{rel===1?'':'s'} for {t.courseKey}</span>
+                      : <span className="text-muted">No ratings for {t.courseKey} specifically{r.courses?.length?` — mostly ${r.courses[0].code}`:''}</span>
+                  ) : <span className="text-muted">No Rate My Professor page</span>}
+                  {r?.url && <> · <a href={r.url} target="_blank" rel="noreferrer" style={{color:'var(--color-accent)',textDecoration:'none',fontWeight:600}}>Reviews ↗</a></>}
+                </div>
+
+                <div style={{padding:'8px',display:'flex',flexDirection:'column',gap:4}}>
+                  {t.sections.map(sec=>{
+                    const times = sectionTimes(sec).join(' · ') || 'Asynchronous online';
+                    const isSel = selectedId===sec.id;
+                    const isElim = !!eliminated?.[sec.id];
+                    return (
+                      <button key={sec.id} onClick={()=>onPick(sec.id)} disabled={isElim}
+                        className={`btn ${isSel?'btn-primary':'btn-secondary'} btn-sm`}
+                        style={{justifyContent:'flex-start',textAlign:'left',opacity:isElim?.45:1,fontWeight:500}}>
+                        <span className="mono" style={{opacity:.7}}>{sec.num}</span>
+                        <span style={{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{times}</span>
+                        {isSel && <span style={{marginLeft:'auto'}}>✓</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+
+          {rows && !rows.length && <div className="text-muted" style={{padding:24,fontSize:13}}>No instructors listed for this course yet.</div>}
+        </div>
+
+        <div className="text-muted" style={{padding:'9px 18px',borderTop:'1px solid var(--color-divider)',fontSize:11,background:'var(--color-sunken)'}}>
+          Pick a section to put it on your calendar. A high average from few ratings, or from a different course, is a weak signal — check the spread.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── AUTO-GENERATE ───────────────────────────────────────────────────────────
+function AutoModal({ onClose, onGenerate, tamsMode }) {
+  const [prefs, setPrefs] = useState({...DEFAULT_PREFS, enforceTAMS: tamsMode});
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
-  const OPTIONS=[
-    {k:'noEarly',  label:'No early mornings',   sub:'Skip before 9:00 AM'},
-    {k:'noLate',   label:'No late evenings',     sub:'Skip after 6:00 PM'},
-    {k:'preferRMP',label:'Prefer higher RMP',    sub:'Prioritize rated professors'},
-    {k:'freeDays', label:'Maximize free days',   sub:'Mon/Wed/Fri or Tue/Thu only'},
-    {k:'minDays',  label:'Minimize campus days', sub:'Fewer distinct campus days'},
+
+  const OPTIONS = [
+    {k:'noEarly',     label:'No early mornings',    sub:'Drop sections starting before 9:00 AM',  hard:true},
+    {k:'noLate',      label:'No late evenings',     sub:'Drop sections ending after 6:00 PM',     hard:true},
+    {k:'freeDays',    label:'Maximize free days',   sub:'Only MWF-shaped or TR-shaped sections',  hard:true},
+    {k:'preferRMP',   label:'Prefer higher rated',  sub:'Rank better-rated professors first'},
+    {k:'minDays',     label:'Minimize campus days', sub:'Fewer distinct days on campus'},
+    {k:'compact',     label:'Minimize gaps',        sub:'Less idle time between classes'},
+    {k:'protectLunch',label:'Protect lunch',        sub:'Keep 30+ minutes free between 11 and 2'},
+    {k:'enforceTAMS', label:'Enforce TAMS rules',   sub:'Discard schedules that break a TAMS rule'},
   ];
+
   const run = async () => {
     setLoading(true);
     await new Promise(r=>setTimeout(r,50));
-    const count = onGenerate(prefs);
-    setResult({ ok: count>0, count });
+    const { count, stats } = onGenerate(prefs);
+    setResult({ ok: count>0, count, stats });
     setLoading(false);
-    if (count>0) setTimeout(onClose,1400);
+    if (count>0) setTimeout(onClose,1600);
   };
+
   return (
-    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,.75)',zIndex:200,display:'flex',alignItems:'center',justifyContent:'center'}}>
-      <div style={{background:'#111',border:'1px solid #2a2a2a',borderRadius:12,padding:24,width:460,maxWidth:'90vw'}}>
-        <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:4}}>
-          <span style={{fontSize:16,fontWeight:700}}>⚡ Auto-Generate</span>
-          <button onClick={onClose} style={{background:'none',border:'none',color:'#555',fontSize:20,cursor:'pointer'}}>×</button>
+    <div onClick={onClose} style={{position:'fixed',inset:0,background:'var(--scrim)',zIndex:200,display:'flex',alignItems:'center',justifyContent:'center',padding:16}}>
+      <div onClick={e=>e.stopPropagation()} role="dialog" aria-label="Auto-generate schedules"
+        className="card blueprint" style={{width:480,maxWidth:'100%',maxHeight:'88vh',overflow:'auto',boxShadow:'var(--shadow-lg)'}}>
+        <i className="corner tl"/><i className="corner tr"/><i className="corner bl"/><i className="corner br"/>
+
+        <div style={{display:'flex',alignItems:'baseline',justifyContent:'space-between'}}>
+          <h3 style={{margin:0}}>Build my schedule</h3>
+          <button className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Close">✕</button>
         </div>
-        <div style={{fontSize:12,color:'#555',marginBottom:18}}>Generates all valid schedules — browse them with arrow keys</div>
-        {OPTIONS.map(({k,label,sub})=>(
-          <div key={k} style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 0',borderBottom:'1px solid #1a1a1a'}}>
-            <div><div style={{fontSize:13,color:'#ddd'}}>{label}</div><div style={{fontSize:11,color:'#555'}}>{sub}</div></div>
-            <div onClick={()=>setPrefs(p=>({...p,[k]:!p[k]}))} style={{width:36,height:20,background:prefs[k]?'#00853E':'#2a2a2a',borderRadius:10,position:'relative',cursor:'pointer',transition:'background .2s',flexShrink:0}}>
-              <div style={{position:'absolute',top:3,left:prefs[k]?19:3,width:14,height:14,background:'#fff',borderRadius:'50%',transition:'left .2s'}}/>
-            </div>
+        <p className="card-body" style={{margin:0}}>
+          Searches every conflict-free combination of the courses you added, then ranks them.
+        </p>
+
+        <div>
+          {OPTIONS.map(({k,label,sub,hard})=>(
+            <label key={k} style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,padding:'9px 0',borderBottom:'1px solid var(--color-neutral-100)',cursor:'pointer'}}>
+              <span>
+                <span style={{fontSize:13,display:'flex',alignItems:'center',gap:6}}>
+                  {label}{hard && <span className="tag tag-outline" style={{fontSize:9,padding:'0 5px'}}>filter</span>}
+                </span>
+                <span className="text-muted" style={{fontSize:11}}>{sub}</span>
+              </span>
+              <input type="checkbox" checked={prefs[k]} onChange={()=>setPrefs(p=>({...p,[k]:!p[k]}))}
+                style={{width:16,height:16,accentColor:'var(--color-accent)',flexShrink:0,cursor:'pointer'}}/>
+            </label>
+          ))}
+        </div>
+
+        {result && (
+          <div style={{padding:'10px 12px',borderRadius:'var(--radius-sm)',fontSize:12,
+            background:result.ok?'var(--color-accent-soft)':'var(--color-danger-soft)',
+            border:`1px solid ${result.ok?'var(--color-accent-line)':'var(--color-danger-line)'}`,
+            color:result.ok?'var(--color-accent-text)':'var(--color-danger)'}}>
+            {result.ok ? (
+              <>
+                <div style={{fontWeight:700}}>
+                  {result.stats.feasible.toLocaleString()}{result.stats.truncated?'+':''} schedule{result.stats.feasible===1?'':'s'} fit — showing the best {result.count}
+                </div>
+                <div style={{fontSize:11,opacity:.85,marginTop:3}}>Use ← → to flip through them. Searched {result.stats.explored.toLocaleString()} combinations.</div>
+              </>
+            ) : <div style={{fontWeight:700}}>Nothing fits all of these courses together.</div>}
+
+            {result.stats.blockedGroups.map((b,i)=>(
+              <div key={i} style={{fontSize:11,marginTop:5,lineHeight:1.5,color:'var(--color-danger)'}}>
+                <b>{b.label}</b> — {b.reason}
+              </div>
+            ))}
+            {result.stats.filtered.length>0 && (
+              <div style={{fontSize:11,marginTop:5,opacity:.85}}>
+                Filters removed {result.stats.filtered.map(f=>`${f.removed} from ${f.label}`).join(', ')}.
+              </div>
+            )}
           </div>
-        ))}
-        {result&&<div style={{marginTop:12,padding:'8px 12px',borderRadius:8,fontSize:12,fontWeight:500,background:result.ok?'#0d2016':'#2a1010',border:`1px solid ${result.ok?'#00853E':'#C0392B'}`,color:result.ok?'#4CAF50':'#F08080'}}>
-          {result.ok?`✓ Found ${result.count} valid schedules — use ← → to browse them!`:'No valid schedules found. Try relaxing constraints.'}
-        </div>}
-        <div style={{display:'flex',gap:8,marginTop:16,justifyContent:'flex-end'}}>
-          <button onClick={onClose} style={{padding:'8px 18px',borderRadius:8,background:'transparent',border:'1px solid #2a2a2a',color:'#777',cursor:'pointer',fontFamily:'inherit',fontSize:13}}>Cancel</button>
-          <button onClick={run} disabled={loading} style={{padding:'8px 18px',borderRadius:8,background:'#00853E',border:'none',color:'#fff',fontWeight:700,cursor:loading?'wait':'pointer',fontFamily:'inherit',fontSize:13,display:'flex',alignItems:'center',gap:6}}>
-            {loading?<Spinner/>:null} Generate ⚡
+        )}
+
+        <div style={{display:'flex',gap:8,justifyContent:'flex-end'}}>
+          <button className="btn btn-ghost" onClick={onClose}>Cancel</button>
+          <button className="btn btn-primary" onClick={run} disabled={loading}>
+            {loading && <Spinner size={12}/>} Find schedules
           </button>
         </div>
       </div>
     </div>
+  );
+}
+
+// ─── THEME TOGGLE ────────────────────────────────────────────────────────────
+function ThemeToggle() {
+  const { mode, cycle, isDark } = useTheme();
+  const icon  = mode==='system' ? (isDark?'◐':'◑') : mode==='dark' ? '☾' : '☀';
+  const label = mode==='system' ? 'System' : mode==='dark' ? 'Dark' : 'Light';
+  return (
+    <button className="btn btn-ghost btn-sm" onClick={cycle}
+      title={`Theme: ${label}${mode==='system'?` — following your device, currently ${isDark?'dark':'light'}`:''}. Click to change.`}
+      aria-label={`Theme: ${label}. Click to change.`}>
+      <span aria-hidden="true">{icon}</span> {label}
+    </button>
   );
 }
 
 // ─── ICS EXPORT ──────────────────────────────────────────────────────────────
 function doExportICS(groups, selected) {
-  const byday={Monday:'MO',Tuesday:'TU',Wednesday:'WE',Thursday:'TH',Friday:'FR'};
-  const pad=n=>String(n).padStart(2,'0');
-  let ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//UNT Schedule Builder//EN\r\n';
-  for(const[gid,sid]of Object.entries(selected)){
-    const g=groups.find(x=>x.groupId===gid);if(!g)continue;
-    let sec=null,ck=null;
-    for(const c of g.courses){sec=c.sections?.find(s=>s.id===sid);if(sec){ck=c.key;break;}}
-    if(!sec)continue;
-    for(const m of sec.meetings||[]){
-      if(!m.days?.length)continue;
-      const bydayStr=m.days.map(d=>byday[d]).filter(Boolean).join(',');
-      ics+=`BEGIN:VEVENT\r\nSUMMARY:${ck}${m.component&&m.component!=='Lecture'?' ('+m.component+')':''}\r\n`;
-      ics+=`DTSTART;TZID=America/Chicago:20260817T${pad(m.startH)}${pad(m.startM)}00\r\n`;
-      ics+=`DTEND;TZID=America/Chicago:20260817T${pad(m.endH)}${pad(m.endM)}00\r\n`;
-      ics+=`RRULE:FREQ=WEEKLY;BYDAY=${bydayStr};UNTIL=20261211T235959Z\r\n`;
-      ics+=`LOCATION:${m.room}\r\nDESCRIPTION:${ck} – ${sec.instructor} | CRN ${sec.crn}\r\nEND:VEVENT\r\n`;
+  const byday = {Monday:'MO',Tuesday:'TU',Wednesday:'WE',Thursday:'TH',Friday:'FR'};
+  const pad = n => String(n).padStart(2,'0');
+  let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//UNT Schedule Builder//EN\r\n';
+  for (const [gid,sid] of Object.entries(selected)) {
+    const g = groups.find(x=>x.groupId===gid); if(!g) continue;
+    let sec=null, ck=null;
+    for (const c of g.courses) { sec=c.sections?.find(s=>s.id===sid); if(sec){ck=c.key;break;} }
+    if(!sec) continue;
+    for (const m of sec.meetings||[]) {
+      if(!m.days?.length) continue;
+      const days = m.days.map(d=>byday[d]).filter(Boolean).join(',');
+      ics += `BEGIN:VEVENT\r\nSUMMARY:${ck}${m.component&&m.component!=='Lecture'?` (${m.component})`:''}\r\n`;
+      ics += `DTSTART;TZID=America/Chicago:20260817T${pad(m.startH)}${pad(m.startM)}00\r\n`;
+      ics += `DTEND;TZID=America/Chicago:20260817T${pad(m.endH)}${pad(m.endM)}00\r\n`;
+      ics += `RRULE:FREQ=WEEKLY;BYDAY=${days};UNTIL=20261211T235959Z\r\n`;
+      ics += `LOCATION:${m.room}\r\nDESCRIPTION:${ck} – ${sec.instructor} | CRN ${sec.crn}\r\nEND:VEVENT\r\n`;
     }
   }
-  ics+='END:VCALENDAR';
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
-  a.download='UNT_Fall2026.ics';a.click();
+  ics += 'END:VCALENDAR';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  a.download = 'UNT_Fall2026.ics';
+  a.click();
 }
 
-// ─── SEARCH BAR ──────────────────────────────────────────────────────────────
+// ─── SEARCH ──────────────────────────────────────────────────────────────────
 function SearchBar({ onAdd, showToast }) {
-  const [val,setVal]=useState('');
-  const [loading,setLoading]=useState(false);
-  const [sugg,setSugg]=useState([]);
-  const onChange=e=>{const v=e.target.value;setVal(v);const last=v.split(',').pop().trim();setSugg(last.length>=3?searchCourses(last):[]);};
-  const submit=async(override)=>{
-    const input=(override??val).trim();if(!input)return;setSugg([]);
-    const parts=input.split(/[,\/]+/).map(s=>s.trim()).filter(Boolean);
-    const parsed=parts.map(parseCourseCode).filter(Boolean);
-    if(!parsed.length){showToast('Try "MATH 2700" or "HIST 2610, HIST 2620"','error');return;}
+  const [val,setVal] = useState('');
+  const [loading,setLoading] = useState(false);
+  const [sugg,setSugg] = useState([]);
+
+  const onChange = e => {
+    const v = e.target.value; setVal(v);
+    const last = v.split(',').pop().trim();
+    const hits = last.length>=2 ? searchCourses(last) : [];
+    setSugg(hits);
+    // Warm the chunks behind the visible suggestions so Enter feels instant.
+    for (const h of hits.slice(0,3)) prefetchSubject(h.key.split(' ')[0]);
+  };
+
+  const submit = async override => {
+    const input = (override ?? val).trim();
+    if(!input) return;
+    setSugg([]);
+    const parsed = input.split(/[,\/]+/).map(s=>s.trim()).filter(Boolean).map(parseCourseCode).filter(Boolean);
+    if(!parsed.length){ showToast('Try a course code like MATH 2700','error'); return; }
     setLoading(true);
-    try{
-      const objs=await Promise.all(parsed.map(async p=>{
-        const{sections,source}=await fetchSectionsForCourse(p.subject,p.course);
-        if(!sections.length)return null;
-        const courseData = (await import('./courseData.js')).REAL_COURSES[p.key];
-        return{key:p.key,subject:p.subject,course:p.course,name:sections[0]?.title||p.key,credits:sections[0]?.credits||3,sections,source,notes:courseData?.notes,verified:courseData?.verified!==false};
-      }));
-      const valid=objs.filter(Boolean);
-      if(!valid.length)showToast(`No data for "${input}"`,'error');
-      else{onAdd(valid);setVal('');}
-    }finally{setLoading(false);}
-  };
-  return(
-    <div style={{position:'relative'}}>
-      <div style={{display:'flex',gap:6}}>
-        <input value={val} onChange={onChange}
-          onKeyDown={e=>{if(e.key==='Enter'){setSugg([]);submit();}if(e.key==='Escape')setSugg([]);}}
-          placeholder="MATH 2700   or   HIST 2610, HIST 2620 for alternates…"
-          style={{flex:1,background:'#181818',border:'1px solid #2a2a2a',borderRadius:8,padding:'8px 12px',color:'#fff',fontSize:13,outline:'none'}}
-          onFocus={e=>e.target.style.borderColor='#00853E'}
-          onBlur={e=>{e.target.style.borderColor='#2a2a2a';setTimeout(()=>setSugg([]),160);}}
-        />
-        <button onClick={()=>submit()} disabled={loading} style={{background:'#00853E',border:'none',borderRadius:8,padding:'8px 16px',color:'#fff',fontFamily:'inherit',fontWeight:700,fontSize:13,cursor:loading?'wait':'pointer',display:'flex',alignItems:'center',gap:6,flexShrink:0}}>
-          {loading?<Spinner/>:'Search'}
-        </button>
-      </div>
-      {sugg.length>0&&<div style={{position:'absolute',top:'100%',left:0,right:52,marginTop:4,background:'#1a1a1a',border:'1px solid #2a2a2a',borderRadius:8,overflow:'hidden',zIndex:100}}>
-        {sugg.map(s=>(
-          <div key={s.key} onMouseDown={()=>{const p=val.split(',');p[p.length-1]=' '+s.key;setVal(p.join(',').trimStart());setSugg([]);}}
-            style={{padding:'8px 12px',cursor:'pointer',fontSize:13,display:'flex',alignItems:'center',gap:10}}
-            onMouseEnter={e=>e.currentTarget.style.background='#242424'}
-            onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
-            <span style={{fontFamily:'DM Mono,monospace',color:'#00853E',fontSize:12,fontWeight:700,flexShrink:0}}>{s.key}</span>
-            <span style={{color:'#555',fontSize:12,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',flex:1}}>{s.name}</span>
-            {!s.verified&&<span style={{fontSize:9,color:'#E5A020',flexShrink:0}}>⚠</span>}
-            <span style={{color:'#333',fontSize:11,flexShrink:0}}>{s.credits}cr</span>
-          </div>
-        ))}
-      </div>}
-    </div>
-  );
-}
-
-// ─── COOKIE MODAL ─────────────────────────────────────────────────────────────
-function CookieModal({ onClose, onSaved }) {
-  const [val, setVal]         = useState('');
-  const [saving, setSaving]   = useState(false);
-  const [status, setStatus]   = useState(null); // null | 'ok' | 'error'
-  const [os, setOs]           = useState('windows'); // 'windows' | 'mac'
-  const [step, setStep]       = useState(1); // which step is highlighted
-
-  const save = async () => {
-    if (!val.trim()) return;
-    setSaving(true);
     try {
-      const r = await fetch('/api/cookie', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cookie: val.trim() }),
-      });
-      const d = await r.json();
-      if (d.ok) { setStatus('ok'); setTimeout(() => { onSaved(); onClose(); }, 1200); }
-      else setStatus('error');
-    } catch { setStatus('error'); }
-    setSaving(false);
+      const objs = await Promise.all(parsed.map(async p=>{
+        const { sections, source } = await fetchSectionsForCourse(p.subject,p.course);
+        if(!sections.length) return null;
+        const meta = lookupCourse(p.key);
+        return { key:p.key, subject:p.subject, course:p.course,
+          name: sections[0]?.title || meta?.name || p.key,
+          credits: sections[0]?.credits || meta?.credits || 3,
+          sections, source, notes: meta?.notes, verified: meta?.verified !== false };
+      }));
+      const valid = objs.filter(Boolean);
+      if(!valid.length) showToast(`No sections found for "${input}"`,'error');
+      else { onAdd(valid); setVal(''); }
+    } finally { setLoading(false); }
   };
-
-  const STEPS = [
-    {
-      n: 1,
-      title: 'Open Chrome and go to my.unt.edu',
-      detail: 'Must be Chrome or Edge — Safari and Firefox store cookies differently.',
-      visual: (
-        <div style={{background:'#0d1520',borderRadius:6,padding:'8px 12px',fontFamily:'DM Mono,monospace',fontSize:11,color:'#60A0E0',marginTop:6}}>
-          🌐 my.unt.edu
-        </div>
-      ),
-    },
-    {
-      n: 2,
-      title: 'Log in with your EUID and password',
-      detail: 'Complete any DUO/2FA prompts until you reach the MyUNT home page.',
-    },
-    {
-      n: 3,
-      title: 'Search for any class (e.g. MATH 1710)',
-      detail: 'Click the "Enrollment" tile → "Class Search and Enroll" → search for any course. You just need a page to load that talks to the server.',
-    },
-    {
-      n: 4,
-      title: 'Open DevTools',
-      detail: os === 'windows'
-        ? 'Press F12  —or—  press Ctrl + Shift + I  —or—  right-click anywhere on the page and choose "Inspect".'
-        : 'Press Cmd + Option + I  —or—  right-click anywhere on the page and choose "Inspect".',
-      visual: (
-        <div style={{background:'#1a1a1a',borderRadius:6,padding:'8px 12px',marginTop:6,border:'1px solid #2a2a2a'}}>
-          <div style={{fontSize:11,color:'#777',marginBottom:4}}>A panel opens on the right or bottom of your screen. It looks like:</div>
-          <div style={{display:'flex',gap:12,fontSize:11,fontFamily:'DM Mono,monospace'}}>
-            {['Elements','Console','Sources','Network','Application'].map((t,i) => (
-              <span key={t} style={{color: i===3?'#fff':'#555', borderBottom: i===3?'2px solid #00853E':'none', paddingBottom:2}}>{t}</span>
-            ))}
-          </div>
-          <div style={{fontSize:11,color:'#00853E',marginTop:6,fontWeight:700}}>→ Click the "Network" tab</div>
-        </div>
-      ),
-    },
-    {
-      n: 5,
-      title: 'Reload the page with DevTools open',
-      detail: os === 'windows'
-        ? 'Press F5 or Ctrl + R to reload. You\'ll see requests start filling the Network panel list.'
-        : 'Press Cmd + R to reload. You\'ll see requests start filling the Network panel list.',
-      visual: (
-        <div style={{background:'#1a1a1a',borderRadius:6,padding:'8px 12px',marginTop:6,border:'1px solid #2a2a2a'}}>
-          <div style={{fontSize:11,color:'#777',marginBottom:6}}>The Network tab will fill up with a list of requests. Look for ones that start with <span style={{color:'#60A0E0',fontFamily:'DM Mono,monospace'}}>ps</span> or contain <span style={{color:'#60A0E0',fontFamily:'DM Mono,monospace'}}>my.unt.edu</span></div>
-          <div style={{display:'flex',flexDirection:'column',gap:4}}>
-            {['SSR_MD_SP_FL.GBL?...', 'IScript_ClassSearch?...', 'PT_PAGECONT.GBL?...'].map(name => (
-              <div key={name} style={{display:'flex',alignItems:'center',gap:8,padding:'4px 8px',background:'#111',borderRadius:4}}>
-                <span style={{width:8,height:8,borderRadius:'50%',background:'#4CAF50',flexShrink:0}}/>
-                <span style={{fontSize:11,fontFamily:'DM Mono,monospace',color:'#888'}}>{name}</span>
-              </div>
-            ))}
-          </div>
-          <div style={{fontSize:11,color:'#E5A020',marginTop:6}}>→ Click on any one of these rows</div>
-        </div>
-      ),
-    },
-    {
-      n: 6,
-      title: 'Find the "Request Headers" section',
-      detail: 'After clicking a request, a panel opens on the right. Scroll down until you see a section called "Request Headers".',
-      visual: (
-        <div style={{background:'#1a1a1a',borderRadius:6,padding:'8px 12px',marginTop:6,border:'1px solid #2a2a2a'}}>
-          <div style={{fontSize:11,color:'#777',marginBottom:6}}>The right panel shows tabs — click <span style={{color:'#fff',fontWeight:700}}>"Headers"</span> if it isn't already selected</div>
-          <div style={{display:'flex',gap:10,fontSize:11,marginBottom:8}}>
-            {['Headers','Payload','Preview','Response'].map((t,i) => (
-              <span key={t} style={{color:i===0?'#fff':'#555',borderBottom:i===0?'2px solid #60A0E0':'none',paddingBottom:2}}>{t}</span>
-            ))}
-          </div>
-          <div style={{borderLeft:'2px solid #333',paddingLeft:8}}>
-            <div style={{fontSize:11,color:'#555',marginBottom:4}}>▼ Request Headers</div>
-            <div style={{fontSize:11,fontFamily:'DM Mono,monospace',lineHeight:2}}>
-              <span style={{color:'#888'}}>:method: </span><span style={{color:'#aaa'}}>POST</span><br/>
-              <span style={{color:'#888'}}>accept: </span><span style={{color:'#aaa'}}>text/html</span><br/>
-              <span style={{color:'#E5A020',fontWeight:700}}>cookie: </span><span style={{color:'#E5A020'}}>PS_TOKEN=abc123... </span><span style={{color:'#555'}}>← THIS ONE</span>
-            </div>
-          </div>
-        </div>
-      ),
-    },
-    {
-      n: 7,
-      title: 'Copy the entire cookie value',
-      detail: 'The cookie line starts with "cookie:" and the value is very long (hundreds of characters). You need ALL of it.',
-      visual: (
-        <div style={{background:'#1a1a1a',borderRadius:6,padding:'8px 12px',marginTop:6,border:'1px solid #2a2a2a'}}>
-          <div style={{fontSize:11,color:'#777',marginBottom:6}}>Two ways to copy it:</div>
-          <div style={{display:'flex',flexDirection:'column',gap:6}}>
-            <div style={{padding:'6px 10px',background:'#0d2016',borderRadius:4,border:'1px solid #00853E30'}}>
-              <div style={{fontSize:11,fontWeight:700,color:'#4CAF50',marginBottom:2}}>Option A — Right-click method (easiest)</div>
-              <div style={{fontSize:11,color:'#aaa',lineHeight:1.6}}>Right-click directly on the <span style={{fontFamily:'DM Mono,monospace',color:'#E5A020'}}>cookie:</span> row → choose <span style={{color:'#fff',fontWeight:700}}>"Copy value"</span></div>
-            </div>
-            <div style={{padding:'6px 10px',background:'#0d1825',borderRadius:4,border:'1px solid #60A0E030'}}>
-              <div style={{fontSize:11,fontWeight:700,color:'#60A0E0',marginBottom:2}}>Option B — Manual select</div>
-              <div style={{fontSize:11,color:'#aaa',lineHeight:1.6}}>
-                Click at the very beginning of the value after <span style={{fontFamily:'DM Mono,monospace',color:'#E5A020'}}>cookie: </span>
-                → press {os==='windows'?<span style={{fontFamily:'DM Mono,monospace',color:'#fff'}}>Ctrl+A</span>:<span style={{fontFamily:'DM Mono,monospace',color:'#fff'}}>Cmd+A</span>} to select all → {os==='windows'?<span style={{fontFamily:'DM Mono,monospace',color:'#fff'}}>Ctrl+C</span>:<span style={{fontFamily:'DM Mono,monospace',color:'#fff'}}>Cmd+C</span>} to copy
-              </div>
-            </div>
-          </div>
-          <div style={{fontSize:11,color:'#555',marginTop:6}}>The copied text will start with something like <span style={{fontFamily:'DM Mono,monospace',color:'#aaa'}}>PS_TOKEN=...</span> or <span style={{fontFamily:'DM Mono,monospace',color:'#aaa'}}>CDSSO_COOKIE=...</span></div>
-        </div>
-      ),
-    },
-    {
-      n: 8,
-      title: 'Paste it in the box below and click Save',
-      detail: 'The value will be very long — that\'s completely normal. It\'s just an authentication token.',
-    },
-  ];
 
   return (
-    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,.85)',zIndex:300,display:'flex',alignItems:'center',justifyContent:'center',padding:16}}>
-      <div style={{background:'#111',border:'1px solid #2a2a2a',borderRadius:12,width:580,maxWidth:'100%',maxHeight:'90vh',display:'flex',flexDirection:'column',overflow:'hidden'}}>
-
-        {/* Header */}
-        <div style={{padding:'16px 20px',borderBottom:'1px solid #1a1a1a',display:'flex',alignItems:'center',justifyContent:'space-between',flexShrink:0}}>
-          <div>
-            <div style={{fontSize:16,fontWeight:700}}>🔑 Connect to Live UNT Data</div>
-            <div style={{fontSize:11,color:'#555',marginTop:2}}>Fetches real section data, instructors, and seat counts from myUNT</div>
-          </div>
-          <button onClick={onClose} style={{background:'none',border:'none',color:'#555',fontSize:22,cursor:'pointer',lineHeight:1,padding:'0 4px'}}>×</button>
-        </div>
-
-        {/* OS toggle */}
-        <div style={{padding:'10px 20px',borderBottom:'1px solid #1a1a1a',display:'flex',alignItems:'center',gap:8,flexShrink:0}}>
-          <span style={{fontSize:11,color:'#555'}}>My computer:</span>
-          {['windows','mac'].map(o => (
-            <button key={o} onClick={()=>setOs(o)} style={{
-              padding:'3px 12px',borderRadius:20,fontSize:11,fontWeight:600,cursor:'pointer',fontFamily:'inherit',
-              background:os===o?'#00853E':'transparent',
-              color:os===o?'#fff':'#555',
-              border:`1px solid ${os===o?'#00853E':'#2a2a2a'}`,
-            }}>
-              {o==='windows'?'💻 Windows':'🍎 Mac'}
-            </button>
-          ))}
-        </div>
-
-        {/* Steps list + detail — scrollable */}
-        <div style={{overflowY:'auto',padding:'12px 20px',flex:1}}>
-
-          {STEPS.map(s => (
-            <div key={s.n}
-              onClick={()=>setStep(s.n)}
-              style={{
-                marginBottom:8,
-                border:`1px solid ${step===s.n?'#00853E':'#1a1a1a'}`,
-                borderRadius:8,
-                overflow:'hidden',
-                cursor:'pointer',
-                transition:'border-color .15s',
-              }}>
-              {/* Step header row */}
-              <div style={{
-                display:'flex',alignItems:'center',gap:10,
-                padding:'10px 12px',
-                background: step===s.n?'#0d2016':'#181818',
-              }}>
-                <div style={{
-                  width:24,height:24,borderRadius:'50%',flexShrink:0,
-                  background:step===s.n?'#00853E':'#2a2a2a',
-                  color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',
-                  fontSize:11,fontWeight:700,
-                }}>
-                  {s.n}
-                </div>
-                <span style={{fontSize:13,fontWeight:600,color:step===s.n?'#fff':'#aaa'}}>{s.title}</span>
-                <span style={{marginLeft:'auto',color:'#444',fontSize:12}}>{step===s.n?'▲':'▼'}</span>
-              </div>
-
-              {/* Expanded detail */}
-              {step===s.n && (
-                <div style={{padding:'10px 14px',background:'#0d0d0d',borderTop:'1px solid #1a1a1a'}}>
-                  <div style={{fontSize:12,color:'#999',lineHeight:1.7,marginBottom:s.visual?0:0}}>{s.detail}</div>
-                  {s.visual}
-                </div>
-              )}
-            </div>
-          ))}
-
-          {/* Paste area */}
-          <div style={{marginTop:8}}>
-            <div style={{fontSize:12,color:'#aaa',marginBottom:6,fontWeight:600}}>
-              Paste your cookie here:
-            </div>
-            <textarea
-              value={val}
-              onChange={e => { setVal(e.target.value); if(status) setStatus(null); setStep(8); }}
-              placeholder="PS_TOKEN=eyJ0eXAiOiJKV1Qi... (will be very long, 500+ characters)"
-              style={{
-                width:'100%', height:80, background:'#1a1a1a',
-                border:`1px solid ${val.length>50?'#00853E':'#2a2a2a'}`,
-                borderRadius:8, padding:'8px 12px', color:'#fff', fontSize:11,
-                fontFamily:'DM Mono,monospace', resize:'none', outline:'none',
-                boxSizing:'border-box', transition:'border-color .2s',
-              }}
-            />
-            {val.length > 0 && val.length < 50 && (
-              <div style={{fontSize:11,color:'#E5A020',marginTop:4}}>⚠ That looks too short — the cookie should be 500+ characters. Make sure you copied the entire value.</div>
-            )}
-            {val.length >= 50 && (
-              <div style={{fontSize:11,color:'#4CAF50',marginTop:4}}>✓ Looks good — {val.length} characters</div>
-            )}
-          </div>
-
-          {status==='ok'    && <div style={{fontSize:13,color:'#4CAF50',marginTop:10,fontWeight:600}}>✓ Cookie saved! Live data is now enabled.</div>}
-          {status==='error' && (
-            <div style={{fontSize:12,color:'#F08080',marginTop:10,lineHeight:1.6}}>
-              Could not save cookie. Make sure the backend is running:<br/>
-              <span style={{fontFamily:'DM Mono,monospace',fontSize:11,color:'#aaa'}}>cd unt-scheduler/backend &amp;&amp; node server.js</span>
-            </div>
-          )}
-        </div>
-
-        {/* Footer */}
-        <div style={{padding:'12px 20px',borderTop:'1px solid #1a1a1a',display:'flex',gap:8,justifyContent:'flex-end',flexShrink:0,background:'#0d0d0d'}}>
-          <button onClick={onClose} style={{padding:'8px 18px',borderRadius:8,background:'transparent',border:'1px solid #2a2a2a',color:'#666',cursor:'pointer',fontFamily:'inherit',fontSize:13}}>
-            Skip for now
-          </button>
-          <button
-            onClick={save}
-            disabled={saving || val.length < 50}
-            style={{
-              padding:'8px 22px',borderRadius:8,background:'#00853E',border:'none',
-              color:'#fff',fontWeight:700,cursor:saving||val.length<50?'not-allowed':'pointer',
-              fontFamily:'inherit',fontSize:13,
-              opacity:saving||val.length<50?0.5:1,
-              transition:'opacity .15s',
-            }}>
-            {saving ? 'Saving…' : 'Save & Enable Live Data'}
-          </button>
-        </div>
+    <div style={{position:'relative'}}>
+      <div style={{display:'flex',gap:6}}>
+        <input className="input" value={val} onChange={onChange}
+          onKeyDown={e=>{ if(e.key==='Enter'){setSugg([]);submit();} if(e.key==='Escape')setSugg([]); }}
+          onBlur={()=>setTimeout(()=>setSugg([]),160)}
+          placeholder="Search courses, subjects, professors"
+          aria-label="Search courses"/>
+        <button className="btn btn-primary" onClick={()=>submit()} disabled={loading}>
+          {loading ? <Spinner size={12}/> : 'Add'}
+        </button>
       </div>
+      <div className="text-muted" style={{fontSize:11,marginTop:5}}>
+        Comma-separate alternates: <span className="mono">HIST 2610, HIST 2620</span>
+      </div>
+
+      {sugg.length>0 && (
+        <div className="card elev-sm" style={{position:'absolute',top:'calc(100% - 16px)',left:0,right:0,padding:0,gap:0,zIndex:100,overflow:'hidden',maxHeight:330,overflowY:'auto'}}>
+          {sugg.map(s=>(
+            <div key={s.key} role="button" tabIndex={0}
+              onMouseDown={()=>{ const p=val.split(','); p[p.length-1]=' '+s.key; setVal(p.join(',').trimStart()); setSugg([]); }}
+              style={{padding:'8px 12px',cursor:'pointer',fontSize:13,display:'flex',alignItems:'center',gap:8,borderBottom:'1px solid var(--color-neutral-100)'}}
+              onMouseEnter={e=>e.currentTarget.style.background='var(--color-neutral-100)'}
+              onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
+              <span className="mono" style={{color:'var(--color-accent-text)',fontSize:12,fontWeight:600,flexShrink:0}}>{s.key}</span>
+              <span className="text-muted" style={{fontSize:12,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',flex:1}}>{s.name}</span>
+              {s.matchedOn==='instructor' && <span className="tag tag-info">prof</span>}
+              {s.tams && <span className="tag tag-violet">TAMS</span>}
+              <span className="text-muted mono" style={{fontSize:11,flexShrink:0}}>{s.sectionCount} sec</span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
-// ─── MAIN APP ─────────────────────────────────────────────────────────────────
+// ─── SCHEDULE OPTIONS TABLE ──────────────────────────────────────────────────
+// The generated schedules, compared on the numbers that decide between them.
+export function ScheduleOptions({ schedules, idx, stats, onPick }) {
+  if (!schedules.length) return null;
+  const shown = schedules.slice(0, 12);
+  return (
+    <div className="card elev-sm">
+      <div className="card-kicker">Compare</div>
+      <div className="card-title">Schedule options</div>
+      <table className="table">
+        <thead><tr><th>Opt</th><th>Hrs</th><th>Days</th><th>Gaps</th><th>Starts</th></tr></thead>
+        <tbody>
+          {shown.map((s,i)=>{
+            const m = s.metrics;
+            const earliest = m.earliest!=null ? fmtTime(Math.floor(m.earliest/60), m.earliest%60) : '—';
+            return (
+              <tr key={i} onClick={()=>onPick(i)} className={i===idx?'is-active':''}
+                title={s.breakdown.map(b=>`${b.label}: ${b.points>0?'+':''}${b.points.toFixed(1)}`).join('\n')}>
+                <td><b>{String.fromCharCode(65+i)}</b></td>
+                <td>{s.credits}</td>
+                <td>{m.daysOnCampus}</td>
+                <td>{Math.round(m.gapMinutes/60*10)/10}h</td>
+                <td className="mono" style={{fontSize:12}}>{earliest}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p className="card-body" style={{margin:0}}>
+        {schedules.length>shown.length && `Showing ${shown.length} of ${schedules.length} ranked options. `}
+        {stats?.feasible>schedules.length && `${stats.feasible.toLocaleString()}${stats.truncated?'+':''} fit in total. `}
+        Use ← → to step through them.
+      </p>
+    </div>
+  );
+}
+
+// ─── PROFESSOR RAIL CARD ─────────────────────────────────────────────────────
+export function ProfessorCard({ entry }) {
+  if (!entry) return null;
+  const { instructor, rmp, courseKey } = entry;
+  const rel = courseRelevance(rmp, courseKey);
+  return (
+    <div className="card elev-sm">
+      <div className="card-kicker">Professor</div>
+      <div className="card-title">{instructor}</div>
+      {!rmp ? (
+        <p className="card-body" style={{margin:0}}>
+          No Rate My Professor page found for this instructor. That usually means they're new to UNT, not that they're bad.
+        </p>
+      ) : (
+        <>
+          <div style={{display:'flex',flexDirection:'column',gap:6,fontSize:13}}>
+            <div style={{display:'flex',justifyContent:'space-between'}}><span className="text-muted">Overall</span><b>{rmp.rating?.toFixed(1)} / 5</b></div>
+            <div style={{display:'flex',justifyContent:'space-between'}}><span className="text-muted">Difficulty</span><b>{rmp.difficulty!=null?`${rmp.difficulty.toFixed(1)} / 5`:'—'}</b></div>
+            <div style={{display:'flex',justifyContent:'space-between'}}><span className="text-muted">Would take again</span><b>{rmp.wouldTakeAgain!=null?`${Math.round(rmp.wouldTakeAgain)}%`:'—'}</b></div>
+          </div>
+          {rmp.distribution && <Distribution dist={rmp.distribution}/>}
+          <p className="card-body" style={{margin:0}}>
+            {rel > 0
+              ? <>{rel} of {rmp.count} ratings are for <span className="mono">{courseKey}</span> — the average is about the course you're taking.</>
+              : <>None of the {rmp.count} ratings are for <span className="mono">{courseKey}</span>{rmp.courses?.length?<>, mostly <span className="mono">{rmp.courses[0].code}</span></>:''}. Read the average with that in mind.</>}
+          </p>
+          {rmp.url && <a className="btn btn-secondary btn-block" href={rmp.url} target="_blank" rel="noreferrer" style={{textDecoration:'none'}}>Read reviews ↗</a>}
+        </>
+      )}
+    </div>
+  );
+}
+
+// ─── MAIN APP ────────────────────────────────────────────────────────────────
 export default function App() {
   const sched = useScheduler();
-  const [toast, setToast]         = useState({msg:'',type:'success'});
-  const [showAuto, setShowAuto]   = useState(false);
+  const [toast, setToast]           = useState({msg:'',type:'success'});
+  const [showAuto, setShowAuto]     = useState(false);
   const [typeFilter, setTypeFilter] = useState('all');
-  const [tamsMode, setTamsMode]   = useState(false);
-  const [rmpScores, setRmpScores] = useState({});
+  const [seatsFilter, setSeatsFilter] = useState('all');
+  const [rmpScores, setRmpScores]   = useState({});
   const [showCookie, setShowCookie] = useState(false);
-  const [isLive, setIsLive]       = useState(false);
+  const [isLive, setIsLive]         = useState(false);
+  const [compareGroup, setCompareGroup] = useState(null);
+  const [catalogInfo, setCatalogInfo]   = useState(null);
   const toastTimer = useRef();
 
-  // TAMS violations computed on every change
-  const tamsViolations = tamsMode ? validateTAMS(sched.groups, sched.selected) : [];
+  // TAMS mode is opt-in and the choice sticks.
+  const [tamsMode, setTamsMode] = useState(() => {
+    try { return localStorage.getItem('unt_tams_mode') === '1'; } catch { return false; }
+  });
+  useEffect(() => { try { localStorage.setItem('unt_tams_mode', tamsMode?'1':'0'); } catch {} }, [tamsMode]);
+  useEffect(() => { ensureCatalog().then(() => setCatalogInfo(catalogMeta())); }, []);
 
-  // Arrow key navigation for permutation browser
-  useEffect(() => {
-    const handler = e => {
-      if (sched.permutations.length === 0) return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); sched.nextPerm(); }
-      if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); sched.prevPerm(); }
-    };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
-  }, [sched.permutations, sched.nextPerm, sched.prevPerm]);
+  const tamsViolations = tamsMode ? validateTAMS(sched.groups, sched.selected) : [];
+  const errorCount = tamsViolations.filter(v=>v.severity==='error').length;
+  const warnCount  = tamsViolations.length - errorCount;
 
   const showToast = useCallback((msg,type='success')=>{
     clearTimeout(toastTimer.current);
     setToast({msg,type});
-    toastTimer.current=setTimeout(()=>setToast({msg:'',type:'success'}),3000);
+    toastTimer.current = setTimeout(()=>setToast({msg:'',type:'success'}),3000);
   },[]);
 
-  const handleAdd = useCallback((courses)=>{
-    const ok=sched.addGroup(courses);
-    if(ok===false)showToast('Already added','error');
-    else showToast(`Added ${courses.map(c=>c.key).join(' / ')}`,'success');
+  // Arrow keys flip through generated schedules.
+  useEffect(() => {
+    const handler = e => {
+      if (!sched.schedules.length) return;
+      if (e.target.matches?.('input, textarea')) return;
+      if (e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); sched.nextSchedule(); }
+      if (e.key==='ArrowLeft' ||e.key==='ArrowUp')  { e.preventDefault(); sched.prevSchedule(); }
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [sched.schedules, sched.nextSchedule, sched.prevSchedule]);
+
+  const handleAdd = useCallback(courses=>{
+    const ok = sched.addGroup(courses);
+    showToast(ok===false ? 'Already added' : `Added ${courses.map(c=>c.key).join(' / ')}`, ok===false?'error':'success');
   },[sched,showToast]);
 
   const handleSelect = useCallback((gid,sid)=>{
-    const r=sched.selectSection(gid,sid,sched.groups);
-    if(!r.ok)showToast(r.error,'error');
-    else showToast('Added to calendar ✓','success');
+    const r = sched.selectSection(gid,sid,sched.groups);
+    if(!r.ok) showToast(r.error,'error');
   },[sched,showToast]);
 
-  const handleRmpLoaded = useCallback((name, rmp) => {
-    setRmpScores(p=>({...p,[name]:rmp}));
-  },[]);
+  const handleRmpLoaded = useCallback((name,rmp)=>{ setRmpScores(p=>({...p,[name]:rmp})); },[]);
+  const handleGenerate  = useCallback(prefs=>sched.runSearch(prefs,rmpScores),[sched,rmpScores]);
 
-  const handleGenerate = useCallback((prefs)=>{
-    return sched.runPermutations(prefs, rmpScores);
-  },[sched,rmpScores]);
+  // Everything currently on the calendar, for the header line and rail.
+  const chosen = useMemo(()=>{
+    const out = [];
+    for (const [gid,sid] of Object.entries(sched.selected)) {
+      const g = sched.groups.find(x=>x.groupId===gid); if(!g) continue;
+      for (const c of g.courses) {
+        const sec = c.sections?.find(s=>s.id===sid);
+        if (sec) { out.push({ sec, courseKey:c.key, instructor:sec.instructor, rmp:rmpScores[sec.instructor]||null }); break; }
+      }
+    }
+    return out;
+  },[sched.selected,sched.groups,rmpScores]);
 
-  const errorCount = tamsViolations.filter(v=>v.severity==='error').length;
-  const warnCount  = tamsViolations.filter(v=>v.severity==='warn').length;
+  // Rail professor: the lowest-rated pick is the one worth a second look.
+  const railProfessor = useMemo(()=>{
+    const rated = chosen.filter(c=>c.rmp?.rating!=null);
+    if (rated.length) return rated.sort((a,b)=>a.rmp.rating-b.rmp.rating)[0];
+    return chosen.find(c=>c.instructor && !['Staff','TBA','None'].includes(c.instructor)) || null;
+  },[chosen]);
+
+  const current = sched.schedules[sched.scheduleIdx];
+  const sectionCount = sched.groups.reduce((n,g)=>n+g.courses.reduce((m,c)=>m+(c.sections?.length||0),0),0);
 
   return (
-    <div style={{display:'flex',flexDirection:'column',height:'100vh',background:'#0A0A0A',overflow:'hidden'}}>
+    <div style={{minHeight:'100vh',display:'flex',flexDirection:'column'}}>
 
       {/* NAV */}
-      <nav style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 16px',height:50,background:'#000',borderBottom:'1px solid #1a1a1a',flexShrink:0,gap:12}}>
-        <div style={{display:'flex',alignItems:'center',gap:10}}>
-          <div style={{width:28,height:28,background:'#00853E',borderRadius:6,display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:11,color:'#fff'}}>UNT</div>
-          <span style={{fontSize:15,fontWeight:700}}>Schedule <span style={{color:'#00853E'}}>Builder</span></span>
+      <nav className="nav" style={{borderBottom:'1px solid var(--color-divider)'}}>
+        <div className="nav-brand" style={{display:'flex',alignItems:'center',gap:10}}>
+          <span aria-hidden="true" style={{width:28,height:28,flex:'none',display:'grid',placeItems:'center',
+            background:'var(--color-accent)',color:'#fff',borderRadius:'var(--radius-sm)',
+            font:'600 8px var(--font-mono)',letterSpacing:'.05em'}}>UNT</span>
+          <span>Scheduler</span>
         </div>
 
-        {/* TAMS Mode toggle — center */}
-        <div style={{display:'flex',alignItems:'center',gap:10}}>
-          <div
-            onClick={()=>setTamsMode(t=>!t)}
-            style={{display:'flex',alignItems:'center',gap:8,padding:'5px 14px',borderRadius:20,cursor:'pointer',background:tamsMode?'#0d2016':'#1a1a1a',border:`1px solid ${tamsMode?'#00853E':'#333'}`,transition:'all .2s',userSelect:'none'}}>
-            <div style={{width:32,height:18,background:tamsMode?'#00853E':'#333',borderRadius:9,position:'relative',transition:'background .2s'}}>
-              <div style={{position:'absolute',top:2,left:tamsMode?16:2,width:14,height:14,background:'#fff',borderRadius:'50%',transition:'left .2s'}}/>
-            </div>
-            <span style={{fontSize:12,fontWeight:700,color:tamsMode?'#4CAF50':'#555'}}>TAMS Mode</span>
-            {tamsMode&&errorCount>0&&<span style={{background:'#C0392B',color:'#fff',fontSize:10,fontWeight:700,padding:'1px 6px',borderRadius:10}}>{errorCount} errors</span>}
-            {tamsMode&&errorCount===0&&warnCount>0&&<span style={{background:'#E5A020',color:'#fff',fontSize:10,fontWeight:700,padding:'1px 6px',borderRadius:10}}>{warnCount} warns</span>}
-            {tamsMode&&errorCount===0&&warnCount===0&&sched.totalCredits>0&&<span style={{color:'#4CAF50',fontSize:10,fontWeight:700}}>✓</span>}
-          </div>
-        </div>
+        <span className="tag tag-neutral" title={catalogInfo?`${catalogInfo.courses} courses · ${catalogInfo.sections} sections`:'Loading catalog…'}>
+          {catalogInfo?.term || 'Fall 2026'}
+        </span>
 
-        <span style={{background:'#0d2016',border:'1px solid #00853E40',color:'#4CAF50',padding:'3px 12px',borderRadius:20,fontSize:11,fontWeight:600,flexShrink:0}}>TAMS · Fall 2026</span>
-        <button
-          onClick={()=>setShowCookie(true)}
-          style={{background:'transparent',border:`1px solid ${isLive?'#00853E':'#333'}`,borderRadius:20,padding:'3px 12px',color:isLive?'#4CAF50':'#555',fontSize:11,fontWeight:600,cursor:'pointer',fontFamily:'inherit',flexShrink:0}}>
-          {isLive ? '● Live Data' : '○ Get Live Data'}
-        </button>
+        <div style={{marginLeft:'auto',display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
+          <label className="btn btn-ghost btn-sm" style={{gap:7}} title="Apply TAMS registration rules">
+            <input type="checkbox" checked={tamsMode} onChange={()=>setTamsMode(t=>!t)}
+              style={{width:14,height:14,accentColor:'var(--color-accent)',cursor:'pointer'}}/>
+            TAMS rules
+            {tamsMode && errorCount>0 && <span className="tag tag-danger">{errorCount}</span>}
+            {tamsMode && errorCount===0 && warnCount>0 && <span className="tag tag-accent-2">{warnCount}</span>}
+            {tamsMode && errorCount===0 && warnCount===0 && sched.totalCredits>0 && <span className="tag tag-accent">ok</span>}
+          </label>
+          <ThemeToggle/>
+          <button className="btn btn-ghost btn-sm" onClick={()=>setShowCookie(true)}>
+            {isLive ? '● Live seats' : '○ Live seats'}
+          </button>
+        </div>
       </nav>
 
       {/* BODY */}
-      <div style={{display:'flex',flex:1,overflow:'hidden'}}>
+      <main className="app-main" style={{display:'grid',gridTemplateColumns:'330px minmax(0,1fr) 290px',
+        gap:'var(--space-5)',padding:'var(--space-5)',alignItems:'start',flex:1}}>
 
-        {/* SIDEBAR */}
-        <div style={{width:370,minWidth:370,background:'#111',borderRight:'1px solid #1a1a1a',display:'flex',flexDirection:'column',overflow:'hidden'}}>
-          <div style={{padding:14,borderBottom:'1px solid #1a1a1a',flexShrink:0}}>
-            <div style={{fontSize:10,fontWeight:700,textTransform:'uppercase',letterSpacing:'.08em',color:'#3a3a3a',marginBottom:8}}>Add Classes</div>
-            <SearchBar onAdd={handleAdd} showToast={showToast}/>
-            <div style={{fontSize:10,color:'#2a2a2a',marginTop:6}}>Comma-separate for alternates: <span style={{color:'#00853E55'}}>HIST 2610, HIST 2620</span></div>
+        {/* LEFT — find classes */}
+        <div className="app-side" style={{display:'flex',flexDirection:'column',gap:'var(--space-3)',minWidth:0}}>
+          <h4 style={{margin:0}}>Find classes</h4>
+          <SearchBar onAdd={handleAdd} showToast={showToast}/>
+
+          <div style={{display:'flex',alignItems:'center',gap:'var(--space-3)',flexWrap:'wrap'}}>
+            <div className="seg">
+              <label className="seg-opt"><input type="radio" name="seats" checked={seatsFilter==='open'} onChange={()=>setSeatsFilter('open')}/>Open seats</label>
+              <label className="seg-opt"><input type="radio" name="seats" checked={seatsFilter==='all'}  onChange={()=>setSeatsFilter('all')}/>All</label>
+            </div>
+            <span className="text-muted" style={{fontSize:12}}>{sectionCount} section{sectionCount===1?'':'s'}</span>
           </div>
-          <TypeFilter active={typeFilter} onChange={setTypeFilter}/>
-          <CreditCounter total={sched.totalCredits} tamsMode={tamsMode}/>
-          {tamsMode&&tamsViolations.length>0&&<TAMSPanel violations={tamsViolations}/>}
-          <div style={{flex:1,overflowY:'auto',padding:12}}>
-            {sched.groups.length===0
-              ?<div style={{display:'flex',flexDirection:'column',alignItems:'center',paddingTop:36,gap:10,textAlign:'center'}}>
-                <div style={{fontSize:28,opacity:.25}}>📚</div>
-                <div style={{fontSize:12,lineHeight:2,color:'#3a3a3a'}}>
-                  <span style={{color:'#00853E'}}>MATH 2700</span> · <span style={{color:'#00853E'}}>MATH 1710</span> · <span style={{color:'#00853E'}}>PHYS 2220</span><br/>
-                  <span style={{color:'#00853E'}}>CHEM 1410</span> · <span style={{color:'#00853E'}}>CHEM 1420</span> · <span style={{color:'#00853E'}}>BIOL 1710</span><br/>
-                  <span style={{color:'#00853E'}}>CSCE 1030</span> · <span style={{color:'#00853E'}}>ENGL 1310</span> · <span style={{color:'#00853E'}}>HIST 2610</span>
-                </div>
+
+          <div className="seg" style={{flexWrap:'wrap'}}>
+            {[['all','All'],['inperson','In-person'],['flipped','Flipped'],['online','Online']].map(([id,label])=>(
+              <label key={id} className="seg-opt">
+                <input type="radio" name="ctype" checked={typeFilter===id} onChange={()=>setTypeFilter(id)}/>{label}
+              </label>
+            ))}
+          </div>
+
+          {sched.groups.length===0 ? (
+            <div className="card" style={{alignItems:'flex-start',gap:6}}>
+              <div className="card-kicker">Start here</div>
+              <p className="card-body" style={{margin:0}}>
+                Add the courses you need. Type a code, a title, or a professor's name —
+                then let the builder find every schedule that fits.
+              </p>
+              <div style={{display:'flex',gap:5,flexWrap:'wrap',marginTop:2}}>
+                {['MATH 1710','CHEM 1410','ENGL 1310','HIST 2610'].map(k=>(
+                  <span key={k} className="tag tag-outline mono">{k}</span>
+                ))}
               </div>
-              :sched.groups.map((g,gi)=>(
-                <CourseGroup key={g.groupId} group={g} gi={gi}
-                  color={sched.colorMap[g.groupId]||COLORS[gi%COLORS.length]}
-                  eliminated={sched.eliminated} selected={sched.selected}
-                  typeFilter={typeFilter} tamsMode={tamsMode}
-                  onRemoveGroup={sched.removeGroup}
-                  onSelect={handleSelect}
-                  onDeselect={sched.deselectSection}
-                  onElim={sched.eliminateSection}
-                  onRestore={sched.restoreSection}
-                  onRmpLoaded={handleRmpLoaded}
-                />
-              ))
-            }
-          </div>
+            </div>
+          ) : sched.groups.map((g,gi)=>(
+            <CourseGroup key={g.groupId} group={g}
+              color={sched.colorMap[g.groupId]||COLORS[gi%COLORS.length]}
+              eliminated={sched.eliminated} selected={sched.selected}
+              typeFilter={typeFilter} seatsFilter={seatsFilter} tamsMode={tamsMode}
+              onRemoveGroup={sched.removeGroup}
+              onSelect={handleSelect}
+              onDeselect={sched.deselectSection}
+              onElim={sched.eliminateSection}
+              onRestore={sched.restoreSection}
+              onRmpLoaded={handleRmpLoaded}
+              onCompare={setCompareGroup}/>
+          ))}
         </div>
 
-        {/* MAIN */}
-        <div style={{flex:1,display:'flex',flexDirection:'column',overflow:'hidden'}}>
-          <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 20px',borderBottom:'1px solid #1a1a1a',flexShrink:0,gap:8,flexWrap:'wrap'}}>
-            <div style={{display:'flex',alignItems:'center',gap:8}}>
-              <button onClick={()=>sched.groups.length?setShowAuto(true):showToast('Add courses first','error')}
-                style={{background:'#00853E',border:'none',borderRadius:8,padding:'7px 16px',color:'#fff',fontFamily:'inherit',fontSize:13,fontWeight:700,cursor:'pointer'}}>
-                ⚡ Auto-Generate
-              </button>
-              <button onClick={()=>{sched.clearSchedule();showToast('Schedule cleared','success');}}
-                style={{background:'transparent',border:'1px solid #2a2a2a',borderRadius:8,padding:'7px 14px',color:'#555',fontFamily:'inherit',fontSize:13,cursor:'pointer'}}>
-                Clear
-              </button>
+        {/* CENTER — the schedule */}
+        <div style={{minWidth:0}}>
+          <div style={{display:'flex',alignItems:'center',gap:'var(--space-3)',marginBottom:'var(--space-3)',flexWrap:'wrap'}}>
+            <div style={{marginRight:'auto'}}>
+              <h3 style={{margin:'0 0 2px'}}>
+                {sched.schedules.length ? `Option ${String.fromCharCode(65+sched.scheduleIdx)}` : 'Your schedule'}
+              </h3>
+              <span className="text-muted" style={{fontSize:13}}>
+                {sched.totalCredits} credit hour{sched.totalCredits===1?'':'s'} · {chosen.length} class{chosen.length===1?'':'es'}
+                {sched.totalCredits>19 && <span style={{color:'var(--color-danger)'}}> · over the 19-hour max</span>}
+                {tamsMode && sched.totalCredits>0 && sched.totalCredits<12 && <span style={{color:'var(--color-accent-2)'}}> · under the TAMS 12-hour minimum</span>}
+              </span>
             </div>
-            <div style={{display:'flex',gap:6}}>
-              <button onClick={()=>doExportICS(sched.groups,sched.selected)}
-                style={{background:'transparent',border:'1px solid #005C2B',borderRadius:8,padding:'7px 14px',color:'#4CAF50',fontFamily:'inherit',fontSize:13,cursor:'pointer'}}>↓ ICS</button>
-              <button onClick={()=>{showToast('Opening print dialog…','success');setTimeout(()=>window.print(),300);}}
-                style={{background:'transparent',border:'1px solid #005C2B',borderRadius:8,padding:'7px 14px',color:'#4CAF50',fontFamily:'inherit',fontSize:13,cursor:'pointer'}}>↓ PDF</button>
+
+            {sched.schedules.length>1 && (
+              <div className="seg no-print">
+                <button className="seg-opt" onClick={sched.prevSchedule} aria-label="Previous schedule">‹</button>
+                <span className="seg-opt mono" style={{cursor:'default'}}>{sched.scheduleIdx+1} / {sched.schedules.length}</span>
+                <button className="seg-opt" onClick={sched.nextSchedule} aria-label="Next schedule">›</button>
+              </div>
+            )}
+
+            <div style={{display:'flex',gap:6}} className="no-print">
+              <button className="btn btn-secondary" onClick={()=>doExportICS(sched.groups,sched.selected)} disabled={!chosen.length}>Export .ics</button>
+              <button className="btn btn-secondary" onClick={()=>{showToast('Opening print dialog…');setTimeout(()=>window.print(),300);}} disabled={!chosen.length}>Print</button>
+              <button className="btn btn-primary blueprint" onClick={()=>sched.groups.length?setShowAuto(true):showToast('Add some courses first','error')}>
+                <i className="corner tl"/><i className="corner tr"/><i className="corner bl"/><i className="corner br"/>
+                Build my schedule
+              </button>
             </div>
           </div>
 
-          {/* Permutation browser bar */}
-          {sched.permutations.length>0&&(
-            <PermBrowser
-              permIdx={sched.permIdx}
-              total={sched.permutations.length}
-              onPrev={sched.prevPerm}
-              onNext={sched.nextPerm}
-              onClose={()=>sched.clearSchedule()}
-            />
+          {/* Conflict / rule banner */}
+          {tamsMode && tamsViolations.length>0 && (
+            <div style={{display:'flex',alignItems:'flex-start',gap:10,flexWrap:'wrap',
+              border:`1px solid ${errorCount?'var(--color-danger-line)':'var(--color-accent-2-line)'}`,
+              background:errorCount?'var(--color-danger-soft)':'var(--color-accent-2-soft)',
+              borderRadius:'var(--radius-md)',padding:'9px 12px',marginBottom:'var(--space-3)'}}>
+              <span className={`tag ${errorCount?'tag-danger':'tag-accent-2'}`} style={{flexShrink:0}}>
+                {errorCount ? `${errorCount} rule break${errorCount===1?'':'s'}` : `${warnCount} warning${warnCount===1?'':'s'}`}
+              </span>
+              <div style={{display:'flex',flexDirection:'column',gap:3,minWidth:0,flex:1}}>
+                {tamsViolations.slice(0,3).map((v,i)=>(
+                  <span key={i} style={{fontSize:12.5,color:v.severity==='error'?'var(--color-danger)':'var(--color-accent-2)'}}>
+                    <b>{v.rule}:</b> {v.message}
+                  </span>
+                ))}
+                {tamsViolations.length>3 && <span className="text-muted" style={{fontSize:11}}>+{tamsViolations.length-3} more</span>}
+              </div>
+              {sched.schedules.length>0 && (
+                <button className="btn btn-ghost btn-sm no-print" onClick={sched.nextSchedule}>Try next option</button>
+              )}
+            </div>
           )}
 
           <Calendar groups={sched.groups} selected={sched.selected} colorMap={sched.colorMap} tamsMode={tamsMode}/>
-        </div>
-      </div>
 
-      {showAuto&&<AutoModal onClose={()=>setShowAuto(false)} onGenerate={handleGenerate}/>}
-      {showCookie&&<CookieModal onClose={()=>setShowCookie(false)} onSaved={()=>{setIsLive(true);showToast('Live data enabled ✓','success');}}/>}
-      {toast.msg&&<Toast msg={toast.msg} type={toast.type}/>}
+          {chosen.length>0 && (
+            <div style={{display:'flex',gap:6,flexWrap:'wrap',marginTop:'var(--space-3)'}} className="no-print">
+              <button className="btn btn-ghost btn-sm" onClick={()=>{sched.clearSchedule();showToast('Schedule cleared');}}>Clear schedule</button>
+              {sched.schedules.length>0 && <button className="btn btn-ghost btn-sm" onClick={sched.exitBrowsing}>Stop browsing options</button>}
+            </div>
+          )}
+        </div>
+
+        {/* RIGHT — comparisons */}
+        <div className="app-rail" style={{display:'flex',flexDirection:'column',gap:'var(--space-4)',minWidth:0}}>
+          <ScheduleOptions schedules={sched.schedules} idx={sched.scheduleIdx}
+            stats={sched.searchStats} onPick={i=>sched.applySchedule(i)}/>
+
+          <ProfessorCard entry={railProfessor}/>
+
+          {current && (
+            <div className="card elev-sm">
+              <div className="card-kicker">This option</div>
+              <div className="card-title">Why it ranked here</div>
+              <div style={{display:'flex',flexDirection:'column',gap:5,fontSize:12.5}}>
+                {current.breakdown.length===0 && <span className="text-muted">No preferences applied — every option scored the same.</span>}
+                {current.breakdown.map((b,i)=>(
+                  <div key={i} style={{display:'flex',justifyContent:'space-between',gap:8}}>
+                    <span className="text-muted" style={{minWidth:0,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}} title={b.detail}>{b.label}</span>
+                    <b className="mono" style={{color:b.points>0?'var(--color-accent-text)':'var(--color-text-2)',flexShrink:0}}>
+                      {b.points>0?'+':''}{b.points.toFixed(1)}
+                    </b>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+
+      {compareGroup && (
+        <CompareModal group={compareGroup}
+          selectedId={sched.selected[compareGroup.groupId]}
+          eliminated={sched.eliminated}
+          onPick={sid=>{handleSelect(compareGroup.groupId,sid);setCompareGroup(null);}}
+          onClose={()=>setCompareGroup(null)}/>
+      )}
+      {showAuto && <AutoModal onClose={()=>setShowAuto(false)} onGenerate={handleGenerate} tamsMode={tamsMode}/>}
+      {showCookie && <CookieModal onClose={()=>setShowCookie(false)} onSaved={()=>{setIsLive(true);showToast('Live seat counts enabled');}}/>}
+      {toast.msg && <Toast msg={toast.msg} type={toast.type}/>}
     </div>
   );
 }

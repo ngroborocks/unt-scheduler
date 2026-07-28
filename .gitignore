@@ -25,6 +25,25 @@ Thumbs.db
 
 # Scraper output
 scraped-*.json
+scraped_sections.json
+unt_fall2026_classes.json
+
+# Rate My Professor response cache (regenerates itself)
+.rmp-cache.json
+
+# convert.js safety backups
+frontend/src/courseData.backup-*.js
 
 # Stray folder from a shell brace-expansion mishap
 {backend,frontend/
+
+# Session cookie — this is a live login, never commit it
+backend/.env
+backend/cookie.txt
+
+# Raw scraped page dumps
+backend/raw/
+
+# Design mockups from Claude (reference only)
+*.dc.html
+support.js
