@@ -182,6 +182,9 @@ function headerMap(header) {
 
 function fromRows(rows) {
   const map = headerMap(rows[0]);
+  // An export with no credits column must not assert credit hours. Guessing 3
+  // would silently break the credit counter and the TAMS 12-hour minimum.
+  const hasCredits = map.credits !== undefined;
   if (map.subject === undefined && map.key === undefined) {
     throw new Error(
       `Could not find a course-code column. Header was:\n  ${rows[0].join(' | ')}\n` +
@@ -236,7 +239,7 @@ function fromRows(rows) {
     if (!courses[key]) {
       courses[key] = {
         name: get('title') || key,
-        credits: parseFloat(get('credits')) || 3,
+        credits: hasCredits ? (parseFloat(get('credits')) || 3) : null,
         verified: true,
         sections: [],
       };
@@ -302,13 +305,14 @@ async function readExistingCatalog() {
 
 function mergeCatalogs(oldCourses, newCourses) {
   const merged = {};
-  const report = { added: [], updated: [], keptOnly: [], annotationsCarried: 0, timesPreserved: 0 };
+  const report = { added: [], updated: [], keptOnly: [], annotationsCarried: 0, timesPreserved: 0, creditsPreserved: 0 };
 
   for (const [key, incoming] of Object.entries(newCourses)) {
     const prior = oldCourses[key];
     if (!prior) { merged[key] = incoming; report.added.push(key); continue; }
 
     const course = { ...incoming };
+    if (course.credits == null && prior.credits != null) { course.credits = prior.credits; report.creditsPreserved++; }
     for (const f of CURATED_COURSE_FIELDS) {
       if (prior[f] !== undefined && incoming[f] === undefined) course[f] = prior[f];
     }

@@ -108,16 +108,20 @@ export function useScheduler() {
   }, [scheduleIdx, schedules, applySchedule]);
 
   // Credit total must come from the course the selected section belongs to —
-  // in an alternates group (HIST 2610 / HIST 2620) they can differ.
+  // in an alternates group (HIST 2610 / HIST 2620) they can differ. Courses
+  // whose credit hours aren't in the imported data are counted separately
+  // rather than silently treated as zero.
+  let unknownCredits = 0;
   const totalCredits = Object.entries(selected).reduce((sum, [gid, sid]) => {
     const g = groups.find(x => x.groupId === gid);
     if (!g) return sum;
     const course = g.courses.find(c => c.sections?.some(s => s.id === sid)) || g.courses[0];
-    return sum + (course?.credits || 0);
+    if (course?.credits == null) { unknownCredits++; return sum; }
+    return sum + course.credits;
   }, 0);
 
   return {
-    groups, eliminated, selected, colorMap, totalCredits,
+    groups, eliminated, selected, colorMap, totalCredits, unknownCredits,
     schedules, scheduleIdx, searchStats,
     addGroup, removeGroup, eliminateSection, restoreSection,
     selectSection, deselectSection, clearSchedule, exitBrowsing,

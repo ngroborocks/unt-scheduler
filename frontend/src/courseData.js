@@ -15,7 +15,7 @@ export const DAY_TO_KEY = {
 export const REAL_COURSES = {
   "AARS 6810": {
     "name": "THE FUTURE OF AGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43,7 +43,7 @@ export const REAL_COURSES = {
   },
   "ACCT 2010": {
     "name": "ACCOUNT PRIN I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -407,7 +407,7 @@ export const REAL_COURSES = {
   },
   "ACCT 2020": {
     "name": "ACCOUNT PRIN II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -645,7 +645,7 @@ export const REAL_COURSES = {
   },
   "ACCT 3110": {
     "name": "INTER ACCT I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -757,7 +757,7 @@ export const REAL_COURSES = {
   },
   "ACCT 3120": {
     "name": "INTER ACCT II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -827,7 +827,7 @@ export const REAL_COURSES = {
   },
   "ACCT 3270": {
     "name": "COST ACCOUNTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -897,7 +897,7 @@ export const REAL_COURSES = {
   },
   "ACCT 3405": {
     "name": "PROF DEVELOPMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -967,7 +967,7 @@ export const REAL_COURSES = {
   },
   "ACCT 4100": {
     "name": "ACCOUNTING SYSTEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1018,7 +1018,7 @@ export const REAL_COURSES = {
   },
   "ACCT 4140": {
     "name": "ADV NOT PRO ACCT PRIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1067,7 +1067,7 @@ export const REAL_COURSES = {
   },
   "ACCT 4300": {
     "name": "FED INCOME TAX",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1137,7 +1137,7 @@ export const REAL_COURSES = {
   },
   "ACCT 4320": {
     "name": "FED TAX II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1186,7 +1186,7 @@ export const REAL_COURSES = {
   },
   "ACCT 4400": {
     "name": "AUDIT-PROF RESP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1276,7 +1276,7 @@ export const REAL_COURSES = {
   },
   "ACCT 4430": {
     "name": "ACCT RES & DATA ANALYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1325,7 +1325,7 @@ export const REAL_COURSES = {
   },
   "ACCT 4800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1353,7 +1353,7 @@ export const REAL_COURSES = {
   },
   "ACCT 5110": {
     "name": "ACCOUNTING RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1381,7 +1381,7 @@ export const REAL_COURSES = {
   },
   "ACCT 5120": {
     "name": "D.A. IN ACCOUNTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1408,7 +1408,7 @@ export const REAL_COURSES = {
   },
   "ACCT 5130": {
     "name": "ACCT FOR MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1520,7 +1520,7 @@ export const REAL_COURSES = {
   },
   "ACCT 5320": {
     "name": "TAX OF CORP PART",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1548,7 +1548,7 @@ export const REAL_COURSES = {
   },
   "ACCT 5340": {
     "name": "OIL AND GAS TAXATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1576,7 +1576,7 @@ export const REAL_COURSES = {
   },
   "ACCT 5360": {
     "name": "ADV TOP FED TAX",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1604,7 +1604,7 @@ export const REAL_COURSES = {
   },
   "ACCT 5370": {
     "name": "FAMILY TAX PLAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1632,7 +1632,7 @@ export const REAL_COURSES = {
   },
   "ACCT 5390": {
     "name": "TAXES AND BUSINESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1660,7 +1660,7 @@ export const REAL_COURSES = {
   },
   "ACCT 5410": {
     "name": "AUDIT INVEST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1708,7 +1708,7 @@ export const REAL_COURSES = {
   },
   "ACCT 5440": {
     "name": "IT AUDITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1735,7 +1735,7 @@ export const REAL_COURSES = {
   },
   "ACCT 5450": {
     "name": "INTERNAL AUDITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1763,7 +1763,7 @@ export const REAL_COURSES = {
   },
   "ACCT 5760": {
     "name": "ACCT BASED VALUATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1791,7 +1791,7 @@ export const REAL_COURSES = {
   },
   "ACCT 5780": {
     "name": "PROF EXAM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1819,7 +1819,7 @@ export const REAL_COURSES = {
   },
   "ACCT 6290": {
     "name": "SEM BEHAVIORAL RES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1847,7 +1847,7 @@ export const REAL_COURSES = {
   },
   "ACCT 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1938,7 +1938,7 @@ export const REAL_COURSES = {
   },
   "ADAR 2020": {
     "name": "DATA DES ANALYSIS REP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -1966,7 +1966,7 @@ export const REAL_COURSES = {
   },
   "ADAR 3020": {
     "name": "INFERENTIAL ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2015,7 +2015,7 @@ export const REAL_COURSES = {
   },
   "ADAR 3220": {
     "name": "APP PROJ ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2064,7 +2064,7 @@ export const REAL_COURSES = {
   },
   "ADAR 4020": {
     "name": "PROCESS OPTIMIZATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2092,7 +2092,7 @@ export const REAL_COURSES = {
   },
   "ADAR 4120": {
     "name": "MIXED METHODS RESRCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2120,7 +2120,7 @@ export const REAL_COURSES = {
   },
   "ADDS 3975": {
     "name": "ADDICTIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2148,7 +2148,7 @@ export const REAL_COURSES = {
   },
   "ADDS 4075": {
     "name": "DRUGS & ALCOHOL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2195,7 +2195,7 @@ export const REAL_COURSES = {
   },
   "ADDS 4175": {
     "name": "ADDICT TREATMNT MODELS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2222,7 +2222,7 @@ export const REAL_COURSES = {
   },
   "ADDS 4275": {
     "name": "ALC, DRUGS & DISABILITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2249,7 +2249,7 @@ export const REAL_COURSES = {
   },
   "ADDS 4675": {
     "name": "ADDICTION COMPETENCIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2276,7 +2276,7 @@ export const REAL_COURSES = {
   },
   "ADDS 4881": {
     "name": "ADDICTIONS PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2303,7 +2303,7 @@ export const REAL_COURSES = {
   },
   "ADDS 4900": {
     "name": "ADDICT STUDIES PROBS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2352,7 +2352,7 @@ export const REAL_COURSES = {
   },
   "ADES 1500": {
     "name": "INTRO TO CDES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2380,7 +2380,7 @@ export const REAL_COURSES = {
   },
   "ADES 1510": {
     "name": "TYPOGRAPHY I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2429,7 +2429,7 @@ export const REAL_COURSES = {
   },
   "ADES 1513": {
     "name": "CONTEXTUAL RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2457,7 +2457,7 @@ export const REAL_COURSES = {
   },
   "ADES 1543": {
     "name": "FOUNDATIONS OF UX",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2485,7 +2485,7 @@ export const REAL_COURSES = {
   },
   "ADES 1550": {
     "name": "INTRO TO FASH DES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2512,7 +2512,7 @@ export const REAL_COURSES = {
   },
   "ADES 1625": {
     "name": "INTRO TO I. D.",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2540,7 +2540,7 @@ export const REAL_COURSES = {
   },
   "ADES 2513": {
     "name": "TYPE SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2568,7 +2568,7 @@ export const REAL_COURSES = {
   },
   "ADES 2515": {
     "name": "IMAGE AND COLOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2617,7 +2617,7 @@ export const REAL_COURSES = {
   },
   "ADES 2518": {
     "name": "PROTOTYPING & TESTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2645,7 +2645,7 @@ export const REAL_COURSES = {
   },
   "ADES 2550": {
     "name": "FASHION STUDIO 2",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2736,7 +2736,7 @@ export const REAL_COURSES = {
   },
   "ADES 2570": {
     "name": "FASH ILLUS/MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2785,7 +2785,7 @@ export const REAL_COURSES = {
   },
   "ADES 2640": {
     "name": "ID DESIGN STUDIO I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2834,7 +2834,7 @@ export const REAL_COURSES = {
   },
   "ADES 2650": {
     "name": "ID DESIGN COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2883,7 +2883,7 @@ export const REAL_COURSES = {
   },
   "ADES 3500": {
     "name": "PUBLICATION DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2932,7 +2932,7 @@ export const REAL_COURSES = {
   },
   "ADES 3503": {
     "name": "PLANNING & DEVELOPING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -2960,7 +2960,7 @@ export const REAL_COURSES = {
   },
   "ADES 3510": {
     "name": "INTERACTION DESIGN I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3009,7 +3009,7 @@ export const REAL_COURSES = {
   },
   "ADES 3513": {
     "name": "DESIGN OF VIZ INFO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3037,7 +3037,7 @@ export const REAL_COURSES = {
   },
   "ADES 3548": {
     "name": "TOPICS IN UXD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3065,7 +3065,7 @@ export const REAL_COURSES = {
   },
   "ADES 3550": {
     "name": "FASHION: DRAPING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3114,7 +3114,7 @@ export const REAL_COURSES = {
   },
   "ADES 3565": {
     "name": "FASH ACCESSORIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3163,7 +3163,7 @@ export const REAL_COURSES = {
   },
   "ADES 3575": {
     "name": "FASH COMP CONCEPT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3212,7 +3212,7 @@ export const REAL_COURSES = {
   },
   "ADES 3630": {
     "name": "ID DESIGN STUDIO II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3261,7 +3261,7 @@ export const REAL_COURSES = {
   },
   "ADES 3635": {
     "name": "ID INTERIOR CONSTRUCT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3289,7 +3289,7 @@ export const REAL_COURSES = {
   },
   "ADES 4518": {
     "name": "CAUSE-BASED UXD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3317,7 +3317,7 @@ export const REAL_COURSES = {
   },
   "ADES 4520": {
     "name": "GD ADVANCED CAMPAIGNS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3366,7 +3366,7 @@ export const REAL_COURSES = {
   },
   "ADES 4523": {
     "name": "ADVANCED UX CAMPAIGNS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3394,7 +3394,7 @@ export const REAL_COURSES = {
   },
   "ADES 4528": {
     "name": "FINAL PORTFOLIO IN UXD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3422,7 +3422,7 @@ export const REAL_COURSES = {
   },
   "ADES 4541": {
     "name": "PORTFOLIO DEVELOPMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3471,7 +3471,7 @@ export const REAL_COURSES = {
   },
   "ADES 4550": {
     "name": "FASH: PRE COLLECTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3520,7 +3520,7 @@ export const REAL_COURSES = {
   },
   "ADES 4615": {
     "name": "INTD TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3548,7 +3548,7 @@ export const REAL_COURSES = {
   },
   "ADES 4630": {
     "name": "ID DESIGN STUDIO IV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3618,7 +3618,7 @@ export const REAL_COURSES = {
   },
   "ADES 4700": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3709,7 +3709,7 @@ export const REAL_COURSES = {
   },
   "ADES 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3737,7 +3737,7 @@ export const REAL_COURSES = {
   },
   "ADES 5410": {
     "name": "FOUNDATIONS OF IXD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3765,7 +3765,7 @@ export const REAL_COURSES = {
   },
   "ADES 5420": {
     "name": "HUMAN-CENTERED IXD 1",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3793,7 +3793,7 @@ export const REAL_COURSES = {
   },
   "ADES 5430": {
     "name": "HUMAN-CENTERED IXD 2",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3821,7 +3821,7 @@ export const REAL_COURSES = {
   },
   "ADES 5440": {
     "name": "IXD MAKERLAB 1",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3849,7 +3849,7 @@ export const REAL_COURSES = {
   },
   "ADES 5450": {
     "name": "DATA & INFO VIZ & DES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3877,7 +3877,7 @@ export const REAL_COURSES = {
   },
   "ADES 5460": {
     "name": "IXD I2P",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3905,7 +3905,7 @@ export const REAL_COURSES = {
   },
   "ADES 5520": {
     "name": "DES RESEARCH METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -3933,7 +3933,7 @@ export const REAL_COURSES = {
   },
   "ADES 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4024,7 +4024,7 @@ export const REAL_COURSES = {
   },
   "ADSN 3030": {
     "name": "DES PRINC & PRACT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4073,7 +4073,7 @@ export const REAL_COURSES = {
   },
   "ADSN 3031": {
     "name": "APPLIED DES RES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4122,7 +4122,7 @@ export const REAL_COURSES = {
   },
   "ADSN 4030": {
     "name": "APPLIED STRAT DES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4150,7 +4150,7 @@ export const REAL_COURSES = {
   },
   "ADTA 4130": {
     "name": "DATA ANALYTICS 1",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4219,7 +4219,7 @@ export const REAL_COURSES = {
   },
   "ADTA 4230": {
     "name": "DATA ANALYTICS 2",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4267,7 +4267,7 @@ export const REAL_COURSES = {
   },
   "ADTA 4240": {
     "name": "DATA WRANGLING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4294,7 +4294,7 @@ export const REAL_COURSES = {
   },
   "ADTA 4250": {
     "name": "DATA VISUALIZATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4342,7 +4342,7 @@ export const REAL_COURSES = {
   },
   "ADTA 4340": {
     "name": "DATA DISCOVERY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4369,7 +4369,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5130": {
     "name": "DATA ANALYTICS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4439,7 +4439,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5230": {
     "name": "DATA ANALYTICS II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4509,7 +4509,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5240": {
     "name": "HVST STOR & RETRV DATA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4579,7 +4579,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5250": {
     "name": "LARGE DATA VISUAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4628,7 +4628,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5340": {
     "name": "DISC & LRN W BIG DATA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4698,7 +4698,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5410": {
     "name": "DEPLOY ADV ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4789,7 +4789,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5550": {
     "name": "DEEPLRNINGBIGDATA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4838,7 +4838,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5560": {
     "name": "RECRNT NEURAL NETWORKS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4866,7 +4866,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5630": {
     "name": "STATS FOR EXPERIMENTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4894,7 +4894,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5650": {
     "name": "OPERATIONS ANALYTICS 1",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4922,7 +4922,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5750": {
     "name": "APPLIED NLP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4950,7 +4950,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5810": {
     "name": "MANAGING ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -4999,7 +4999,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5820": {
     "name": "ANALYTICS LEADERSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5027,7 +5027,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5860": {
     "name": "RESPONSIBLE ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5055,7 +5055,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5147,7 +5147,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5920": {
     "name": "ADTA INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5197,7 +5197,7 @@ export const REAL_COURSES = {
   },
   "ADTA 5940": {
     "name": "ADTA CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5287,7 +5287,7 @@ export const REAL_COURSES = {
   },
   "ADVG 1000": {
     "name": "ADV PRINCIPLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5336,7 +5336,7 @@ export const REAL_COURSES = {
   },
   "ADVG 1100": {
     "name": "APPLIED DESIGN AD/PR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5385,7 +5385,7 @@ export const REAL_COURSES = {
   },
   "ADVG 2000": {
     "name": "DIG AD TOOLS & ANALYT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5434,7 +5434,7 @@ export const REAL_COURSES = {
   },
   "ADVG 2100": {
     "name": "INCLUSIVE ADVERTISING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5483,7 +5483,7 @@ export const REAL_COURSES = {
   },
   "ADVG 3000": {
     "name": "COPYWRITING FOR BRANDS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5532,7 +5532,7 @@ export const REAL_COURSES = {
   },
   "ADVG 3100": {
     "name": "AD ART DIRECTN BRANDS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5581,7 +5581,7 @@ export const REAL_COURSES = {
   },
   "ADVG 3300": {
     "name": "AD STRATEGY & INSIGHTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5608,7 +5608,7 @@ export const REAL_COURSES = {
   },
   "ADVG 3500": {
     "name": "AD MED BUYING/PLANNING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5636,7 +5636,7 @@ export const REAL_COURSES = {
   },
   "ADVG 4100": {
     "name": "AD CREATIVE COLLECTIVE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5685,7 +5685,7 @@ export const REAL_COURSES = {
   },
   "ADVG 4200": {
     "name": "AD CAREER ADVANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5713,7 +5713,7 @@ export const REAL_COURSES = {
   },
   "ADVG 4300": {
     "name": "AD CAMPAIGNS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5762,7 +5762,7 @@ export const REAL_COURSES = {
   },
   "ADVG 4800": {
     "name": "PROF INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5812,7 +5812,7 @@ export const REAL_COURSES = {
   },
   "ADVG 4815": {
     "name": "SWOOP AGENCY PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5840,7 +5840,7 @@ export const REAL_COURSES = {
   },
   "ADVG 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -5868,7 +5868,7 @@ export const REAL_COURSES = {
   },
   "AERO 1030": {
     "name": "USAF HERITAGE & VALUES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6001,7 +6001,7 @@ export const REAL_COURSES = {
   },
   "AERO 2030": {
     "name": "TEAM/LDRSHIPFUND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6134,7 +6134,7 @@ export const REAL_COURSES = {
   },
   "AERO 3310": {
     "name": "LEADING PEOPLE & COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6225,7 +6225,7 @@ export const REAL_COURSES = {
   },
   "AERO 4310": {
     "name": "NATIONAL SECURITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6295,7 +6295,7 @@ export const REAL_COURSES = {
   },
   "AGER 2250": {
     "name": "AGING IN FILM & LIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6322,7 +6322,7 @@ export const REAL_COURSES = {
   },
   "AGER 4560": {
     "name": "MINORITY AGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6349,7 +6349,7 @@ export const REAL_COURSES = {
   },
   "AGER 4750": {
     "name": "SEXUALITY & AGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6376,7 +6376,7 @@ export const REAL_COURSES = {
   },
   "AGER 4800": {
     "name": "SOC CONTEXT AGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6403,7 +6403,7 @@ export const REAL_COURSES = {
   },
   "AMDS 3010": {
     "name": "SEM 2 : BEST PRACTICES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6452,7 +6452,7 @@ export const REAL_COURSES = {
   },
   "AMDS 3210": {
     "name": "PUB ENGAGMT HERIT MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6543,7 +6543,7 @@ export const REAL_COURSES = {
   },
   "AMDS 3220": {
     "name": "HERIT MUS STUD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6634,7 +6634,7 @@ export const REAL_COURSES = {
   },
   "AMDS 4010": {
     "name": "SEM 3 : CAMPUS-CAREER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6662,7 +6662,7 @@ export const REAL_COURSES = {
   },
   "AMDS 4800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6710,7 +6710,7 @@ export const REAL_COURSES = {
   },
   "ANTH 1010": {
     "name": "INTRO TO ANTHROPOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6758,7 +6758,7 @@ export const REAL_COURSES = {
   },
   "ANTH 1150": {
     "name": "CULTURE THRU FILM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6785,7 +6785,7 @@ export const REAL_COURSES = {
   },
   "ANTH 2300": {
     "name": "CULTURE AND SOCIETY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6833,7 +6833,7 @@ export const REAL_COURSES = {
   },
   "ANTH 2700": {
     "name": "HUMAN VARIATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -6924,7 +6924,7 @@ export const REAL_COURSES = {
   },
   "ANTH 3101": {
     "name": "CONTEMP AMER CULTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7013,7 +7013,7 @@ export const REAL_COURSES = {
   },
   "ANTH 3110": {
     "name": "INDIGENOUS PEOPLE NORTH AM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7061,7 +7061,7 @@ export const REAL_COURSES = {
   },
   "ANTH 3130": {
     "name": "AFRICAN AMERICAN ANTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7089,7 +7089,7 @@ export const REAL_COURSES = {
   },
   "ANTH 3400": {
     "name": "PEOPLES OF AFRICA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7117,7 +7117,7 @@ export const REAL_COURSES = {
   },
   "ANTH 3700": {
     "name": "SOUTH ASIAN CULTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7144,7 +7144,7 @@ export const REAL_COURSES = {
   },
   "ANTH 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7172,7 +7172,7 @@ export const REAL_COURSES = {
   },
   "ANTH 4000": {
     "name": "APPLIED ANTHRO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7200,7 +7200,7 @@ export const REAL_COURSES = {
   },
   "ANTH 4011": {
     "name": "FIELDMETHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7228,7 +7228,7 @@ export const REAL_COURSES = {
   },
   "ANTH 4021": {
     "name": "ANTHRO THOUGHT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7256,7 +7256,7 @@ export const REAL_COURSES = {
   },
   "ANTH 4200": {
     "name": "MEDICAL ANTHROPOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7284,7 +7284,7 @@ export const REAL_COURSES = {
   },
   "ANTH 4210": {
     "name": "HUMAN SEXUALITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7312,7 +7312,7 @@ export const REAL_COURSES = {
   },
   "ANTH 4300": {
     "name": "MIGRANTS AND REFUGEES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7339,7 +7339,7 @@ export const REAL_COURSES = {
   },
   "ANTH 4310": {
     "name": "BORDERS AND BELONGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7367,7 +7367,7 @@ export const REAL_COURSES = {
   },
   "ANTH 4400": {
     "name": "ENVIRO ANTHRO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7395,7 +7395,7 @@ export const REAL_COURSES = {
   },
   "ANTH 4450": {
     "name": "ANTHROPOLOGY OF POLICY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7423,7 +7423,7 @@ export const REAL_COURSES = {
   },
   "ANTH 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -7745,7 +7745,7 @@ export const REAL_COURSES = {
   },
   "ANTH 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -8046,7 +8046,7 @@ export const REAL_COURSES = {
   },
   "ANTH 4920": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -8326,7 +8326,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5010": {
     "name": "THOUGHT & PRAXIS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -8374,7 +8374,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5031": {
     "name": "ETHN & QUAL METHOD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -8422,7 +8422,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5032": {
     "name": "QUAL METHODS NONMAJORS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -8449,7 +8449,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5050": {
     "name": "CAPSTONE PREP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -8476,7 +8476,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5201": {
     "name": "MEDICAL ANTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -8503,7 +8503,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5300": {
     "name": "MIGRANTS AND REFUGEES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -8530,7 +8530,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5400": {
     "name": "ENVIRO ANTHRO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -8558,7 +8558,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5450": {
     "name": "ANTHROPOLOGY OF POLICY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -8586,7 +8586,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5620": {
     "name": "ANTH OF EDUCATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -8613,7 +8613,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5700": {
     "name": "TOPIC SOCIOCULTUR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -8641,7 +8641,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -9222,7 +9222,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -9803,7 +9803,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5920": {
     "name": "NON-THESIS RESEARCH 1",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -10343,7 +10343,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5930": {
     "name": "NON-THESIS RESEARCH 2",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -10883,7 +10883,7 @@ export const REAL_COURSES = {
   },
   "ANTH 5950": {
     "name": "APPLIED THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -11423,7 +11423,7 @@ export const REAL_COURSES = {
   },
   "APMG 2011": {
     "name": "PROJ WKSP: BEGIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -11472,7 +11472,7 @@ export const REAL_COURSES = {
   },
   "APMG 3120": {
     "name": "PROBLEM ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -11500,7 +11500,7 @@ export const REAL_COURSES = {
   },
   "APMG 3121": {
     "name": "PROJ WKSP: INTER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -11549,7 +11549,7 @@ export const REAL_COURSES = {
   },
   "APMG 3220": {
     "name": "PROJ MGMT II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -11577,7 +11577,7 @@ export const REAL_COURSES = {
   },
   "APMG 3221": {
     "name": "PROJ WKSP: INTER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -11605,7 +11605,7 @@ export const REAL_COURSES = {
   },
   "APMG 4020": {
     "name": "ORG CONTEXTS & CHANGE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -11654,7 +11654,7 @@ export const REAL_COURSES = {
   },
   "APMG 4021": {
     "name": "PROJ WKSP: ADV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -11703,7 +11703,7 @@ export const REAL_COURSES = {
   },
   "APMG 4980": {
     "name": "EXPERIMENT COURSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -11731,7 +11731,7 @@ export const REAL_COURSES = {
   },
   "ARBC 1010": {
     "name": "ELEM ARABIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -11759,7 +11759,7 @@ export const REAL_COURSES = {
   },
   "ARBC 2040": {
     "name": "INTERM ARABIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -11787,7 +11787,7 @@ export const REAL_COURSES = {
   },
   "ARBC 3040": {
     "name": "ADV MID-EAST CULTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -11815,7 +11815,7 @@ export const REAL_COURSES = {
   },
   "ARCH 2800": {
     "name": "ARCH SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -11842,7 +11842,7 @@ export const REAL_COURSES = {
   },
   "ART 1300": {
     "name": "ART APPREC NON-MAJORS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -12098,7 +12098,7 @@ export const REAL_COURSES = {
   },
   "ART 1301": {
     "name": "HONORS ART APPREC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -12189,7 +12189,7 @@ export const REAL_COURSES = {
   },
   "ART 1600": {
     "name": "FND : PERCP & TRANS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -12908,7 +12908,7 @@ export const REAL_COURSES = {
   },
   "ART 1700": {
     "name": "FND: SPACE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -13627,7 +13627,7 @@ export const REAL_COURSES = {
   },
   "ART 1800": {
     "name": "FND: NARR & REP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -14346,7 +14346,7 @@ export const REAL_COURSES = {
   },
   "ART 1900": {
     "name": "FND: SYS & TRANS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -14981,7 +14981,7 @@ export const REAL_COURSES = {
   },
   "ART 2020": {
     "name": "DIGITAL TOOLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -15093,7 +15093,7 @@ export const REAL_COURSES = {
   },
   "ART 2350": {
     "name": "ART HIST SURV I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -15366,7 +15366,7 @@ export const REAL_COURSES = {
   },
   "ART 2360": {
     "name": "ART HIST SURV II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -15474,7 +15474,7 @@ export const REAL_COURSES = {
   },
   "ART 2370": {
     "name": "SURVEY III",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -15602,7 +15602,7 @@ export const REAL_COURSES = {
   },
   "ART 3030": {
     "name": "DIG COMM CREATIVE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -15649,7 +15649,7 @@ export const REAL_COURSES = {
   },
   "ART 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -15677,7 +15677,7 @@ export const REAL_COURSES = {
   },
   "ART 4450": {
     "name": "PROF INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -15873,7 +15873,7 @@ export const REAL_COURSES = {
   },
   "ART 4614": {
     "name": "ART AND BUSINESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -15960,7 +15960,7 @@ export const REAL_COURSES = {
   },
   "ART 4620": {
     "name": "GRANTWRITING&ARTSFUND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -15988,7 +15988,7 @@ export const REAL_COURSES = {
   },
   "ART 4660": {
     "name": "DESIGN MGT SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -16035,7 +16035,7 @@ export const REAL_COURSES = {
   },
   "ART 4662": {
     "name": "INTEGRATIVE CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -16062,7 +16062,7 @@ export const REAL_COURSES = {
   },
   "ART 4899": {
     "name": "INTERDIS A&D TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -16132,7 +16132,7 @@ export const REAL_COURSES = {
   },
   "ART 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -16307,7 +16307,7 @@ export const REAL_COURSES = {
   },
   "ART 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -16335,7 +16335,7 @@ export const REAL_COURSES = {
   },
   "ART 5450": {
     "name": "PROF INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -16405,7 +16405,7 @@ export const REAL_COURSES = {
   },
   "ART 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17021,7 +17021,7 @@ export const REAL_COURSES = {
   },
   "ART 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17070,7 +17070,7 @@ export const REAL_COURSES = {
   },
   "ART 5920": {
     "name": "PROB LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17140,7 +17140,7 @@ export const REAL_COURSES = {
   },
   "ART 5930": {
     "name": "PROB LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17189,7 +17189,7 @@ export const REAL_COURSES = {
   },
   "ART 5950": {
     "name": "THESIS SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17217,7 +17217,7 @@ export const REAL_COURSES = {
   },
   "ART 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17330,7 +17330,7 @@ export const REAL_COURSES = {
   },
   "ARTE 3753": {
     "name": "ART ED : FOUNDATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17358,7 +17358,7 @@ export const REAL_COURSES = {
   },
   "ARTE 3770": {
     "name": "ART ED : COMPUTER ART",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17386,7 +17386,7 @@ export const REAL_COURSES = {
   },
   "ARTE 4708": {
     "name": "ART ED LAB SCHOOL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17414,7 +17414,7 @@ export const REAL_COURSES = {
   },
   "ARTE 4750": {
     "name": "ART ED : ELEMENTARY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17442,7 +17442,7 @@ export const REAL_COURSES = {
   },
   "ARTE 4760": {
     "name": "ART ED : AESTHETICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17470,7 +17470,7 @@ export const REAL_COURSES = {
   },
   "ARTE 4780": {
     "name": "ART ED : SECONDARY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17498,7 +17498,7 @@ export const REAL_COURSES = {
   },
   "ARTE 4785": {
     "name": "ART ED; EXCEPTIONAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17526,7 +17526,7 @@ export const REAL_COURSES = {
   },
   "ARTE 4790": {
     "name": "ART ED : INQUIRY & DIALOG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17575,7 +17575,7 @@ export const REAL_COURSES = {
   },
   "ARTE 4795": {
     "name": "ART ED : TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17603,7 +17603,7 @@ export const REAL_COURSES = {
   },
   "ARTE 5708": {
     "name": "MULBERY STREET STUDIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17631,7 +17631,7 @@ export const REAL_COURSES = {
   },
   "ARTE 5714": {
     "name": "UAES AESTHETICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17659,7 +17659,7 @@ export const REAL_COURSES = {
   },
   "ARTE 5750": {
     "name": "TEACHING ELEM/SEC ART",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17687,7 +17687,7 @@ export const REAL_COURSES = {
   },
   "ARTE 5753": {
     "name": "TRENDS IN ART ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17715,7 +17715,7 @@ export const REAL_COURSES = {
   },
   "ARTE 5760": {
     "name": "SMNR IN ART ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17743,7 +17743,7 @@ export const REAL_COURSES = {
   },
   "ARTE 5763": {
     "name": "POLITICS OF AESTHETICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17771,7 +17771,7 @@ export const REAL_COURSES = {
   },
   "ARTE 5767": {
     "name": "TECHNOLOGY THEORIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17799,7 +17799,7 @@ export const REAL_COURSES = {
   },
   "ARTE 5772": {
     "name": "CRITICAL ART ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17827,7 +17827,7 @@ export const REAL_COURSES = {
   },
   "ARTE 5773": {
     "name": "CURRICULUM IN ART ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17855,7 +17855,7 @@ export const REAL_COURSES = {
   },
   "ARTE 5787": {
     "name": "INTRO RESEARCH ART ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17883,7 +17883,7 @@ export const REAL_COURSES = {
   },
   "ARTE 5788": {
     "name": "RESEARCH METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17911,7 +17911,7 @@ export const REAL_COURSES = {
   },
   "ARTE 5940": {
     "name": "MUSEUM SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17960,7 +17960,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4800": {
     "name": "ART HIST METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -17988,7 +17988,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4801": {
     "name": "TOPICS ART HISTORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18204,7 +18204,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4803": {
     "name": "ART OF ANCIENT ROME",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18232,7 +18232,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4812": {
     "name": "ARTH MODERNISM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18260,7 +18260,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4813": {
     "name": "ARTH POSTMODERNISM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18309,7 +18309,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4814": {
     "name": "THEORIES IN CONTEMP ART",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18337,7 +18337,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4818": {
     "name": "TOPICS LATIN AMER ART",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18365,7 +18365,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4824": {
     "name": "TOPICS IN ASIAN ART",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18393,7 +18393,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4825": {
     "name": "ISLAMIC / MID EAST ART",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18421,7 +18421,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4841": {
     "name": "HISTORIC INTERIORS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18449,7 +18449,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4843": {
     "name": "HISTORY OF PHOTOGRAPHY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18496,7 +18496,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4844": {
     "name": "HISTORY OF PRINTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18524,7 +18524,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4845": {
     "name": "TOPICS ARCHIT & DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18552,7 +18552,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4848": {
     "name": "ART HISTORY SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18580,7 +18580,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4849": {
     "name": "DRESS EARLY MODERN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18608,7 +18608,7 @@ export const REAL_COURSES = {
   },
   "ARTH 4852": {
     "name": "TOPICS: HISTORY OF DES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18636,7 +18636,7 @@ export const REAL_COURSES = {
   },
   "ARTH 5800": {
     "name": "ART HISTORY METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18664,7 +18664,7 @@ export const REAL_COURSES = {
   },
   "ARTH 5801": {
     "name": "TOPICS IN ART HISTORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18734,7 +18734,7 @@ export const REAL_COURSES = {
   },
   "ARTH 5813": {
     "name": "SEM 20TH-21ST CENTURY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18762,7 +18762,7 @@ export const REAL_COURSES = {
   },
   "ARTH 5817": {
     "name": "AMERICAN ART",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18811,7 +18811,7 @@ export const REAL_COURSES = {
   },
   "ARTH 5844": {
     "name": "HIST OF PRINTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18839,7 +18839,7 @@ export const REAL_COURSES = {
   },
   "ARTH 5845": {
     "name": "SEMINAR ARCHIT/DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18867,7 +18867,7 @@ export const REAL_COURSES = {
   },
   "ARTH 5849": {
     "name": "ART HIST. RES. PROJECT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18895,7 +18895,7 @@ export const REAL_COURSES = {
   },
   "ARTH 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18923,7 +18923,7 @@ export const REAL_COURSES = {
   },
   "ASLP 2015": {
     "name": "NAT COMM DIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -18972,7 +18972,7 @@ export const REAL_COURSES = {
   },
   "ASLP 2020": {
     "name": "PHONETICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19000,7 +19000,7 @@ export const REAL_COURSES = {
   },
   "ASLP 3025": {
     "name": "ANATOMY SPE HEAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19028,7 +19028,7 @@ export const REAL_COURSES = {
   },
   "ASLP 3030": {
     "name": "SP HEAR SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19056,7 +19056,7 @@ export const REAL_COURSES = {
   },
   "ASLP 3035": {
     "name": "LANG DV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19105,7 +19105,7 @@ export const REAL_COURSES = {
   },
   "ASLP 3040": {
     "name": "INTRO AUDIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19133,7 +19133,7 @@ export const REAL_COURSES = {
   },
   "ASLP 4035": {
     "name": "SP SOUND DIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19161,7 +19161,7 @@ export const REAL_COURSES = {
   },
   "ASLP 4040": {
     "name": "INTRO LANG DISORDS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19188,7 +19188,7 @@ export const REAL_COURSES = {
   },
   "ASLP 4050": {
     "name": "NEURO BASE SP HE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19216,7 +19216,7 @@ export const REAL_COURSES = {
   },
   "ASLP 4060": {
     "name": "CL METH AUD & SLP II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19244,7 +19244,7 @@ export const REAL_COURSES = {
   },
   "ASLP 4070": {
     "name": "TOPICS SLP & AUD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19293,7 +19293,7 @@ export const REAL_COURSES = {
   },
   "ASLP 4951": {
     "name": "HONORS COLLEGE THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19384,7 +19384,7 @@ export const REAL_COURSES = {
   },
   "ASLP 5060": {
     "name": "PRACTM SLP & AUD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19832,7 +19832,7 @@ export const REAL_COURSES = {
   },
   "ASLP 5065": {
     "name": "SLP EXTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19860,7 +19860,7 @@ export const REAL_COURSES = {
   },
   "ASLP 5510": {
     "name": "MED ASP SP LAN II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19888,7 +19888,7 @@ export const REAL_COURSES = {
   },
   "ASLP 5775": {
     "name": "RES MET SP-LAN AU",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19915,7 +19915,7 @@ export const REAL_COURSES = {
   },
   "ASLP 5780": {
     "name": "DIAG: SP PATH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19964,7 +19964,7 @@ export const REAL_COURSES = {
   },
   "ASLP 5800": {
     "name": "FLUENCY DISORDERS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -19992,7 +19992,7 @@ export const REAL_COURSES = {
   },
   "ASLP 5825": {
     "name": "PED SP SOUND DIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20041,7 +20041,7 @@ export const REAL_COURSES = {
   },
   "ASLP 5830": {
     "name": "LANG DISORDERS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20090,7 +20090,7 @@ export const REAL_COURSES = {
   },
   "ASLP 5840": {
     "name": "LANG DISORDERS III",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20118,7 +20118,7 @@ export const REAL_COURSES = {
   },
   "ASLP 5870": {
     "name": "SEM SP-LANG PATH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20146,7 +20146,7 @@ export const REAL_COURSES = {
   },
   "ASLP 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20300,7 +20300,7 @@ export const REAL_COURSES = {
   },
   "ASLP 6010": {
     "name": "CLINICAL AUD OBSERV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20349,7 +20349,7 @@ export const REAL_COURSES = {
   },
   "ASLP 6060": {
     "name": "CLIN AUD ADV PRACT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20440,7 +20440,7 @@ export const REAL_COURSES = {
   },
   "ASLP 6070": {
     "name": "CLINICAL MGMT AUD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20468,7 +20468,7 @@ export const REAL_COURSES = {
   },
   "ASLP 6090": {
     "name": "CLIN RESIDENCE AUD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20496,7 +20496,7 @@ export const REAL_COURSES = {
   },
   "ASLP 6200": {
     "name": "NEURO AUD VST SYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20524,7 +20524,7 @@ export const REAL_COURSES = {
   },
   "ASLP 6650": {
     "name": "AUD ASSESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20552,7 +20552,7 @@ export const REAL_COURSES = {
   },
   "ASLP 6660": {
     "name": "HEARING SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20580,7 +20580,7 @@ export const REAL_COURSES = {
   },
   "ASLP 6695": {
     "name": "HEARING AIDS II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20608,7 +20608,7 @@ export const REAL_COURSES = {
   },
   "ASLP 6720": {
     "name": "COCH IMPLANT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20636,7 +20636,7 @@ export const REAL_COURSES = {
   },
   "ASLP 6730": {
     "name": "SEM IN AUDIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20685,7 +20685,7 @@ export const REAL_COURSES = {
   },
   "ASLP 6770": {
     "name": "ELEC ASSM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20713,7 +20713,7 @@ export const REAL_COURSES = {
   },
   "ASLP 6990": {
     "name": "RESEARCH PROJECT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20804,7 +20804,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2101": {
     "name": "BEG CER : HANDBUILDING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20853,7 +20853,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2102": {
     "name": "BEG CER : THROWING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -20923,7 +20923,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2201": {
     "name": "BEG D&P : PAINTING I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21077,7 +21077,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2202": {
     "name": "BEG D&P : PAINTING II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21210,7 +21210,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2300": {
     "name": "INTRO TO PRINTMAKING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21238,7 +21238,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2401": {
     "name": "BEGINNING METALS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21287,7 +21287,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2402": {
     "name": "BEGINNING JEWELRY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21357,7 +21357,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2501": {
     "name": "PHOTOGRAPHY I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21448,7 +21448,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2502": {
     "name": "PHOTOGRAPHY II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21497,7 +21497,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2601": {
     "name": "BEG PRINT : RELIEF",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21546,7 +21546,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2602": {
     "name": "BEG PRINT : SCRN PRINT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21616,7 +21616,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2701": {
     "name": "NEW MED : TIME & MOVEME",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21665,7 +21665,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2702": {
     "name": "NEW MED : ANALOG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21693,7 +21693,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2801": {
     "name": "BEG SCLP : TRAD METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21763,7 +21763,7 @@ export const REAL_COURSES = {
   },
   "ASTU 2802": {
     "name": "BEG SCLP : DIGITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21812,7 +21812,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3000": {
     "name": "INTERDISC TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -21987,7 +21987,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3101": {
     "name": "CERAMICS : ROT TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22015,7 +22015,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3102": {
     "name": "CER : SURFAC & ORNAMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22043,7 +22043,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3105": {
     "name": "CER : MATERIAL STUDIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22071,7 +22071,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3201": {
     "name": "D&P : ROTATING TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22120,7 +22120,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3202": {
     "name": "D&P : FIGURE I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22232,7 +22232,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3203": {
     "name": "D&P : FIGURE II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22281,7 +22281,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3204": {
     "name": "D&P : FIGURE PAINTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22330,7 +22330,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3205": {
     "name": "D&P : EXPERIMENTAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22379,7 +22379,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3206": {
     "name": "D&P : SERIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22449,7 +22449,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3401": {
     "name": "METAL & JEWEL : ROT TOP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22477,7 +22477,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3404": {
     "name": "JEWELRY : ADORNMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22526,7 +22526,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3405": {
     "name": "METALS : TECHNOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22554,7 +22554,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3502": {
     "name": "DARKROOM PHOTOGRAPHY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22582,7 +22582,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3503": {
     "name": "PHOTO : DIGITAL IMAGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22610,7 +22610,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3504": {
     "name": "PHOTO, SOUND & MOVING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22638,7 +22638,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3505": {
     "name": "PHOTO : ALT PROCESSES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22666,7 +22666,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3506": {
     "name": "PHOTO : LIGHTING TECH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22694,7 +22694,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3602": {
     "name": "INT PRINT : INTAGLIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22722,7 +22722,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3603": {
     "name": "INT PRINT : LITHOGRAPHY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22750,7 +22750,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3604": {
     "name": "INT PRINT : MONOTYPE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22778,7 +22778,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3605": {
     "name": "ARTIST'S PRINTED BOOKS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22806,7 +22806,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3702": {
     "name": "NEW MEDIA : NET ART",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22834,7 +22834,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3704": {
     "name": "NEW MED : PERFORM & ELEC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22862,7 +22862,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3705": {
     "name": "NEW MED : AR & VR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22890,7 +22890,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3706": {
     "name": "NEW MED: AI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22918,7 +22918,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3803": {
     "name": "INT SCLP : INSTALLATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22946,7 +22946,7 @@ export const REAL_COURSES = {
   },
   "ASTU 3804": {
     "name": "INT SCLP : ART IN PUBLIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -22974,7 +22974,7 @@ export const REAL_COURSES = {
   },
   "ASTU 4010": {
     "name": "PRO PRACTICES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -23021,7 +23021,7 @@ export const REAL_COURSES = {
   },
   "ASTU 4100": {
     "name": "SENIOR CERAMICS STUDIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -23049,7 +23049,7 @@ export const REAL_COURSES = {
   },
   "ASTU 4200": {
     "name": "SENIOR DRAW & PAINT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -23140,7 +23140,7 @@ export const REAL_COURSES = {
   },
   "ASTU 4400": {
     "name": "SEN METALS & JEWELRY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -23168,7 +23168,7 @@ export const REAL_COURSES = {
   },
   "ASTU 4500": {
     "name": "SENIOR PHOTO STUDIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -23196,7 +23196,7 @@ export const REAL_COURSES = {
   },
   "ASTU 4600": {
     "name": "SENIOR PRINT STUDIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -23224,7 +23224,7 @@ export const REAL_COURSES = {
   },
   "ASTU 4700": {
     "name": "SEN NEW MEDIA STUDIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -23252,7 +23252,7 @@ export const REAL_COURSES = {
   },
   "ASTU 4800": {
     "name": "SEN SCULPTURE STUDIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -23280,7 +23280,7 @@ export const REAL_COURSES = {
   },
   "ASTU 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -23350,7 +23350,7 @@ export const REAL_COURSES = {
   },
   "ASTU 5000": {
     "name": "TOPICS IN STUDIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -23651,7 +23651,7 @@ export const REAL_COURSES = {
   },
   "ASTU 5001": {
     "name": "GRAD SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -23721,7 +23721,7 @@ export const REAL_COURSES = {
   },
   "ASTU 5005": {
     "name": "TEACHING PRACTICES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -23749,7 +23749,7 @@ export const REAL_COURSES = {
   },
   "ASTU 5015": {
     "name": "CREATIVE PROJECT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -23777,7 +23777,7 @@ export const REAL_COURSES = {
   },
   "ASTU 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -24120,7 +24120,7 @@ export const REAL_COURSES = {
   },
   "BAAS 3000": {
     "name": "CIVIC ENGAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -24292,7 +24292,7 @@ export const REAL_COURSES = {
   },
   "BAAS 3020": {
     "name": "INQUIRY AND DISCOVERY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -24445,7 +24445,7 @@ export const REAL_COURSES = {
   },
   "BAAS 4100": {
     "name": "MANAGING A CAREER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -24598,7 +24598,7 @@ export const REAL_COURSES = {
   },
   "BCIS 2610": {
     "name": "INTR COMP IN BUSI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -24812,7 +24812,7 @@ export const REAL_COURSES = {
   },
   "BCIS 3610": {
     "name": "BASIC INFO SYSTEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25005,7 +25005,7 @@ export const REAL_COURSES = {
   },
   "BCIS 3615": {
     "name": "BUS IT COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25054,7 +25054,7 @@ export const REAL_COURSES = {
   },
   "BCIS 3620": {
     "name": "MAINFRAME CONCEPTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25082,7 +25082,7 @@ export const REAL_COURSES = {
   },
   "BCIS 3630": {
     "name": "OOP BUSINESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25152,7 +25152,7 @@ export const REAL_COURSES = {
   },
   "BCIS 3680": {
     "name": "ADV OOP FOR BUSINESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25201,7 +25201,7 @@ export const REAL_COURSES = {
   },
   "BCIS 4610": {
     "name": "ANLY BUS INFO SYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25250,7 +25250,7 @@ export const REAL_COURSES = {
   },
   "BCIS 4620": {
     "name": "DATABASE APPLICAT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25278,7 +25278,7 @@ export const REAL_COURSES = {
   },
   "BCIS 4630": {
     "name": "FUND IT SECURITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25327,7 +25327,7 @@ export const REAL_COURSES = {
   },
   "BCIS 4660": {
     "name": "DATA WAREHOUSING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25355,7 +25355,7 @@ export const REAL_COURSES = {
   },
   "BCIS 4680": {
     "name": "BUS DATA COMM NETWORK",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25404,7 +25404,7 @@ export const REAL_COURSES = {
   },
   "BCIS 4690": {
     "name": "INFO TECH MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25453,7 +25453,7 @@ export const REAL_COURSES = {
   },
   "BCIS 4720": {
     "name": "WEB INFO TECH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25502,7 +25502,7 @@ export const REAL_COURSES = {
   },
   "BCIS 4740": {
     "name": "ADMIN INFO SECURITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25530,7 +25530,7 @@ export const REAL_COURSES = {
   },
   "BCIS 4770": {
     "name": "OPSYS SEC FOR BUSINESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25558,7 +25558,7 @@ export const REAL_COURSES = {
   },
   "BCIS 4800": {
     "name": "INTERN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25586,7 +25586,7 @@ export const REAL_COURSES = {
   },
   "BCIS 4900": {
     "name": "SPECIAL PROBLEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25633,7 +25633,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5110": {
     "name": "PROGRAMMING FOR BA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25682,7 +25682,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5120": {
     "name": "INFO SYSTEMS DEVL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25773,7 +25773,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5140": {
     "name": "AI BUSINESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25801,7 +25801,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5150": {
     "name": "LEVERAGING IT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25892,7 +25892,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5160": {
     "name": "AI GOV & RISK MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25920,7 +25920,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5420": {
     "name": "DATA BASE SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -25989,7 +25989,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5610": {
     "name": "ENT DATA WAREHOUSING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26080,7 +26080,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5630": {
     "name": "IT SECURITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26129,7 +26129,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5650": {
     "name": "EMERGING INFO TECH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26157,7 +26157,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5680": {
     "name": "WEB-BASED SYS DEVELOP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26185,7 +26185,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5700": {
     "name": "IS&T CAPSTN PROJ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26213,7 +26213,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5740": {
     "name": "INFOSEC MANG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26304,7 +26304,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5760": {
     "name": "INTRO DIGITAL FORENSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26332,7 +26332,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26382,7 +26382,7 @@ export const REAL_COURSES = {
   },
   "BCIS 5900": {
     "name": "SPECIAL PROBLEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26453,7 +26453,7 @@ export const REAL_COURSES = {
   },
   "BCIS 6010": {
     "name": "SEM BUSI ADMIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26481,7 +26481,7 @@ export const REAL_COURSES = {
   },
   "BCIS 6900": {
     "name": "SPECIAL PROBLEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26593,7 +26593,7 @@ export const REAL_COURSES = {
   },
   "BCIS 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26747,7 +26747,7 @@ export const REAL_COURSES = {
   },
   "BEHV 2300": {
     "name": "HOW BEHAVIOR WORKS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26879,7 +26879,7 @@ export const REAL_COURSES = {
   },
   "BEHV 3200": {
     "name": "WEIRD BEHAVIOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26927,7 +26927,7 @@ export const REAL_COURSES = {
   },
   "BEHV 3250": {
     "name": "WEIRD BEHAVIOR II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26955,7 +26955,7 @@ export const REAL_COURSES = {
   },
   "BEHV 3300": {
     "name": "ORGNZTNL BEH MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -26983,7 +26983,7 @@ export const REAL_COURSES = {
   },
   "BEHV 3400": {
     "name": "SELF-MANAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27011,7 +27011,7 @@ export const REAL_COURSES = {
   },
   "BEHV 3440": {
     "name": "DATA COLL & ANL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27039,7 +27039,7 @@ export const REAL_COURSES = {
   },
   "BEHV 3550": {
     "name": "BEHV CHANGE TECHN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27067,7 +27067,7 @@ export const REAL_COURSES = {
   },
   "BEHV 3660": {
     "name": "SRVY BEH ANAL LIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27095,7 +27095,7 @@ export const REAL_COURSES = {
   },
   "BEHV 3770": {
     "name": "BLDG SKLS BEH ANL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27123,7 +27123,7 @@ export const REAL_COURSES = {
   },
   "BEHV 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27172,7 +27172,7 @@ export const REAL_COURSES = {
   },
   "BEHV 4300": {
     "name": "ETHICS IN ABA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27200,7 +27200,7 @@ export const REAL_COURSES = {
   },
   "BEHV 4750": {
     "name": "CAPSTONE IN BEHV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27228,7 +27228,7 @@ export const REAL_COURSES = {
   },
   "BEHV 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27318,7 +27318,7 @@ export const REAL_COURSES = {
   },
   "BEHV 4951": {
     "name": "HONORS COLLEGE THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27388,7 +27388,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5000": {
     "name": "OBS & MEAS BEH & ENV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27416,7 +27416,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5010": {
     "name": "EXP ANALYSIS BEHV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27444,7 +27444,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5100": {
     "name": "INTRO BEHV ANLYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27472,7 +27472,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5330": {
     "name": "VERBAL BEH & ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27500,7 +27500,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5400": {
     "name": "BEHV NEURO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27528,7 +27528,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5500": {
     "name": "FUNC ANLYS & BEHV DIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27556,7 +27556,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5560": {
     "name": "DEV BEHV INT PGMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27584,7 +27584,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5600": {
     "name": "ABA CONCEPTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27631,7 +27631,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5612": {
     "name": "ABA ASSESSMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27678,7 +27678,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5613": {
     "name": "ABA ETHICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27725,7 +27725,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5616": {
     "name": "ABA COMMUNICATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27772,7 +27772,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5617": {
     "name": "BEHAVIORISM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27819,7 +27819,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5619": {
     "name": "ABA CHANGE TECHNIQUES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27866,7 +27866,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5622": {
     "name": "ABA RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27913,7 +27913,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5627": {
     "name": "ABA AUTISM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -27960,7 +27960,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5634": {
     "name": "ABA STAFF PERFORMANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -28007,7 +28007,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5636": {
     "name": "ABA CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -28054,7 +28054,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5810": {
     "name": "PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -28082,7 +28082,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5815": {
     "name": "PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -28131,7 +28131,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5820": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -28306,7 +28306,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -28418,7 +28418,7 @@ export const REAL_COURSES = {
   },
   "BEHV 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -28656,7 +28656,7 @@ export const REAL_COURSES = {
   },
   "BEHV 6010": {
     "name": "ADV EXP ANALYSIS BEHV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -28684,7 +28684,7 @@ export const REAL_COURSES = {
   },
   "BEHV 6410": {
     "name": "BEHV DISSEMINATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -28712,7 +28712,7 @@ export const REAL_COURSES = {
   },
   "BEHV 6810": {
     "name": "BEHAVIORAL EXPERTISE I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -28887,7 +28887,7 @@ export const REAL_COURSES = {
   },
   "BEHV 6900": {
     "name": "SPECIAL PROBLEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -28915,7 +28915,7 @@ export const REAL_COURSES = {
   },
   "BEHV 6910": {
     "name": "BEHAVIORAL EXPERTISE 2",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -29090,7 +29090,7 @@ export const REAL_COURSES = {
   },
   "BIOC 3621": {
     "name": "PRINCIPLES BIOCHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -29160,7 +29160,7 @@ export const REAL_COURSES = {
   },
   "BIOC 3622": {
     "name": "PRINCIPLES BIOCHEM LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -29419,7 +29419,7 @@ export const REAL_COURSES = {
   },
   "BIOC 4540": {
     "name": "BIOCHEMISTRY I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -29447,7 +29447,7 @@ export const REAL_COURSES = {
   },
   "BIOC 4560": {
     "name": "BIOCHEMISTRY LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -29517,7 +29517,7 @@ export const REAL_COURSES = {
   },
   "BIOC 4570": {
     "name": "BIOC &MOL BIO GEN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -29545,7 +29545,7 @@ export const REAL_COURSES = {
   },
   "BIOC 4580": {
     "name": "MOL BIOL & BIOTECH LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -29594,7 +29594,7 @@ export const REAL_COURSES = {
   },
   "BIOC 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -29664,7 +29664,7 @@ export const REAL_COURSES = {
   },
   "BIOC 5340": {
     "name": "MOLECULAR BIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -29692,7 +29692,7 @@ export const REAL_COURSES = {
   },
   "BIOC 5540": {
     "name": "BIOCHEMISTRY I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -29720,7 +29720,7 @@ export const REAL_COURSES = {
   },
   "BIOC 5560": {
     "name": "BIOCHEM LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -29769,7 +29769,7 @@ export const REAL_COURSES = {
   },
   "BIOC 5580": {
     "name": "MOL BIOL & BIOTECH LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -29818,7 +29818,7 @@ export const REAL_COURSES = {
   },
   "BIOC 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -29910,7 +29910,7 @@ export const REAL_COURSES = {
   },
   "BIOC 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -30085,7 +30085,7 @@ export const REAL_COURSES = {
   },
   "BIOC 6600": {
     "name": "ADV MOLECULAR BIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -30113,7 +30113,7 @@ export const REAL_COURSES = {
   },
   "BIOC 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -30248,7 +30248,7 @@ export const REAL_COURSES = {
   },
   "BIOC 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -30276,7 +30276,7 @@ export const REAL_COURSES = {
   },
   "BIOC 6940": {
     "name": "INDV RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -30558,7 +30558,7 @@ export const REAL_COURSES = {
   },
   "BIOC 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -30817,7 +30817,7 @@ export const REAL_COURSES = {
   },
   "BIOL 1112": {
     "name": "CONTEMPORARY BIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -31007,7 +31007,7 @@ export const REAL_COURSES = {
   },
   "BIOL 1132": {
     "name": "ENVIRONMENTAL SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -31411,7 +31411,7 @@ export const REAL_COURSES = {
   },
   "BIOL 1500": {
     "name": "MEDICAL TERMINOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -31439,7 +31439,7 @@ export const REAL_COURSES = {
   },
   "BIOL 1710": {
     "name": "BIOL SCI MAJORS I",
-    "credits": 3,
+    "credits": 4,
     "verified": true,
     "sections": [
       {
@@ -31747,7 +31747,7 @@ export const REAL_COURSES = {
   },
   "BIOL 1711": {
     "name": "HONORS BIOL MAJORS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -31796,7 +31796,7 @@ export const REAL_COURSES = {
   },
   "BIOL 1720": {
     "name": "BIOL SCI MAJORS II",
-    "credits": 3,
+    "credits": 4,
     "verified": true,
     "sections": [
       {
@@ -31933,7 +31933,7 @@ export const REAL_COURSES = {
   },
   "BIOL 1750": {
     "name": "INTRO BIO RSRCH LAB I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -32003,7 +32003,7 @@ export const REAL_COURSES = {
   },
   "BIOL 1755": {
     "name": "INTRO BIO RSRCH LAB II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -32031,7 +32031,7 @@ export const REAL_COURSES = {
   },
   "BIOL 1760": {
     "name": "BIOL SCI MAJORS LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -32689,7 +32689,7 @@ export const REAL_COURSES = {
   },
   "BIOL 1761": {
     "name": "HONORS BIOL LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -32780,7 +32780,7 @@ export const REAL_COURSES = {
   },
   "BIOL 1980": {
     "name": "EXPERIMENT COURSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -32829,7 +32829,7 @@ export const REAL_COURSES = {
   },
   "BIOL 2041": {
     "name": "MICROBIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -32898,7 +32898,7 @@ export const REAL_COURSES = {
   },
   "BIOL 2042": {
     "name": "MICROBIOLOGY LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -33325,7 +33325,7 @@ export const REAL_COURSES = {
   },
   "BIOL 2140": {
     "name": "ECOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -33374,7 +33374,7 @@ export const REAL_COURSES = {
   },
   "BIOL 2141": {
     "name": "ECOLOGY LABORATORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -33444,7 +33444,7 @@ export const REAL_COURSES = {
   },
   "BIOL 2241": {
     "name": "BIOL HIGHER PLANTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -33472,7 +33472,7 @@ export const REAL_COURSES = {
   },
   "BIOL 2251": {
     "name": "BIODIV CONSER ANIMALS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -33521,7 +33521,7 @@ export const REAL_COURSES = {
   },
   "BIOL 2301": {
     "name": "HUMAN ANAT & PHYSIOL I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -33612,7 +33612,7 @@ export const REAL_COURSES = {
   },
   "BIOL 2311": {
     "name": "HUMAN ANAT&PHYS I LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -34102,7 +34102,7 @@ export const REAL_COURSES = {
   },
   "BIOL 2700": {
     "name": "HUM EVOL PHY ANTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -34172,7 +34172,7 @@ export const REAL_COURSES = {
   },
   "BIOL 2996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -34200,7 +34200,7 @@ export const REAL_COURSES = {
   },
   "BIOL 3080": {
     "name": "PHYSIO BASES EXER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -34228,7 +34228,7 @@ export const REAL_COURSES = {
   },
   "BIOL 3160": {
     "name": "CONSERVATION BIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -34256,7 +34256,7 @@ export const REAL_COURSES = {
   },
   "BIOL 3331": {
     "name": "BIOMEDICAL CRIMINALISTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -34284,7 +34284,7 @@ export const REAL_COURSES = {
   },
   "BIOL 3451": {
     "name": "GENETICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -34354,7 +34354,7 @@ export const REAL_COURSES = {
   },
   "BIOL 3452": {
     "name": "GENETICS LABORATORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -34676,7 +34676,7 @@ export const REAL_COURSES = {
   },
   "BIOL 3510": {
     "name": "CELL BIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -34745,7 +34745,7 @@ export const REAL_COURSES = {
   },
   "BIOL 3520": {
     "name": "CELL BIOLOGY LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -34941,7 +34941,7 @@ export const REAL_COURSES = {
   },
   "BIOL 3800": {
     "name": "ANIMAL PHYSIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -34990,7 +34990,7 @@ export const REAL_COURSES = {
   },
   "BIOL 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35228,7 +35228,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4005": {
     "name": "TOPICS IN BIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35298,7 +35298,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4030": {
     "name": "PHYS ECOL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35347,7 +35347,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4035": {
     "name": "BEHAV ECOL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35375,7 +35375,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4051": {
     "name": "COMMUNITY ECOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35403,7 +35403,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4052": {
     "name": "COMMUNITY ECOLOGY LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35452,7 +35452,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4057": {
     "name": "MAMMALIAN ECOL & EVOL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35501,7 +35501,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4070": {
     "name": "INSECT BIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35550,7 +35550,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4085": {
     "name": "FISH DIVERS & ECOL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35599,7 +35599,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4091": {
     "name": "PARASITOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35648,7 +35648,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4092": {
     "name": "PARASITOLOGY LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35823,7 +35823,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4110": {
     "name": "ENDOCRINOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35851,7 +35851,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4120": {
     "name": "ENVIRONMENTAL CHEMISTRY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35879,7 +35879,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4220": {
     "name": "NEUROPSYCHOPHARM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35907,7 +35907,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4240": {
     "name": "FORENSIC MICROSCOPY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -35977,7 +35977,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4250": {
     "name": "PHARMACOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36005,7 +36005,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4260": {
     "name": "EVOLUTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36033,7 +36033,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4261": {
     "name": "EVOLUTION LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36061,7 +36061,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4290": {
     "name": "MARINE BIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36089,7 +36089,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4375": {
     "name": "MOLECULAR TOXICOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36117,7 +36117,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4501": {
     "name": "BACTERIAL DIVER & PHYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36145,7 +36145,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4502": {
     "name": "BACT DIV & PHYSIOL LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36194,7 +36194,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4505": {
     "name": "COMP ANIMAL PHYSIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36222,7 +36222,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4506": {
     "name": "BIOL EXTREME ENVIRON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36250,7 +36250,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4510": {
     "name": "ANIMAL PHYSIO LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36467,7 +36467,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4530": {
     "name": "VIROLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36495,7 +36495,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4570": {
     "name": "BIOC & MOL BIO GENE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36523,7 +36523,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4580": {
     "name": "MOL BIOL & BIOTECH LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36572,7 +36572,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4590": {
     "name": "FORENSIC MOL BIOL LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36642,7 +36642,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4751": {
     "name": "NEUROSCIENCE I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36670,7 +36670,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4800": {
     "name": "BIOL SEMINAR SER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36698,7 +36698,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4810": {
     "name": "BIOINFO ALG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -36726,7 +36726,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -37679,7 +37679,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -37835,7 +37835,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4920": {
     "name": "COOP ED IN BIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -37884,7 +37884,7 @@ export const REAL_COURSES = {
   },
   "BIOL 4951": {
     "name": "HONORS COLLEGE THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -37975,7 +37975,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5005": {
     "name": "TOPICS IN BIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38045,7 +38045,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5035": {
     "name": "BEHAV ECOL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38073,7 +38073,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5040": {
     "name": "TOPIC ENVIR & ECOL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38101,7 +38101,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5051": {
     "name": "COMMUNITY ECOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38129,7 +38129,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5052": {
     "name": "COMMUNITY ECOLOGY LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38178,7 +38178,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5057": {
     "name": "MAMMALIAN ECOL & EVOL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38227,7 +38227,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5070": {
     "name": "INSECT BIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38276,7 +38276,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5085": {
     "name": "FISH DIVERS & ECOL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38325,7 +38325,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5110": {
     "name": "ENDOCRINOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38353,7 +38353,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5120": {
     "name": "ENVIRONMENTAL CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38381,7 +38381,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5130": {
     "name": "BIOSTATISTICS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38409,7 +38409,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5150": {
     "name": "PHARMACOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38437,7 +38437,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5220": {
     "name": "NEUROPSYCHOPHARMA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38465,7 +38465,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5230": {
     "name": "PHYS ECOL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38514,7 +38514,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5260": {
     "name": "PRIN OF EVOLUTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38542,7 +38542,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5261": {
     "name": "EVOLUTION LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38570,7 +38570,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5290": {
     "name": "MARINE BIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38598,7 +38598,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5340": {
     "name": "MOLECULAR BIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38626,7 +38626,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5375": {
     "name": "MOLECULAR TOXICOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38654,7 +38654,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5501": {
     "name": "BACTERIAL DIV & PHYSIOL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38682,7 +38682,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5502": {
     "name": "BACTERIAL DIV & PHYSIOL LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38731,7 +38731,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5580": {
     "name": "MOL BIOL & BIOTECH LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38780,7 +38780,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5751": {
     "name": "NEUROSCIENCE I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38808,7 +38808,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5810": {
     "name": "BIOINFO ALG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38836,7 +38836,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5860": {
     "name": "BIOL SEMINAR SER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -38864,7 +38864,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -39271,7 +39271,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -39425,7 +39425,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5920": {
     "name": "PROB LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -39474,7 +39474,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5930": {
     "name": "PROB LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -39502,7 +39502,7 @@ export const REAL_COURSES = {
   },
   "BIOL 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -39783,7 +39783,7 @@ export const REAL_COURSES = {
   },
   "BIOL 6010": {
     "name": "BIOLOGY SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -39811,7 +39811,7 @@ export const REAL_COURSES = {
   },
   "BIOL 6200": {
     "name": "INSTRUMENTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -39839,7 +39839,7 @@ export const REAL_COURSES = {
   },
   "BIOL 6600": {
     "name": "ADV MOLECULAR BIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -39867,7 +39867,7 @@ export const REAL_COURSES = {
   },
   "BIOL 6810": {
     "name": "ADVTOPCOMPLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -39895,7 +39895,7 @@ export const REAL_COURSES = {
   },
   "BIOL 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -40155,7 +40155,7 @@ export const REAL_COURSES = {
   },
   "BIOL 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -40225,7 +40225,7 @@ export const REAL_COURSES = {
   },
   "BIOL 6940": {
     "name": "INDV RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -41011,7 +41011,7 @@ export const REAL_COURSES = {
   },
   "BIOL 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -41525,7 +41525,7 @@ export const REAL_COURSES = {
   },
   "BLAW 2000": {
     "name": "PERSONAL LAW",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -41552,7 +41552,7 @@ export const REAL_COURSES = {
   },
   "BLAW 3430": {
     "name": "LEGAL & ETHICAL ENV BUSI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -41790,7 +41790,7 @@ export const REAL_COURSES = {
   },
   "BLAW 4450": {
     "name": "CORPORATION LAW",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -41839,7 +41839,7 @@ export const REAL_COURSES = {
   },
   "BLAW 4770": {
     "name": "RE LAW & CONTRACT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -41867,7 +41867,7 @@ export const REAL_COURSES = {
   },
   "BLAW 5410": {
     "name": "BIZ LAW MANAGERS & ENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -41895,7 +41895,7 @@ export const REAL_COURSES = {
   },
   "BLAW 5770": {
     "name": "ADV RE LAW & CONTRACT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -41923,7 +41923,7 @@ export const REAL_COURSES = {
   },
   "BMEN 1300": {
     "name": "DISCOVER BMEN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42098,7 +42098,7 @@ export const REAL_COURSES = {
   },
   "BMEN 2210": {
     "name": "BIOMED DAQ PRACTICES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42189,7 +42189,7 @@ export const REAL_COURSES = {
   },
   "BMEN 2900": {
     "name": "PROBLEMS BMEN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42406,7 +42406,7 @@ export const REAL_COURSES = {
   },
   "BMEN 3310": {
     "name": "HUMAN SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42497,7 +42497,7 @@ export const REAL_COURSES = {
   },
   "BMEN 3311": {
     "name": "BIOMED SIGNALS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42567,7 +42567,7 @@ export const REAL_COURSES = {
   },
   "BMEN 3350": {
     "name": "BIOMEDICAL TRANSPORT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42595,7 +42595,7 @@ export const REAL_COURSES = {
   },
   "BMEN 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42665,7 +42665,7 @@ export const REAL_COURSES = {
   },
   "BMEN 4007": {
     "name": "BMEN DATA ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42693,7 +42693,7 @@ export const REAL_COURSES = {
   },
   "BMEN 4200": {
     "name": "BIOCHEM ENGINEERING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42721,7 +42721,7 @@ export const REAL_COURSES = {
   },
   "BMEN 4212": {
     "name": "SR DESIGN I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42812,7 +42812,7 @@ export const REAL_COURSES = {
   },
   "BMEN 4310": {
     "name": "BIOMED MODELING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42882,7 +42882,7 @@ export const REAL_COURSES = {
   },
   "BMEN 4312": {
     "name": "FDA Quality",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42910,7 +42910,7 @@ export const REAL_COURSES = {
   },
   "BMEN 4313": {
     "name": "CELLULAR ENGINEERING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42938,7 +42938,7 @@ export const REAL_COURSES = {
   },
   "BMEN 4325": {
     "name": "BIO-NANOTECH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -42966,7 +42966,7 @@ export const REAL_COURSES = {
   },
   "BMEN 4900": {
     "name": "PROBLEMS BMEN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43183,7 +43183,7 @@ export const REAL_COURSES = {
   },
   "BMEN 4915": {
     "name": "BMEN RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43211,7 +43211,7 @@ export const REAL_COURSES = {
   },
   "BMEN 4920": {
     "name": "BMEN CO-OP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43239,7 +43239,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5007": {
     "name": "RESEARCH METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43288,7 +43288,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5100": {
     "name": "FDA STANDARDS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43337,7 +43337,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5210": {
     "name": "BIOMED LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43449,7 +43449,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5280": {
     "name": "AI FOR WEARABLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43477,7 +43477,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5313": {
     "name": "CELLULAR SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43526,7 +43526,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5315": {
     "name": "COMPUTATION BMEN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43659,7 +43659,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5316": {
     "name": "BIOPOLYMERS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43687,7 +43687,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5327": {
     "name": "IMMUNE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43715,7 +43715,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5332": {
     "name": "SOFT ROBOTICS BME",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43743,7 +43743,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5800": {
     "name": "TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -43771,7 +43771,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -44135,7 +44135,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5920": {
     "name": "CO-OP EDUCATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -44163,7 +44163,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5940": {
     "name": "SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -44191,7 +44191,7 @@ export const REAL_COURSES = {
   },
   "BMEN 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -44450,7 +44450,7 @@ export const REAL_COURSES = {
   },
   "BMEN 6910": {
     "name": "INDIVIDUAL RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -44730,7 +44730,7 @@ export const REAL_COURSES = {
   },
   "BMEN 6940": {
     "name": "DOCTORAL SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -44758,7 +44758,7 @@ export const REAL_COURSES = {
   },
   "BMEN 6950": {
     "name": "DOCTORAL DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -45017,7 +45017,7 @@ export const REAL_COURSES = {
   },
   "BUSI 1200": {
     "name": "BUSI CAREERS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -45961,7 +45961,7 @@ export const REAL_COURSES = {
   },
   "BUSI 3100": {
     "name": "PROF DEV II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46276,7 +46276,7 @@ export const REAL_COURSES = {
   },
   "BUSI 3105": {
     "name": "PROF. DEV. II COURSERA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46304,7 +46304,7 @@ export const REAL_COURSES = {
   },
   "BUSI 3200": {
     "name": "PROF DEV III",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46458,7 +46458,7 @@ export const REAL_COURSES = {
   },
   "BUSI 3300": {
     "name": "PLP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46486,7 +46486,7 @@ export const REAL_COURSES = {
   },
   "BUSI 4800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46535,7 +46535,7 @@ export const REAL_COURSES = {
   },
   "BUSI 6220": {
     "name": "APPL REGRESSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46563,7 +46563,7 @@ export const REAL_COURSES = {
   },
   "BUSI 6280": {
     "name": "CAUSAL MODELING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46591,7 +46591,7 @@ export const REAL_COURSES = {
   },
   "BUSI 6450": {
     "name": "BUS RESEARCH METH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46619,7 +46619,7 @@ export const REAL_COURSES = {
   },
   "CACS 2000": {
     "name": "APPLIED PROF COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46668,7 +46668,7 @@ export const REAL_COURSES = {
   },
   "CACS 2010": {
     "name": "APPLIED PRJCT MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46717,7 +46717,7 @@ export const REAL_COURSES = {
   },
   "CACS 2020": {
     "name": "RSCH DES & METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46766,7 +46766,7 @@ export const REAL_COURSES = {
   },
   "CACS 2030": {
     "name": "CREATV & CMPLX PROBS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46815,7 +46815,7 @@ export const REAL_COURSES = {
   },
   "CENG 5531": {
     "name": "VAC TECH AND THIN FILM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46843,7 +46843,7 @@ export const REAL_COURSES = {
   },
   "CHEM 1310": {
     "name": "MATH INTRO TO GEN CEHE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46892,7 +46892,7 @@ export const REAL_COURSES = {
   },
   "CHEM 1360": {
     "name": "CONTEXT OF CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46919,7 +46919,7 @@ export const REAL_COURSES = {
   },
   "CHEM 1400": {
     "name": "FR SEM CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -46968,7 +46968,7 @@ export const REAL_COURSES = {
   },
   "CHEM 1410": {
     "name": "GEN CHEM SCI I",
-    "credits": 3,
+    "credits": 4,
     "verified": true,
     "sections": [
       {
@@ -47463,7 +47463,7 @@ export const REAL_COURSES = {
   },
   "CHEM 1412": {
     "name": "GEN CHEM I HONORS COLL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -47512,7 +47512,7 @@ export const REAL_COURSES = {
   },
   "CHEM 1413": {
     "name": "HONORS GEN CHEM I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -47957,7 +47957,7 @@ export const REAL_COURSES = {
   },
   "CHEM 1430": {
     "name": "LAB SEQ GEN CHEM I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -49056,7 +49056,7 @@ export const REAL_COURSES = {
   },
   "CHEM 1440": {
     "name": "LAB SEQ GEN CHEM II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -49504,7 +49504,7 @@ export const REAL_COURSES = {
   },
   "CHEM 2370": {
     "name": "ORGANIC CHEMISTRY I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -49783,7 +49783,7 @@ export const REAL_COURSES = {
   },
   "CHEM 2380": {
     "name": "ORGANIC CHEMISTRY II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -49958,7 +49958,7 @@ export const REAL_COURSES = {
   },
   "CHEM 2900": {
     "name": "INTRO CHEM RSCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -50175,7 +50175,7 @@ export const REAL_COURSES = {
   },
   "CHEM 2910": {
     "name": "INTRO CHEM RSCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -50203,7 +50203,7 @@ export const REAL_COURSES = {
   },
   "CHEM 3210": {
     "name": "ORG CHEM LAB I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -50777,7 +50777,7 @@ export const REAL_COURSES = {
   },
   "CHEM 3220": {
     "name": "ORG CHEM LAB II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -51162,7 +51162,7 @@ export const REAL_COURSES = {
   },
   "CHEM 3230": {
     "name": "PHYSICAL MEASURE I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -51211,7 +51211,7 @@ export const REAL_COURSES = {
   },
   "CHEM 3330": {
     "name": "FORENSIC SCIENCE ANALY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -51281,7 +51281,7 @@ export const REAL_COURSES = {
   },
   "CHEM 3451": {
     "name": "QUANT ANYL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -51309,7 +51309,7 @@ export const REAL_COURSES = {
   },
   "CHEM 3452": {
     "name": "QUANT ANYL LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -51421,7 +51421,7 @@ export const REAL_COURSES = {
   },
   "CHEM 3510": {
     "name": "PHYSICAL CHEM I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -51470,7 +51470,7 @@ export const REAL_COURSES = {
   },
   "CHEM 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -51561,7 +51561,7 @@ export const REAL_COURSES = {
   },
   "CHEM 4610": {
     "name": "ADV INORG CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -51589,7 +51589,7 @@ export const REAL_COURSES = {
   },
   "CHEM 4660": {
     "name": "INTRO TO COMP CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -51617,7 +51617,7 @@ export const REAL_COURSES = {
   },
   "CHEM 4670": {
     "name": "INTRO TO MED CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -51645,7 +51645,7 @@ export const REAL_COURSES = {
   },
   "CHEM 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -51904,7 +51904,7 @@ export const REAL_COURSES = {
   },
   "CHEM 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -51995,7 +51995,7 @@ export const REAL_COURSES = {
   },
   "CHEM 4912": {
     "name": "RESEARCH CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52044,7 +52044,7 @@ export const REAL_COURSES = {
   },
   "CHEM 4920": {
     "name": "COOP ED IN CHEMISTRY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52093,7 +52093,7 @@ export const REAL_COURSES = {
   },
   "CHEM 4930": {
     "name": "SEL TOPICS CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52163,7 +52163,7 @@ export const REAL_COURSES = {
   },
   "CHEM 4940": {
     "name": "CHEM SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52191,7 +52191,7 @@ export const REAL_COURSES = {
   },
   "CHEM 5010": {
     "name": "GRAD TEACH AND RES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52219,7 +52219,7 @@ export const REAL_COURSES = {
   },
   "CHEM 5200": {
     "name": "PHYSICAL CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52247,7 +52247,7 @@ export const REAL_COURSES = {
   },
   "CHEM 5390": {
     "name": "SEL TOP ANLY CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52275,7 +52275,7 @@ export const REAL_COURSES = {
   },
   "CHEM 5500": {
     "name": "PHYSICAL ORGANIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52303,7 +52303,7 @@ export const REAL_COURSES = {
   },
   "CHEM 5560": {
     "name": "INORGANIC CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52331,7 +52331,7 @@ export const REAL_COURSES = {
   },
   "CHEM 5570": {
     "name": "ADV ANLY CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52359,7 +52359,7 @@ export const REAL_COURSES = {
   },
   "CHEM 5610": {
     "name": "SEL TOP PHYS CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52387,7 +52387,7 @@ export const REAL_COURSES = {
   },
   "CHEM 5620": {
     "name": "TOPICS INORGANIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52415,7 +52415,7 @@ export const REAL_COURSES = {
   },
   "CHEM 5640": {
     "name": "SEL TOP ORG CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52443,7 +52443,7 @@ export const REAL_COURSES = {
   },
   "CHEM 5660": {
     "name": "COMP CHEMISTRY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52471,7 +52471,7 @@ export const REAL_COURSES = {
   },
   "CHEM 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52520,7 +52520,7 @@ export const REAL_COURSES = {
   },
   "CHEM 5940": {
     "name": "SEMINAR CUR CHEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52548,7 +52548,7 @@ export const REAL_COURSES = {
   },
   "CHEM 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52681,7 +52681,7 @@ export const REAL_COURSES = {
   },
   "CHEM 6010": {
     "name": "DOCTORAL SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -52793,7 +52793,7 @@ export const REAL_COURSES = {
   },
   "CHEM 6940": {
     "name": "INDV RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -53262,7 +53262,7 @@ export const REAL_COURSES = {
   },
   "CHEM 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -53668,7 +53668,7 @@ export const REAL_COURSES = {
   },
   "CJUS 2100": {
     "name": "U.S.CRIME/JUSTICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54064,7 +54064,7 @@ export const REAL_COURSES = {
   },
   "CJUS 2300": {
     "name": "POLICE SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54112,7 +54112,7 @@ export const REAL_COURSES = {
   },
   "CJUS 2400": {
     "name": "CORRECTIONAL SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54139,7 +54139,7 @@ export const REAL_COURSES = {
   },
   "CJUS 2500": {
     "name": "CRIMINAL LAW",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54187,7 +54187,7 @@ export const REAL_COURSES = {
   },
   "CJUS 2600": {
     "name": "JUDICIAL & LEGAL SYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54235,7 +54235,7 @@ export const REAL_COURSES = {
   },
   "CJUS 2850": {
     "name": "CAREERS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54263,7 +54263,7 @@ export const REAL_COURSES = {
   },
   "CJUS 3320": {
     "name": "CORP SEC & LOSS PREV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54291,7 +54291,7 @@ export const REAL_COURSES = {
   },
   "CJUS 3340": {
     "name": "COMPUTER CRIME",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54338,7 +54338,7 @@ export const REAL_COURSES = {
   },
   "CJUS 3500": {
     "name": "INEQUALITY AND JUSTICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54406,7 +54406,7 @@ export const REAL_COURSES = {
   },
   "CJUS 3600": {
     "name": "CRIMINOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54474,7 +54474,7 @@ export const REAL_COURSES = {
   },
   "CJUS 3610": {
     "name": "JUVENILE JUSTICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54502,7 +54502,7 @@ export const REAL_COURSES = {
   },
   "CJUS 3630": {
     "name": "DRUGS CRIME SOCTY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54549,7 +54549,7 @@ export const REAL_COURSES = {
   },
   "CJUS 3900": {
     "name": "CJ RESEARCH METH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54617,7 +54617,7 @@ export const REAL_COURSES = {
   },
   "CJUS 4330": {
     "name": "DOM/INTL TERRORISM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54645,7 +54645,7 @@ export const REAL_COURSES = {
   },
   "CJUS 4350": {
     "name": "SEM ON VIOLENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54672,7 +54672,7 @@ export const REAL_COURSES = {
   },
   "CJUS 4360": {
     "name": "CRIMINAL INVESTIG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54699,7 +54699,7 @@ export const REAL_COURSES = {
   },
   "CJUS 4480": {
     "name": "WHITE COLLAR CRIME",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54727,7 +54727,7 @@ export const REAL_COURSES = {
   },
   "CJUS 4600": {
     "name": "WHAT IS JUSTICE?",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54775,7 +54775,7 @@ export const REAL_COURSES = {
   },
   "CJUS 4650": {
     "name": "VICTIMOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54824,7 +54824,7 @@ export const REAL_COURSES = {
   },
   "CJUS 4720": {
     "name": "STUDENT POLICE ACADEMY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54852,7 +54852,7 @@ export const REAL_COURSES = {
   },
   "CJUS 4750": {
     "name": "INSIDE OUT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54880,7 +54880,7 @@ export const REAL_COURSES = {
   },
   "CJUS 4850": {
     "name": "INTERN CRIMNL JUS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54907,7 +54907,7 @@ export const REAL_COURSES = {
   },
   "CJUS 4870": {
     "name": "SPECIAL TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54935,7 +54935,7 @@ export const REAL_COURSES = {
   },
   "CJUS 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -54963,7 +54963,7 @@ export const REAL_COURSES = {
   },
   "CJUS 4901": {
     "name": "CJUS Capstone",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55031,7 +55031,7 @@ export const REAL_COURSES = {
   },
   "CJUS 5000": {
     "name": "CJ POLICY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55120,7 +55120,7 @@ export const REAL_COURSES = {
   },
   "CJUS 5050": {
     "name": "DRUGS & CRIME",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55147,7 +55147,7 @@ export const REAL_COURSES = {
   },
   "CJUS 5700": {
     "name": "EVAL & RES METHOD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55236,7 +55236,7 @@ export const REAL_COURSES = {
   },
   "CJUS 5800": {
     "name": "TOPICS IN CJUS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55305,7 +55305,7 @@ export const REAL_COURSES = {
   },
   "CJUS 5850": {
     "name": "DIRECTED STUDIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55352,7 +55352,7 @@ export const REAL_COURSES = {
   },
   "CJUS 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55399,7 +55399,7 @@ export const REAL_COURSES = {
   },
   "CJUS 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55616,7 +55616,7 @@ export const REAL_COURSES = {
   },
   "CMGT 2304": {
     "name": "STAT & STRGTH MATERIAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55644,7 +55644,7 @@ export const REAL_COURSES = {
   },
   "CMGT 3435": {
     "name": "STRUCT ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55672,7 +55672,7 @@ export const REAL_COURSES = {
   },
   "CMGT 3485": {
     "name": "STRCT DSGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55721,7 +55721,7 @@ export const REAL_COURSES = {
   },
   "CMGT 4630": {
     "name": "MEP IN CONSTRUCTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55749,7 +55749,7 @@ export const REAL_COURSES = {
   },
   "CMHT 2560": {
     "name": "FOOD RETAILING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55796,7 +55796,7 @@ export const REAL_COURSES = {
   },
   "CMHT 3450": {
     "name": "LEADERSHIP COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55824,7 +55824,7 @@ export const REAL_COURSES = {
   },
   "CMHT 3950": {
     "name": "CONSUMER EXPERIENCES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55871,7 +55871,7 @@ export const REAL_COURSES = {
   },
   "CMHT 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55899,7 +55899,7 @@ export const REAL_COURSES = {
   },
   "CMHT 4001": {
     "name": "SUSTAINABLE STUDY TOUR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55927,7 +55927,7 @@ export const REAL_COURSES = {
   },
   "CMHT 4750": {
     "name": "DIVERSE WORKFORCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -55954,7 +55954,7 @@ export const REAL_COURSES = {
   },
   "CMHT 4790": {
     "name": "CMHT INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56001,7 +56001,7 @@ export const REAL_COURSES = {
   },
   "CMHT 5000": {
     "name": "GLOBAL DISCOVERY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56029,7 +56029,7 @@ export const REAL_COURSES = {
   },
   "CMHT 5350": {
     "name": "ISSUES & TRENDS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56076,7 +56076,7 @@ export const REAL_COURSES = {
   },
   "CMHT 5440": {
     "name": "CONSUMER THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56123,7 +56123,7 @@ export const REAL_COURSES = {
   },
   "CMHT 5770": {
     "name": "DIGITAL STRAT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56170,7 +56170,7 @@ export const REAL_COURSES = {
   },
   "CMHT 5870": {
     "name": "CRM ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56197,7 +56197,7 @@ export const REAL_COURSES = {
   },
   "CMHT 6770": {
     "name": "DIGITAL STRAT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56224,7 +56224,7 @@ export const REAL_COURSES = {
   },
   "CMHT 6870": {
     "name": "CRM ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56251,7 +56251,7 @@ export const REAL_COURSES = {
   },
   "CNET 1160": {
     "name": "CONST METHODS & MTLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56300,7 +56300,7 @@ export const REAL_COURSES = {
   },
   "CNET 2180": {
     "name": "BLDG. CONST. TECHN.",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56391,7 +56391,7 @@ export const REAL_COURSES = {
   },
   "CNET 2300": {
     "name": "CONST. GRAPH. & MODEL.",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56482,7 +56482,7 @@ export const REAL_COURSES = {
   },
   "CNET 3150": {
     "name": "CONT CONTRACT DOC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56531,7 +56531,7 @@ export const REAL_COURSES = {
   },
   "CNET 3160": {
     "name": "CONST COST ESTIMATING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56580,7 +56580,7 @@ export const REAL_COURSES = {
   },
   "CNET 3190": {
     "name": "CONST SCHEDULING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56629,7 +56629,7 @@ export const REAL_COURSES = {
   },
   "CNET 3410": {
     "name": "OCC SAF & LIAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56657,7 +56657,7 @@ export const REAL_COURSES = {
   },
   "CNET 3430": {
     "name": "STRUCTURAL ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56685,7 +56685,7 @@ export const REAL_COURSES = {
   },
   "CNET 3480": {
     "name": "STRUCTURAL DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56734,7 +56734,7 @@ export const REAL_COURSES = {
   },
   "CNET 4170": {
     "name": "CONSTRUCTION MGNT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56762,7 +56762,7 @@ export const REAL_COURSES = {
   },
   "CNET 4780": {
     "name": "SENIOR DESIGN I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56790,7 +56790,7 @@ export const REAL_COURSES = {
   },
   "CNET 4785": {
     "name": "SR DSGN I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56818,7 +56818,7 @@ export const REAL_COURSES = {
   },
   "CNET 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56868,7 +56868,7 @@ export const REAL_COURSES = {
   },
   "CNET 4920": {
     "name": "COOP-ED-INTERN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -56896,7 +56896,7 @@ export const REAL_COURSES = {
   },
   "COMM 1010": {
     "name": "INTRO TO COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -57754,7 +57754,7 @@ export const REAL_COURSES = {
   },
   "COMM 1440": {
     "name": "HNRS CLASSIC ARGUMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -57782,7 +57782,7 @@ export const REAL_COURSES = {
   },
   "COMM 2020": {
     "name": "INTERPERSONAL COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -57975,7 +57975,7 @@ export const REAL_COURSES = {
   },
   "COMM 2040": {
     "name": "PUBLIC SPEAKING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58045,7 +58045,7 @@ export const REAL_COURSES = {
   },
   "COMM 2060": {
     "name": "PERFORMANC OF LIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58199,7 +58199,7 @@ export const REAL_COURSES = {
   },
   "COMM 2140": {
     "name": "ADVOCATING IN PUBLIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58331,7 +58331,7 @@ export const REAL_COURSES = {
   },
   "COMM 3010": {
     "name": "COMM PERSPECTIVES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58464,7 +58464,7 @@ export const REAL_COURSES = {
   },
   "COMM 3040": {
     "name": "COMM & PUBLIC DIALOGUE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58492,7 +58492,7 @@ export const REAL_COURSES = {
   },
   "COMM 3320": {
     "name": "COMM & CONFLICT MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58520,7 +58520,7 @@ export const REAL_COURSES = {
   },
   "COMM 3340": {
     "name": "METHODS RHET CRIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58548,7 +58548,7 @@ export const REAL_COURSES = {
   },
   "COMM 3360": {
     "name": "DIGITAL STORYTELLING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58576,7 +58576,7 @@ export const REAL_COURSES = {
   },
   "COMM 3420": {
     "name": "COMM AND NEW TECH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58603,7 +58603,7 @@ export const REAL_COURSES = {
   },
   "COMM 3820": {
     "name": "SOCIAL MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58631,7 +58631,7 @@ export const REAL_COURSES = {
   },
   "COMM 3880": {
     "name": "DEBATE PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58659,7 +58659,7 @@ export const REAL_COURSES = {
   },
   "COMM 3920": {
     "name": "ORG COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58687,7 +58687,7 @@ export const REAL_COURSES = {
   },
   "COMM 4020": {
     "name": "COMM THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58715,7 +58715,7 @@ export const REAL_COURSES = {
   },
   "COMM 4060": {
     "name": "PERFORM THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58743,7 +58743,7 @@ export const REAL_COURSES = {
   },
   "COMM 4160": {
     "name": "INTERTEXT & PERF",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58771,7 +58771,7 @@ export const REAL_COURSES = {
   },
   "COMM 4240": {
     "name": "RHETORIC & POP CULTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58799,7 +58799,7 @@ export const REAL_COURSES = {
   },
   "COMM 4420": {
     "name": "RELATIONAL DEV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58827,7 +58827,7 @@ export const REAL_COURSES = {
   },
   "COMM 4460": {
     "name": "PERFORMANCE ART",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58855,7 +58855,7 @@ export const REAL_COURSES = {
   },
   "COMM 4520": {
     "name": "THEORIES OF PERSUASION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58883,7 +58883,7 @@ export const REAL_COURSES = {
   },
   "COMM 4740": {
     "name": "PUBLIC MEMORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58911,7 +58911,7 @@ export const REAL_COURSES = {
   },
   "COMM 4800": {
     "name": "COMM INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58960,7 +58960,7 @@ export const REAL_COURSES = {
   },
   "COMM 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -58988,7 +58988,7 @@ export const REAL_COURSES = {
   },
   "COMM 5085": {
     "name": "PEDAGOGY AND COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -59016,7 +59016,7 @@ export const REAL_COURSES = {
   },
   "COMM 5365": {
     "name": "PERFORMANCE THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -59044,7 +59044,7 @@ export const REAL_COURSES = {
   },
   "COMM 5481": {
     "name": "GRAD INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -59303,7 +59303,7 @@ export const REAL_COURSES = {
   },
   "COMM 5625": {
     "name": "COMM CONSULTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -59331,7 +59331,7 @@ export const REAL_COURSES = {
   },
   "COMM 5645": {
     "name": "WORLDMAKING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -59359,7 +59359,7 @@ export const REAL_COURSES = {
   },
   "COMM 5840": {
     "name": "SEM RHET STUDIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -59387,7 +59387,7 @@ export const REAL_COURSES = {
   },
   "COMM 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -59646,7 +59646,7 @@ export const REAL_COURSES = {
   },
   "COMM 5930": {
     "name": "PROB LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -59905,7 +59905,7 @@ export const REAL_COURSES = {
   },
   "COMM 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60143,7 +60143,7 @@ export const REAL_COURSES = {
   },
   "COS 1100": {
     "name": "SCI SUCCESS SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60423,7 +60423,7 @@ export const REAL_COURSES = {
   },
   "COS 2300": {
     "name": "SHADOWING HEALTH PROF",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60451,7 +60451,7 @@ export const REAL_COURSES = {
   },
   "COUN 2600": {
     "name": "CULTURE-CENT SOC & EMO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60568,7 +60568,7 @@ export const REAL_COURSES = {
   },
   "COUN 2610": {
     "name": "PRIN COUNSELING I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60596,7 +60596,7 @@ export const REAL_COURSES = {
   },
   "COUN 2620": {
     "name": "DIVERSITY AWARENESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60645,7 +60645,7 @@ export const REAL_COURSES = {
   },
   "COUN 3600": {
     "name": "THERAPEUTIC PLAY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60694,7 +60694,7 @@ export const REAL_COURSES = {
   },
   "COUN 3620": {
     "name": "PRIN COUNSELING II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60722,7 +60722,7 @@ export const REAL_COURSES = {
   },
   "COUN 3630": {
     "name": "INFO & CAREER DEV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60750,7 +60750,7 @@ export const REAL_COURSES = {
   },
   "COUN 3640": {
     "name": "GRP PROC HELP REL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60778,7 +60778,7 @@ export const REAL_COURSES = {
   },
   "COUN 4620": {
     "name": "INTRPSL SKILL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60806,7 +60806,7 @@ export const REAL_COURSES = {
   },
   "COUN 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60834,7 +60834,7 @@ export const REAL_COURSES = {
   },
   "COUN 5000": {
     "name": "FILIAL/FAMILY THERAPY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60862,7 +60862,7 @@ export const REAL_COURSES = {
   },
   "COUN 5290": {
     "name": "ETH LEG ISSUES IN CMHC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60890,7 +60890,7 @@ export const REAL_COURSES = {
   },
   "COUN 5300": {
     "name": "ETHICS PROG DEV CMHC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60918,7 +60918,7 @@ export const REAL_COURSES = {
   },
   "COUN 5470": {
     "name": "CAREER COUNSELING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60967,7 +60967,7 @@ export const REAL_COURSES = {
   },
   "COUN 5480": {
     "name": "DX AND TX IN CNSLNG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -60995,7 +60995,7 @@ export const REAL_COURSES = {
   },
   "COUN 5490": {
     "name": "ABNORMAL BEHAVIOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61044,7 +61044,7 @@ export const REAL_COURSES = {
   },
   "COUN 5540": {
     "name": "WOMEN'S EMOT HLTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61072,7 +61072,7 @@ export const REAL_COURSES = {
   },
   "COUN 5580": {
     "name": "FAMILY COUNSELING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61100,7 +61100,7 @@ export const REAL_COURSES = {
   },
   "COUN 5610": {
     "name": "ADDICTION COUNSELING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61128,7 +61128,7 @@ export const REAL_COURSES = {
   },
   "COUN 5650": {
     "name": "ADV PLAY THERAPY SKILLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61156,7 +61156,7 @@ export const REAL_COURSES = {
   },
   "COUN 5660": {
     "name": "ADV COUN SKILLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61226,7 +61226,7 @@ export const REAL_COURSES = {
   },
   "COUN 5670": {
     "name": "DEV PROC & STRAT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61254,7 +61254,7 @@ export const REAL_COURSES = {
   },
   "COUN 5680": {
     "name": "ESSENTIAL COUN SKILLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61303,7 +61303,7 @@ export const REAL_COURSES = {
   },
   "COUN 5690": {
     "name": "PRACTICUM IN COUNS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61394,7 +61394,7 @@ export const REAL_COURSES = {
   },
   "COUN 5700": {
     "name": "INTRO PLAY THRPY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61422,7 +61422,7 @@ export const REAL_COURSES = {
   },
   "COUN 5710": {
     "name": "COUN THEORIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61450,7 +61450,7 @@ export const REAL_COURSES = {
   },
   "COUN 5720": {
     "name": "INTERN IN COUNSELING I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61562,7 +61562,7 @@ export const REAL_COURSES = {
   },
   "COUN 5721": {
     "name": "INTERN IN COUNSELING II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61674,7 +61674,7 @@ export const REAL_COURSES = {
   },
   "COUN 5730": {
     "name": "APPRAIS ADLT COUNS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61702,7 +61702,7 @@ export const REAL_COURSES = {
   },
   "COUN 5740": {
     "name": "GROUP COUNSELING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61751,7 +61751,7 @@ export const REAL_COURSES = {
   },
   "COUN 5790": {
     "name": "COUNS CULT DIVERSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61800,7 +61800,7 @@ export const REAL_COURSES = {
   },
   "COUN 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61931,7 +61931,7 @@ export const REAL_COURSES = {
   },
   "COUN 6120": {
     "name": "QUALITATIVE RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61959,7 +61959,7 @@ export const REAL_COURSES = {
   },
   "COUN 6220": {
     "name": "COUN PRINC & PROC I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -61987,7 +61987,7 @@ export const REAL_COURSES = {
   },
   "COUN 6250": {
     "name": "CPP IV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -62015,7 +62015,7 @@ export const REAL_COURSES = {
   },
   "COUN 6630": {
     "name": "ADV PLAY THERAPY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -62043,7 +62043,7 @@ export const REAL_COURSES = {
   },
   "COUN 6651": {
     "name": "ADV THEORIES COUN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -62071,7 +62071,7 @@ export const REAL_COURSES = {
   },
   "COUN 6652": {
     "name": "TEACH COUNS ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -62099,7 +62099,7 @@ export const REAL_COURSES = {
   },
   "COUN 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -62359,7 +62359,7 @@ export const REAL_COURSES = {
   },
   "COUN 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -62513,7 +62513,7 @@ export const REAL_COURSES = {
   },
   "CPEP 3000": {
     "name": "CONSORTIUM-MED TECH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -62541,7 +62541,7 @@ export const REAL_COURSES = {
   },
   "CPEP 3010": {
     "name": "CONSORT-STUDY ABROAD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -62569,7 +62569,7 @@ export const REAL_COURSES = {
   },
   "CPEP 3030": {
     "name": "CONTRACT EDUC PROG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -62597,7 +62597,7 @@ export const REAL_COURSES = {
   },
   "CPEP 5010": {
     "name": "CONSORT-STUDY ABROAD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -62625,7 +62625,7 @@ export const REAL_COURSES = {
   },
   "CPEP 5030": {
     "name": "CONTRACT EDUC PROG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -62653,7 +62653,7 @@ export const REAL_COURSES = {
   },
   "CSCE 1010": {
     "name": "DISCOVERING CS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -63080,7 +63080,7 @@ export const REAL_COURSES = {
   },
   "CSCE 1015": {
     "name": "CMP TOOLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -63751,7 +63751,7 @@ export const REAL_COURSES = {
   },
   "CSCE 1035": {
     "name": "COMPUTER PROGRAMMING I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -64322,7 +64322,7 @@ export const REAL_COURSES = {
   },
   "CSCE 2100": {
     "name": "FDNS COMPUTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -64580,7 +64580,7 @@ export const REAL_COURSES = {
   },
   "CSCE 2110": {
     "name": "FDNS DATA STRUCTURES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -64838,7 +64838,7 @@ export const REAL_COURSES = {
   },
   "CSCE 2120": {
     "name": "VECTORS AND MATRICES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -64887,7 +64887,7 @@ export const REAL_COURSES = {
   },
   "CSCE 2130": {
     "name": "ANALYSIS AND MODELING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -64915,7 +64915,7 @@ export const REAL_COURSES = {
   },
   "CSCE 2210": {
     "name": "VISUAL SCRIPTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -64964,7 +64964,7 @@ export const REAL_COURSES = {
   },
   "CSCE 2610": {
     "name": "AL COMP ORG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -65139,7 +65139,7 @@ export const REAL_COURSES = {
   },
   "CSCE 2900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -65167,7 +65167,7 @@ export const REAL_COURSES = {
   },
   "CSCE 2980": {
     "name": "EXPERIMENT COURSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -65196,7 +65196,7 @@ export const REAL_COURSES = {
   },
   "CSCE 3010": {
     "name": "SIGNALS AND SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -65224,7 +65224,7 @@ export const REAL_COURSES = {
   },
   "CSCE 3055": {
     "name": "IT PROJ MAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -65251,7 +65251,7 @@ export const REAL_COURSES = {
   },
   "CSCE 3201": {
     "name": "APPLIED AI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -65298,7 +65298,7 @@ export const REAL_COURSES = {
   },
   "CSCE 3214": {
     "name": "SOFTWARE DEV FOR AI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -65325,7 +65325,7 @@ export const REAL_COURSES = {
   },
   "CSCE 3220": {
     "name": "HUMAN COMPUTER INTERFA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -65352,7 +65352,7 @@ export const REAL_COURSES = {
   },
   "CSCE 3222": {
     "name": "GAME AI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -65380,7 +65380,7 @@ export const REAL_COURSES = {
   },
   "CSCE 3420": {
     "name": "INTERNET PROGRAMMING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -65428,7 +65428,7 @@ export const REAL_COURSES = {
   },
   "CSCE 3444": {
     "name": "SOFTWARE ENGINEERING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -65518,7 +65518,7 @@ export const REAL_COURSES = {
   },
   "CSCE 3530": {
     "name": "COMPUTER NETWORKS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -65628,7 +65628,7 @@ export const REAL_COURSES = {
   },
   "CSCE 3550": {
     "name": "FOUNDATI CYBERSECURITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -65971,7 +65971,7 @@ export const REAL_COURSES = {
   },
   "CSCE 3600": {
     "name": "SYSTEMS PROG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66230,7 +66230,7 @@ export const REAL_COURSES = {
   },
   "CSCE 3605": {
     "name": "SYSTEMS ADMIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66257,7 +66257,7 @@ export const REAL_COURSES = {
   },
   "CSCE 3730": {
     "name": "RECONFIG LOGIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66327,7 +66327,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4010": {
     "name": "SOCIAL ISSUES COMPUTIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66417,7 +66417,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4110": {
     "name": "ALGORITHMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66508,7 +66508,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4115": {
     "name": "AUTOMATA THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66536,7 +66536,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4201": {
     "name": "INTRO TO AI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66585,7 +66585,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4205": {
     "name": "MACHINE LEARNING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66613,7 +66613,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4210": {
     "name": "GAME PROG I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66746,7 +66746,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4255": {
     "name": "GAME MATH AND PHYSICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66774,7 +66774,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4290": {
     "name": "NAT LANG PROCESSING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66802,7 +66802,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4350": {
     "name": "FUND OF DB SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66871,7 +66871,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4355": {
     "name": "DB ADMIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66899,7 +66899,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4380": {
     "name": "DATA MINING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66926,7 +66926,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4430": {
     "name": "PROGRAMMING LANGUAGES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -66975,7 +66975,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4520": {
     "name": "WIRELESS PROTOCOLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -67003,7 +67003,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4535": {
     "name": "INTRONETWORKADMIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -67050,7 +67050,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4555": {
     "name": "COMPUTER FORENSICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -67162,7 +67162,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4560": {
     "name": "SECURE E-COMMERCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -67190,7 +67190,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4565": {
     "name": "SECURE SOFTWARE DEV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -67302,7 +67302,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4575": {
     "name": "BLOCKCHAIN AND APPLICA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -67435,7 +67435,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4600": {
     "name": "OPERATING SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -67526,7 +67526,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4620": {
     "name": "REAL-TIME OS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -67554,7 +67554,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4730": {
     "name": "VLSI DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -67582,7 +67582,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4810": {
     "name": "BIOINFO ALG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -67631,7 +67631,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4890": {
     "name": "DIRECTED STUDY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -68541,7 +68541,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4901": {
     "name": "SOFTWARE DEV CAP I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -68611,7 +68611,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4902": {
     "name": "SOFTWARE DEV CAP II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -68660,7 +68660,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4905": {
     "name": "IT CAPSTONE I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -68688,7 +68688,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4907": {
     "name": "SECURITY CAPSTONE I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -68737,7 +68737,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4910": {
     "name": "CMPE DESIGN I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -68765,7 +68765,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4920": {
     "name": "CSCE COOP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -68815,7 +68815,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4925": {
     "name": "IT CAPSTONE II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -68843,7 +68843,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4930": {
     "name": "CSCE TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -68976,7 +68976,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4950": {
     "name": "CSCE SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -69004,7 +69004,7 @@ export const REAL_COURSES = {
   },
   "CSCE 4999": {
     "name": "SENIOR THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -69789,7 +69789,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5150": {
     "name": "COMP ALGORITHMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -69838,7 +69838,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5200": {
     "name": "INFORMATION RETRIEVAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -69948,7 +69948,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5210": {
     "name": "FUND ARTIFICIAL INTELL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70038,7 +70038,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5214": {
     "name": "SOFTWARE DEV FOR AI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70086,7 +70086,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5215": {
     "name": "MACHINE LEARNING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70155,7 +70155,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5218": {
     "name": "DEEP LEARNING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70204,7 +70204,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5222": {
     "name": "FEATURE ENGINEERING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70253,7 +70253,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5250": {
     "name": "INTRO GAM PROG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70281,7 +70281,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5255": {
     "name": "GAME MATH & PHYSICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70309,7 +70309,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5280": {
     "name": "AI FOR WEARABLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70337,7 +70337,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5290": {
     "name": "NATURAL LANG PROC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70407,7 +70407,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5300": {
     "name": "BIG DATA, DATA SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70455,7 +70455,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5310": {
     "name": "EMPIRICAL ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70504,7 +70504,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5320": {
     "name": "DATA VISUALIZATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70573,7 +70573,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5350": {
     "name": "FUNDAMENTALS OF DB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70642,7 +70642,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5370": {
     "name": "DP DB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70670,7 +70670,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5380": {
     "name": "DATA MINING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70760,7 +70760,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5400": {
     "name": "AUTOMATA THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70809,7 +70809,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5430": {
     "name": "SOFTWARE ENGINEER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70878,7 +70878,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5520": {
     "name": "WIRELESS NETWORKS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -70968,7 +70968,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5550": {
     "name": "INTRO TO COMP SECURITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -71017,7 +71017,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5552": {
     "name": "CYBR ESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -71045,7 +71045,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5555": {
     "name": "COMPUTER FORENSICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -71115,7 +71115,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5560": {
     "name": "SECURE E-COMMERCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -71143,7 +71143,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5565": {
     "name": "SECURE SOFTWARE DEV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -71192,7 +71192,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5575": {
     "name": "BLOCKCH AND APP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -71262,7 +71262,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5580": {
     "name": "COMPUTER NETWORKS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -71290,7 +71290,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5585": {
     "name": "NETWORK SECURITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -71318,7 +71318,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5610": {
     "name": "COMP ARCHITECTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -71367,7 +71367,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5620": {
     "name": "REAL-TIME OS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -71437,7 +71437,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5640": {
     "name": "OPERATING SYS DES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -71526,7 +71526,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5730": {
     "name": "DIGITAL CMOS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -71554,7 +71554,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5810": {
     "name": "BIOINFO ALG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -71582,7 +71582,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -72450,7 +72450,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5931": {
     "name": "CSE SEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -72478,7 +72478,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5932": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -72528,7 +72528,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5933": {
     "name": "TOPICS IN CSCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -72661,7 +72661,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5934": {
     "name": "DIRECTED STUDY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -73676,7 +73676,7 @@ export const REAL_COURSES = {
   },
   "CSCE 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -74649,7 +74649,7 @@ export const REAL_COURSES = {
   },
   "CSCE 6213": {
     "name": "ADV SIMULATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -74677,7 +74677,7 @@ export const REAL_COURSES = {
   },
   "CSCE 6260": {
     "name": "ADV PATTERN REC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -74705,7 +74705,7 @@ export const REAL_COURSES = {
   },
   "CSCE 6270": {
     "name": "ADVANCED HCI RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -74733,7 +74733,7 @@ export const REAL_COURSES = {
   },
   "CSCE 6280": {
     "name": "ADV TOPICS IN AI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -74761,7 +74761,7 @@ export const REAL_COURSES = {
   },
   "CSCE 6290": {
     "name": "HUMAN/MACHINE INTEL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -74789,7 +74789,7 @@ export const REAL_COURSES = {
   },
   "CSCE 6420": {
     "name": "ADV SOFTWARE ENGR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -74817,7 +74817,7 @@ export const REAL_COURSES = {
   },
   "CSCE 6585": {
     "name": "ADV TOPICS NETWORK SEC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -74845,7 +74845,7 @@ export const REAL_COURSES = {
   },
   "CSCE 6610": {
     "name": "ADV COMP ARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -74894,7 +74894,7 @@ export const REAL_COURSES = {
   },
   "CSCE 6640": {
     "name": "ADV TOPICS OP SYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -74922,7 +74922,7 @@ export const REAL_COURSES = {
   },
   "CSCE 6810": {
     "name": "ADVTOPCOMPLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -74971,7 +74971,7 @@ export const REAL_COURSES = {
   },
   "CSCE 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -75756,7 +75756,7 @@ export const REAL_COURSES = {
   },
   "CSCE 6940": {
     "name": "INDIVIDUAL RSCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -76813,7 +76813,7 @@ export const REAL_COURSES = {
   },
   "CSCE 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77534,7 +77534,7 @@ export const REAL_COURSES = {
   },
   "DANC 1100": {
     "name": "STRESS RED MOVEMNT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77562,7 +77562,7 @@ export const REAL_COURSES = {
   },
   "DANC 1200": {
     "name": "APPREC OF DANC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77589,7 +77589,7 @@ export const REAL_COURSES = {
   },
   "DANC 1310": {
     "name": "SOCIAL DANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77617,7 +77617,7 @@ export const REAL_COURSES = {
   },
   "DANC 1600": {
     "name": "FOUND HIP HOP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77645,7 +77645,7 @@ export const REAL_COURSES = {
   },
   "DANC 1700": {
     "name": "TAP FOUNDATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77673,7 +77673,7 @@ export const REAL_COURSES = {
   },
   "DANC 2110": {
     "name": "STRENGTH & CONDITION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77701,7 +77701,7 @@ export const REAL_COURSES = {
   },
   "DANC 2230": {
     "name": "CHOREO METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77729,7 +77729,7 @@ export const REAL_COURSES = {
   },
   "DANC 2400": {
     "name": "FOUND OF CONTEMP DANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77757,7 +77757,7 @@ export const REAL_COURSES = {
   },
   "DANC 2510": {
     "name": "DANCE AND DRILL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77785,7 +77785,7 @@ export const REAL_COURSES = {
   },
   "DANC 2800": {
     "name": "SURVEY OF DANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77813,7 +77813,7 @@ export const REAL_COURSES = {
   },
   "DANC 3050": {
     "name": "KINES REL SCI DAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77841,7 +77841,7 @@ export const REAL_COURSES = {
   },
   "DANC 3400": {
     "name": "ARTS ENTREPRENEURSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77869,7 +77869,7 @@ export const REAL_COURSES = {
   },
   "DANC 3800": {
     "name": "DANCE HISTORY IN U.S.",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77896,7 +77896,7 @@ export const REAL_COURSES = {
   },
   "DANC 4410": {
     "name": "INTERMEDIATE BALLET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -77924,7 +77924,7 @@ export const REAL_COURSES = {
   },
   "DANC 4910": {
     "name": "SPECIAL PROBLEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78036,7 +78036,7 @@ export const REAL_COURSES = {
   },
   "DANC 4920": {
     "name": "DANCE PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78085,7 +78085,7 @@ export const REAL_COURSES = {
   },
   "DBAS 6001": {
     "name": "RSRCH PHIL AND THOUGHT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78113,7 +78113,7 @@ export const REAL_COURSES = {
   },
   "DBAS 6002": {
     "name": "QUAL RSRCH METHOD I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78141,7 +78141,7 @@ export const REAL_COURSES = {
   },
   "DBAS 6004": {
     "name": "QUAN RSRCH METHOD I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78169,7 +78169,7 @@ export const REAL_COURSES = {
   },
   "DBAS 6005": {
     "name": "QUAN RSRCH METHOD II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78197,7 +78197,7 @@ export const REAL_COURSES = {
   },
   "DBAS 6021": {
     "name": "DIGITAL TRANSFORMATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78225,7 +78225,7 @@ export const REAL_COURSES = {
   },
   "DBAS 6023": {
     "name": "TRANSFORMATIVE LEADERS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78253,7 +78253,7 @@ export const REAL_COURSES = {
   },
   "DBAS 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78407,7 +78407,7 @@ export const REAL_COURSES = {
   },
   "DBUS 2050": {
     "name": "INTRO TO DIGITAL RETAIL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78456,7 +78456,7 @@ export const REAL_COURSES = {
   },
   "DBUS 2080": {
     "name": "E-COMMERCE PLATFORMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78484,7 +78484,7 @@ export const REAL_COURSES = {
   },
   "DBUS 3090": {
     "name": "DIGITAL STRATEGIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78554,7 +78554,7 @@ export const REAL_COURSES = {
   },
   "DBUS 3190": {
     "name": "DIGITAL MARKETING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78582,7 +78582,7 @@ export const REAL_COURSES = {
   },
   "DBUS 4090": {
     "name": "DIGITAL MERCHANDISING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78610,7 +78610,7 @@ export const REAL_COURSES = {
   },
   "DCAS 5000": {
     "name": "INTRO DGTL COMM ANALYT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78638,7 +78638,7 @@ export const REAL_COURSES = {
   },
   "DCAS 5251": {
     "name": "QUANT RES DGTL COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78666,7 +78666,7 @@ export const REAL_COURSES = {
   },
   "DCAS 5261": {
     "name": "QUAL RES DGTL COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78694,7 +78694,7 @@ export const REAL_COURSES = {
   },
   "DCAS 5331": {
     "name": "SOCIAL MEDIA ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78722,7 +78722,7 @@ export const REAL_COURSES = {
   },
   "DCAS 5341": {
     "name": "TECHNIQUES-DC ANALYST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78750,7 +78750,7 @@ export const REAL_COURSES = {
   },
   "DCAS 5361": {
     "name": "DATA VISUALIZATION-DCA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78778,7 +78778,7 @@ export const REAL_COURSES = {
   },
   "DCAS 5581": {
     "name": "CAPSTONE SEM IN DCA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -78806,7 +78806,7 @@ export const REAL_COURSES = {
   },
   "DSCI 2710": {
     "name": "DATA ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -79081,7 +79081,7 @@ export const REAL_COURSES = {
   },
   "DSCI 3710": {
     "name": "BUSINESS STATISTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -79316,7 +79316,7 @@ export const REAL_COURSES = {
   },
   "DSCI 3870": {
     "name": "MGT SCIENCE I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -79364,7 +79364,7 @@ export const REAL_COURSES = {
   },
   "DSCI 4330": {
     "name": "ENT APPS OF BI/A",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -79392,7 +79392,7 @@ export const REAL_COURSES = {
   },
   "DSCI 4510": {
     "name": "MODELING FOR BI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -79441,7 +79441,7 @@ export const REAL_COURSES = {
   },
   "DSCI 4520": {
     "name": "INTRO DATA MINING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -79490,7 +79490,7 @@ export const REAL_COURSES = {
   },
   "DSCI 4700": {
     "name": "ANALYTICS DEC MAKING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -79539,7 +79539,7 @@ export const REAL_COURSES = {
   },
   "DSCI 4800": {
     "name": "INTERN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -79588,7 +79588,7 @@ export const REAL_COURSES = {
   },
   "DSCI 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -79698,7 +79698,7 @@ export const REAL_COURSES = {
   },
   "DSCI 5180": {
     "name": "ANLYTICS FNDTN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -79852,7 +79852,7 @@ export const REAL_COURSES = {
   },
   "DSCI 5210": {
     "name": "MODEL-BASED BI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -79921,7 +79921,7 @@ export const REAL_COURSES = {
   },
   "DSCI 5240": {
     "name": "DATA MINING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80011,7 +80011,7 @@ export const REAL_COURSES = {
   },
   "DSCI 5250": {
     "name": "STATIS TECHNIQUES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80039,7 +80039,7 @@ export const REAL_COURSES = {
   },
   "DSCI 5260": {
     "name": "BUS ANALYTICS CAP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80108,7 +80108,7 @@ export const REAL_COURSES = {
   },
   "DSCI 5330": {
     "name": "BI FOUNDATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80240,7 +80240,7 @@ export const REAL_COURSES = {
   },
   "DSCI 5340": {
     "name": "PREDICTIVE ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80349,7 +80349,7 @@ export const REAL_COURSES = {
   },
   "DSCI 5350": {
     "name": "BIG DATA ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80377,7 +80377,7 @@ export const REAL_COURSES = {
   },
   "DSCI 5360": {
     "name": "DATA VISUALIZATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80487,7 +80487,7 @@ export const REAL_COURSES = {
   },
   "DSCI 5530": {
     "name": "ETHICS IN BUAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80515,7 +80515,7 @@ export const REAL_COURSES = {
   },
   "DSCI 5800": {
     "name": "COOPERATIVE ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80565,7 +80565,7 @@ export const REAL_COURSES = {
   },
   "DSCI 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80635,7 +80635,7 @@ export const REAL_COURSES = {
   },
   "DTSC 3010": {
     "name": "INTRO TO DATA SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80684,7 +80684,7 @@ export const REAL_COURSES = {
   },
   "DTSC 3020": {
     "name": "INTRO TO PYTHON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80733,7 +80733,7 @@ export const REAL_COURSES = {
   },
   "DTSC 3030": {
     "name": "CYBER ETH PRIV & TRUST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80760,7 +80760,7 @@ export const REAL_COURSES = {
   },
   "DTSC 4050": {
     "name": "STAT FOR DATA SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80808,7 +80808,7 @@ export const REAL_COURSES = {
   },
   "DTSC 4501": {
     "name": "PRINCIPLES OF DS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80835,7 +80835,7 @@ export const REAL_COURSES = {
   },
   "DTSC 4565": {
     "name": "SOFT ENG DATA SCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80863,7 +80863,7 @@ export const REAL_COURSES = {
   },
   "DTSC 5082": {
     "name": "SEM:RES &RES METH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80911,7 +80911,7 @@ export const REAL_COURSES = {
   },
   "DTSC 5091": {
     "name": "DS INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80938,7 +80938,7 @@ export const REAL_COURSES = {
   },
   "DTSC 5501": {
     "name": "INTRO DATA SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -80986,7 +80986,7 @@ export const REAL_COURSES = {
   },
   "DTSC 5502": {
     "name": "DATA MINING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81013,7 +81013,7 @@ export const REAL_COURSES = {
   },
   "DTSC 5503": {
     "name": "PROGRAMMING4DS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81041,7 +81041,7 @@ export const REAL_COURSES = {
   },
   "DTSC 5505": {
     "name": "MACHINE LEARNING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81089,7 +81089,7 @@ export const REAL_COURSES = {
   },
   "DTSC 5506": {
     "name": "MATH & STATS 4 DS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81117,7 +81117,7 @@ export const REAL_COURSES = {
   },
   "DTSC 5510": {
     "name": "APP DEEP LRNG DS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81145,7 +81145,7 @@ export const REAL_COURSES = {
   },
   "DTSC 5525": {
     "name": "GEN AI & LG LANG DS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81193,7 +81193,7 @@ export const REAL_COURSES = {
   },
   "DTSC 5565": {
     "name": "SOFT ENG DATA SCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81221,7 +81221,7 @@ export const REAL_COURSES = {
   },
   "DTSC 5709": {
     "name": "DATA VISUALIZATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81249,7 +81249,7 @@ export const REAL_COURSES = {
   },
   "DTSC 5731": {
     "name": "TEXT MINING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81277,7 +81277,7 @@ export const REAL_COURSES = {
   },
   "DTSC 5809": {
     "name": "PROMPT ENG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81305,7 +81305,7 @@ export const REAL_COURSES = {
   },
   "EADP 1010": {
     "name": "EXPLORING DISASTERS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81354,7 +81354,7 @@ export const REAL_COURSES = {
   },
   "EADP 2020": {
     "name": "DISASTERS IN FILM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81382,7 +81382,7 @@ export const REAL_COURSES = {
   },
   "EADP 3010": {
     "name": "PRINCIPLES OF EM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81430,7 +81430,7 @@ export const REAL_COURSES = {
   },
   "EADP 3035": {
     "name": "HAZ MIT & PREPAREDNESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81458,7 +81458,7 @@ export const REAL_COURSES = {
   },
   "EADP 3045": {
     "name": "DISASTER RESPS & RECOV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81486,7 +81486,7 @@ export const REAL_COURSES = {
   },
   "EADP 3055": {
     "name": "EOC DESIGN & OP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81514,7 +81514,7 @@ export const REAL_COURSES = {
   },
   "EADP 4000": {
     "name": "HAZARDOUS MATERIALS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81542,7 +81542,7 @@ export const REAL_COURSES = {
   },
   "EADP 4030": {
     "name": "CONTINUITY PLANNING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81569,7 +81569,7 @@ export const REAL_COURSES = {
   },
   "EADP 4050": {
     "name": "SOCIAL VULNERABILITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81597,7 +81597,7 @@ export const REAL_COURSES = {
   },
   "EADP 4080": {
     "name": "CAPSTONE COURSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81625,7 +81625,7 @@ export const REAL_COURSES = {
   },
   "EADP 4090": {
     "name": "TERRORISM & EMER MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81652,7 +81652,7 @@ export const REAL_COURSES = {
   },
   "EADP 4800": {
     "name": "EADP INTERNSHIP PREP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -81680,7 +81680,7 @@ export const REAL_COURSES = {
   },
   "EADP 4810": {
     "name": "EADP INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82316,7 +82316,7 @@ export const REAL_COURSES = {
   },
   "ECON 1110": {
     "name": "PRIN OF MACRO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82533,7 +82533,7 @@ export const REAL_COURSES = {
   },
   "ECON 3150": {
     "name": "ECON OF DISCRIMIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82561,7 +82561,7 @@ export const REAL_COURSES = {
   },
   "ECON 3400": {
     "name": "APPLIED MACH LEARNING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82589,7 +82589,7 @@ export const REAL_COURSES = {
   },
   "ECON 3550": {
     "name": "INTERMED MICRO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82659,7 +82659,7 @@ export const REAL_COURSES = {
   },
   "ECON 3560": {
     "name": "INTERMED MACRO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82687,7 +82687,7 @@ export const REAL_COURSES = {
   },
   "ECON 4020": {
     "name": "MONEY & FIN INSTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82715,7 +82715,7 @@ export const REAL_COURSES = {
   },
   "ECON 4100": {
     "name": "COMP ECON SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82743,7 +82743,7 @@ export const REAL_COURSES = {
   },
   "ECON 4140": {
     "name": "MANAGERIAL ECON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82771,7 +82771,7 @@ export const REAL_COURSES = {
   },
   "ECON 4290": {
     "name": "LABOR ECONOMICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82799,7 +82799,7 @@ export const REAL_COURSES = {
   },
   "ECON 4440": {
     "name": "NAT RES & ENVIRON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82827,7 +82827,7 @@ export const REAL_COURSES = {
   },
   "ECON 4450": {
     "name": "GAME THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82855,7 +82855,7 @@ export const REAL_COURSES = {
   },
   "ECON 4510": {
     "name": "HIST ECO THOT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82883,7 +82883,7 @@ export const REAL_COURSES = {
   },
   "ECON 4630": {
     "name": "DATA ANALYSIS IN ECON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82932,7 +82932,7 @@ export const REAL_COURSES = {
   },
   "ECON 4850": {
     "name": "INTERNATL TRADE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82959,7 +82959,7 @@ export const REAL_COURSES = {
   },
   "ECON 4855": {
     "name": "US-MX ECO RELATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -82987,7 +82987,7 @@ export const REAL_COURSES = {
   },
   "ECON 4870": {
     "name": "INTRO ECONOMETRIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83015,7 +83015,7 @@ export const REAL_COURSES = {
   },
   "ECON 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83358,7 +83358,7 @@ export const REAL_COURSES = {
   },
   "ECON 4920": {
     "name": "ECON INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83386,7 +83386,7 @@ export const REAL_COURSES = {
   },
   "ECON 5000": {
     "name": "ECONOMIC CONCEPTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83414,7 +83414,7 @@ export const REAL_COURSES = {
   },
   "ECON 5030": {
     "name": "MICRO ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83442,7 +83442,7 @@ export const REAL_COURSES = {
   },
   "ECON 5040": {
     "name": "MACRO ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83470,7 +83470,7 @@ export const REAL_COURSES = {
   },
   "ECON 5050": {
     "name": "SEM CONT ECO PROB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83498,7 +83498,7 @@ export const REAL_COURSES = {
   },
   "ECON 5090": {
     "name": "SEM HIS ECO THOT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83526,7 +83526,7 @@ export const REAL_COURSES = {
   },
   "ECON 5330": {
     "name": "ADVANCED MACRO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83554,7 +83554,7 @@ export const REAL_COURSES = {
   },
   "ECON 5600": {
     "name": "MATH ECONOMICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83582,7 +83582,7 @@ export const REAL_COURSES = {
   },
   "ECON 5640": {
     "name": "MULTI REGRESS ANALYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83610,7 +83610,7 @@ export const REAL_COURSES = {
   },
   "ECON 5655": {
     "name": "PANEL DATA METRICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83638,7 +83638,7 @@ export const REAL_COURSES = {
   },
   "ECON 5670": {
     "name": "APPLIED ECONOMETRICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83666,7 +83666,7 @@ export const REAL_COURSES = {
   },
   "ECON 5850": {
     "name": "INTERNATL TRADE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83693,7 +83693,7 @@ export const REAL_COURSES = {
   },
   "ECON 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -83994,7 +83994,7 @@ export const REAL_COURSES = {
   },
   "ECON 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -84253,7 +84253,7 @@ export const REAL_COURSES = {
   },
   "ECON 5920": {
     "name": "PROB LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -84512,7 +84512,7 @@ export const REAL_COURSES = {
   },
   "ECON 5930": {
     "name": "PROB LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -84771,7 +84771,7 @@ export const REAL_COURSES = {
   },
   "ECON 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85030,7 +85030,7 @@ export const REAL_COURSES = {
   },
   "EDBE 2050": {
     "name": "TEACH MULTILINGUAL STS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85141,7 +85141,7 @@ export const REAL_COURSES = {
   },
   "EDBE 3050": {
     "name": "TEACH ENGL ADD'L LANG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85252,7 +85252,7 @@ export const REAL_COURSES = {
   },
   "EDBE 3060": {
     "name": "Biliteracy in Bilingual Classr",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85280,7 +85280,7 @@ export const REAL_COURSES = {
   },
   "EDBE 3600": {
     "name": "DLBE PROG POLICY &PRAC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85308,7 +85308,7 @@ export const REAL_COURSES = {
   },
   "EDBE 3650": {
     "name": "TEACH LEARN BIL CLASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85336,7 +85336,7 @@ export const REAL_COURSES = {
   },
   "EDBE 5560": {
     "name": "FUNDAMTLS BIL/ESL ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85363,7 +85363,7 @@ export const REAL_COURSES = {
   },
   "EDBE 5582": {
     "name": "ESL CNT INST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85390,7 +85390,7 @@ export const REAL_COURSES = {
   },
   "EDBE 5590": {
     "name": "ESL PEDAGOGY EC-12",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85417,7 +85417,7 @@ export const REAL_COURSES = {
   },
   "EDBE 5680": {
     "name": "CUL & LAN ESL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85444,7 +85444,7 @@ export const REAL_COURSES = {
   },
   "EDCI 3500": {
     "name": "KNOWING AND LEARNING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85472,7 +85472,7 @@ export const REAL_COURSES = {
   },
   "EDCI 3800": {
     "name": "ISSUES IN TEACHING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85542,7 +85542,7 @@ export const REAL_COURSES = {
   },
   "EDCI 3830": {
     "name": "TEACH LEARN EVAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85591,7 +85591,7 @@ export const REAL_COURSES = {
   },
   "EDCI 4000": {
     "name": "CLASSROOM INTERACTIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85619,7 +85619,7 @@ export const REAL_COURSES = {
   },
   "EDCI 4010": {
     "name": "CLASSRMS AS COMMUNITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85689,7 +85689,7 @@ export const REAL_COURSES = {
   },
   "EDCI 4060": {
     "name": "CON AREA RDNG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85716,7 +85716,7 @@ export const REAL_COURSES = {
   },
   "EDCI 4070": {
     "name": "TEACH MUC CLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85765,7 +85765,7 @@ export const REAL_COURSES = {
   },
   "EDCI 4108": {
     "name": "STU TCHG SEC SCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85793,7 +85793,7 @@ export const REAL_COURSES = {
   },
   "EDCI 4118": {
     "name": "STU TCHG SEC SCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85821,7 +85821,7 @@ export const REAL_COURSES = {
   },
   "EDCI 4138": {
     "name": "STU TCHG SEC SCH ART",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85849,7 +85849,7 @@ export const REAL_COURSES = {
   },
   "EDCI 4148": {
     "name": "STUD. TEACH. MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85877,7 +85877,7 @@ export const REAL_COURSES = {
   },
   "EDCI 4500": {
     "name": "PROJ-BASE INSTR M,S,CS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85905,7 +85905,7 @@ export const REAL_COURSES = {
   },
   "EDCI 4608": {
     "name": "APPREN TCHING I, TNT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85933,7 +85933,7 @@ export const REAL_COURSES = {
   },
   "EDCI 4618": {
     "name": "APPREN TEACH II, TNT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85961,7 +85961,7 @@ export const REAL_COURSES = {
   },
   "EDCI 4628": {
     "name": "APPREN TCH SEM S, M, C",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -85989,7 +85989,7 @@ export const REAL_COURSES = {
   },
   "EDCI 4840": {
     "name": "INST STRAT MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86038,7 +86038,7 @@ export const REAL_COURSES = {
   },
   "EDCI 5010": {
     "name": "AP THEORY OF TCHG PRA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86065,7 +86065,7 @@ export const REAL_COURSES = {
   },
   "EDCI 5020": {
     "name": "CUR DEV CULT EC12",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86092,7 +86092,7 @@ export const REAL_COURSES = {
   },
   "EDCI 5030": {
     "name": "CLASS MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86119,7 +86119,7 @@ export const REAL_COURSES = {
   },
   "EDCI 5105": {
     "name": "INTERNSHIP I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86147,7 +86147,7 @@ export const REAL_COURSES = {
   },
   "EDCI 5108": {
     "name": "STU TCHG SEC SCHL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86175,7 +86175,7 @@ export const REAL_COURSES = {
   },
   "EDCI 5115": {
     "name": "INTERNSHIP II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86203,7 +86203,7 @@ export const REAL_COURSES = {
   },
   "EDCI 5118": {
     "name": "STU TCHG SEC SCHL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86231,7 +86231,7 @@ export const REAL_COURSES = {
   },
   "EDCI 5320": {
     "name": "CURRICULUM DEVELOPMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86258,7 +86258,7 @@ export const REAL_COURSES = {
   },
   "EDCI 5710": {
     "name": "RSRCH CLASS SETTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86285,7 +86285,7 @@ export const REAL_COURSES = {
   },
   "EDCI 5850": {
     "name": "IN MTH LNG ART/SOC STU",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86312,7 +86312,7 @@ export const REAL_COURSES = {
   },
   "EDCI 5860": {
     "name": "IN MTH MATH/SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86339,7 +86339,7 @@ export const REAL_COURSES = {
   },
   "EDCI 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86387,7 +86387,7 @@ export const REAL_COURSES = {
   },
   "EDCI 6340": {
     "name": "MODELS OF LEARN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86415,7 +86415,7 @@ export const REAL_COURSES = {
   },
   "EDCI 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86567,7 +86567,7 @@ export const REAL_COURSES = {
   },
   "EDCI 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86637,7 +86637,7 @@ export const REAL_COURSES = {
   },
   "EDCI 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86877,7 +86877,7 @@ export const REAL_COURSES = {
   },
   "EDEC 1010": {
     "name": "LRNG WITH YOUNG CHILD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -86988,7 +86988,7 @@ export const REAL_COURSES = {
   },
   "EDEC 3613": {
     "name": "CHILD TIME SP PLACE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87037,7 +87037,7 @@ export const REAL_COURSES = {
   },
   "EDEC 3700": {
     "name": "PEDAGOGY PRACTICE EC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87086,7 +87086,7 @@ export const REAL_COURSES = {
   },
   "EDEC 3750": {
     "name": "YNG CHILD SCS FAM COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87135,7 +87135,7 @@ export const REAL_COURSES = {
   },
   "EDEC 5013": {
     "name": "RESEARCH STRATEG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87183,7 +87183,7 @@ export const REAL_COURSES = {
   },
   "EDEC 5513": {
     "name": "ADV STUDIES ECE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87211,7 +87211,7 @@ export const REAL_COURSES = {
   },
   "EDEC 5613": {
     "name": "CURR THEORY IN ECE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87239,7 +87239,7 @@ export const REAL_COURSES = {
   },
   "EDEC 5643": {
     "name": "LEAD SUPERV PROG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87267,7 +87267,7 @@ export const REAL_COURSES = {
   },
   "EDEC 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87295,7 +87295,7 @@ export const REAL_COURSES = {
   },
   "EDEC 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87323,7 +87323,7 @@ export const REAL_COURSES = {
   },
   "EDEC 6533": {
     "name": "READ RESEARCH ECE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87351,7 +87351,7 @@ export const REAL_COURSES = {
   },
   "EDEC 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87400,7 +87400,7 @@ export const REAL_COURSES = {
   },
   "EDEC 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87512,7 +87512,7 @@ export const REAL_COURSES = {
   },
   "EDEC 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87561,7 +87561,7 @@ export const REAL_COURSES = {
   },
   "EDEE 1010": {
     "name": "INTRO TO TEACH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87838,7 +87838,7 @@ export const REAL_COURSES = {
   },
   "EDEE 3330": {
     "name": "TEACHING SCIENCE EC6",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -87929,7 +87929,7 @@ export const REAL_COURSES = {
   },
   "EDEE 3340": {
     "name": "TEACH SOCL STUDIES EC6",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88020,7 +88020,7 @@ export const REAL_COURSES = {
   },
   "EDEE 3350": {
     "name": "TEACH MATHEMATICS EC6",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88090,7 +88090,7 @@ export const REAL_COURSES = {
   },
   "EDEE 4101": {
     "name": "CLINICAL TEACHING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88160,7 +88160,7 @@ export const REAL_COURSES = {
   },
   "EDEE 4102": {
     "name": "CLINICAL TEACHING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88188,7 +88188,7 @@ export const REAL_COURSES = {
   },
   "EDEE 4103": {
     "name": "TCHR.RES 1",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88216,7 +88216,7 @@ export const REAL_COURSES = {
   },
   "EDEE 4890": {
     "name": "PRAC BASED RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88307,7 +88307,7 @@ export const REAL_COURSES = {
   },
   "EDEE 5101": {
     "name": "STU TCHG EC-GRADE 6",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88335,7 +88335,7 @@ export const REAL_COURSES = {
   },
   "EDEE 5102": {
     "name": "STU TCHG EC-GRADE 6",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88363,7 +88363,7 @@ export const REAL_COURSES = {
   },
   "EDEE 5105": {
     "name": "INTERNSHIP I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88391,7 +88391,7 @@ export const REAL_COURSES = {
   },
   "EDEE 5115": {
     "name": "INTERNSHIP II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88419,7 +88419,7 @@ export const REAL_COURSES = {
   },
   "EDEM 1600": {
     "name": "INTRO GLOBAL EVENT MGM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88468,7 +88468,7 @@ export const REAL_COURSES = {
   },
   "EDEM 2510": {
     "name": "EXHIBITION & CONV MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88496,7 +88496,7 @@ export const REAL_COURSES = {
   },
   "EDEM 3210": {
     "name": "INT. PROP & SPORTS ENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88524,7 +88524,7 @@ export const REAL_COURSES = {
   },
   "EDEM 3240": {
     "name": "EVENT SERVICEESSENTIAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88573,7 +88573,7 @@ export const REAL_COURSES = {
   },
   "EDEM 3500": {
     "name": "EVENT CATERING OPS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88601,7 +88601,7 @@ export const REAL_COURSES = {
   },
   "EDEM 3510": {
     "name": "ENT & EXP HOSP & EVENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88629,7 +88629,7 @@ export const REAL_COURSES = {
   },
   "EDEM 3700": {
     "name": "MODERN WEDDING PLAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88657,7 +88657,7 @@ export const REAL_COURSES = {
   },
   "EDEM 4200": {
     "name": "SUSTAIN IN EVENT IND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88684,7 +88684,7 @@ export const REAL_COURSES = {
   },
   "EDEM 4500": {
     "name": "STRATEGIC EVENT DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88712,7 +88712,7 @@ export const REAL_COURSES = {
   },
   "EDEM 5600": {
     "name": "EVENT SUSTAINABILITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88739,7 +88739,7 @@ export const REAL_COURSES = {
   },
   "EDHE 5110": {
     "name": "FDNS STU DEV ADM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88766,7 +88766,7 @@ export const REAL_COURSES = {
   },
   "EDHE 5210": {
     "name": "STUDENT DEMOGRAPHICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88793,7 +88793,7 @@ export const REAL_COURSES = {
   },
   "EDHE 5620": {
     "name": "STU RISK MANGT HIER ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88820,7 +88820,7 @@ export const REAL_COURSES = {
   },
   "EDHE 6030": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88848,7 +88848,7 @@ export const REAL_COURSES = {
   },
   "EDHE 6120": {
     "name": "SEM HIER ED RESCH I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88876,7 +88876,7 @@ export const REAL_COURSES = {
   },
   "EDHE 6500": {
     "name": "PUBLISHING HI ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88903,7 +88903,7 @@ export const REAL_COURSES = {
   },
   "EDHE 6510": {
     "name": "HISTORY HIGHER EDUC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88931,7 +88931,7 @@ export const REAL_COURSES = {
   },
   "EDHE 6710": {
     "name": "GEN ADM HIGHER ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88958,7 +88958,7 @@ export const REAL_COURSES = {
   },
   "EDHE 6760": {
     "name": "HIGH EDUC FINANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -88986,7 +88986,7 @@ export const REAL_COURSES = {
   },
   "EDHE 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -89077,7 +89077,7 @@ export const REAL_COURSES = {
   },
   "EDHE 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -89254,7 +89254,7 @@ export const REAL_COURSES = {
   },
   "EDLE 2010": {
     "name": "HOW SCHOOLS WORK",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -89369,7 +89369,7 @@ export const REAL_COURSES = {
   },
   "EDLE 5600": {
     "name": "CRI INQ EDU",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -89460,7 +89460,7 @@ export const REAL_COURSES = {
   },
   "EDLE 5610": {
     "name": "COMM PUB REL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -89530,7 +89530,7 @@ export const REAL_COURSES = {
   },
   "EDLE 5620": {
     "name": "ADMIN LEADERSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -89663,7 +89663,7 @@ export const REAL_COURSES = {
   },
   "EDLE 5650": {
     "name": "PROF DEV & SUP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -89733,7 +89733,7 @@ export const REAL_COURSES = {
   },
   "EDLE 5680": {
     "name": "ADMIN K-12 CURR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -89845,7 +89845,7 @@ export const REAL_COURSES = {
   },
   "EDLE 5700": {
     "name": "LDRSHP APP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -89873,7 +89873,7 @@ export const REAL_COURSES = {
   },
   "EDLE 5720": {
     "name": "PRAC ED LEAD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -89960,7 +89960,7 @@ export const REAL_COURSES = {
   },
   "EDLE 5730": {
     "name": "ADV PRAC ED LEAD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -90067,7 +90067,7 @@ export const REAL_COURSES = {
   },
   "EDLE 6000": {
     "name": "INTRO TO SCHOL INQ & P",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -90095,7 +90095,7 @@ export const REAL_COURSES = {
   },
   "EDLE 6150": {
     "name": "ETHICS POLICY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -90123,7 +90123,7 @@ export const REAL_COURSES = {
   },
   "EDLE 6590": {
     "name": "SYS CHANGE & LEADER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -90150,7 +90150,7 @@ export const REAL_COURSES = {
   },
   "EDLE 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -90240,7 +90240,7 @@ export const REAL_COURSES = {
   },
   "EDLE 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -90376,7 +90376,7 @@ export const REAL_COURSES = {
   },
   "EDLE 6950": {
     "name": "DISSERTATION IN PRAC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -90725,7 +90725,7 @@ export const REAL_COURSES = {
   },
   "EDLL 6080": {
     "name": "SURV LIT RES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -90753,7 +90753,7 @@ export const REAL_COURSES = {
   },
   "EDLL 6900": {
     "name": "SPECIAL PROBLEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -90823,7 +90823,7 @@ export const REAL_COURSES = {
   },
   "EDLL 6910": {
     "name": "SPECIAL PROBLEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -90872,7 +90872,7 @@ export const REAL_COURSES = {
   },
   "EDLL 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91069,7 +91069,7 @@ export const REAL_COURSES = {
   },
   "EDME 4103": {
     "name": "STU TCHG GRDS 4-8",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91097,7 +91097,7 @@ export const REAL_COURSES = {
   },
   "EDME 4351": {
     "name": "TEACHING MATH IN 4-8",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91125,7 +91125,7 @@ export const REAL_COURSES = {
   },
   "EDME 4890": {
     "name": "INQ CLASSROOM PRAC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91153,7 +91153,7 @@ export const REAL_COURSES = {
   },
   "EDRE 3350": {
     "name": "EARLY LANG LITRCY DEVT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91244,7 +91244,7 @@ export const REAL_COURSES = {
   },
   "EDRE 4850": {
     "name": "TOOLS PRACTICE READING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91335,7 +91335,7 @@ export const REAL_COURSES = {
   },
   "EDRE 4860": {
     "name": "TOOLS PRACTICE WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91426,7 +91426,7 @@ export const REAL_COURSES = {
   },
   "EDRE 4870": {
     "name": "CROSS CURR LITERACY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91454,7 +91454,7 @@ export const REAL_COURSES = {
   },
   "EDRE 5070": {
     "name": "LIT DEV FOR ELLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91481,7 +91481,7 @@ export const REAL_COURSES = {
   },
   "EDRE 5370": {
     "name": "ADV RDG TH/PR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91529,7 +91529,7 @@ export const REAL_COURSES = {
   },
   "EDRE 5550": {
     "name": "LIT INS IN SOCIETY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91556,7 +91556,7 @@ export const REAL_COURSES = {
   },
   "EDRE 5900": {
     "name": "SPECIAL PROBLEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91605,7 +91605,7 @@ export const REAL_COURSES = {
   },
   "EDSE 5004": {
     "name": "LIT CUR SEC TEAC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91632,7 +91632,7 @@ export const REAL_COURSES = {
   },
   "EDSE 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91660,7 +91660,7 @@ export const REAL_COURSES = {
   },
   "EDSE 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91688,7 +91688,7 @@ export const REAL_COURSES = {
   },
   "EDSP 3210": {
     "name": "ED ASPECTS EX LRN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91755,7 +91755,7 @@ export const REAL_COURSES = {
   },
   "EDSP 4110": {
     "name": "CLIN TEACH SPEC ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91930,7 +91930,7 @@ export const REAL_COURSES = {
   },
   "EDSP 4320": {
     "name": "ED ASSE & EVAL EX LRNS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91958,7 +91958,7 @@ export const REAL_COURSES = {
   },
   "EDSP 4330": {
     "name": "ADV ED STRA EX LR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -91986,7 +91986,7 @@ export const REAL_COURSES = {
   },
   "EDSP 4340": {
     "name": "CLS BEH MGT ST EX LRNS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92014,7 +92014,7 @@ export const REAL_COURSES = {
   },
   "EDSP 4350": {
     "name": "DIS DIVER INCL PED PRA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92105,7 +92105,7 @@ export const REAL_COURSES = {
   },
   "EDSP 4360": {
     "name": "TRANSITION EX LEARNS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92133,7 +92133,7 @@ export const REAL_COURSES = {
   },
   "EDSP 5310": {
     "name": "INTRO TO ASD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92161,7 +92161,7 @@ export const REAL_COURSES = {
   },
   "EDSP 5330": {
     "name": "CLASS BEHV MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92210,7 +92210,7 @@ export const REAL_COURSES = {
   },
   "EDSP 5350": {
     "name": "AUTISM PROGRAMMING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92238,7 +92238,7 @@ export const REAL_COURSES = {
   },
   "EDSP 5430": {
     "name": "ADV PRAC: SPEC ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92308,7 +92308,7 @@ export const REAL_COURSES = {
   },
   "EDSP 5530": {
     "name": "IND DIAG AS I PRC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92336,7 +92336,7 @@ export const REAL_COURSES = {
   },
   "EDSP 5615": {
     "name": "PBIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92364,7 +92364,7 @@ export const REAL_COURSES = {
   },
   "EDSP 5710": {
     "name": "SP ED PROG PRACT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92392,7 +92392,7 @@ export const REAL_COURSES = {
   },
   "EDSP 5750": {
     "name": "MATH & CONT AREA EDSP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92420,7 +92420,7 @@ export const REAL_COURSES = {
   },
   "EDSP 6275": {
     "name": "EVID BASE PRAC HIGH LO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92448,7 +92448,7 @@ export const REAL_COURSES = {
   },
   "EDSP 6420": {
     "name": "ADV STUD IN LDBD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92476,7 +92476,7 @@ export const REAL_COURSES = {
   },
   "EDUC 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92523,7 +92523,7 @@ export const REAL_COURSES = {
   },
   "EDUC 6040": {
     "name": "TRAD OF INQUIRY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92551,7 +92551,7 @@ export const REAL_COURSES = {
   },
   "EENG 1444Z": {
     "name": "ENG EXP LEARN I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92579,7 +92579,7 @@ export const REAL_COURSES = {
   },
   "EENG 1910": {
     "name": "INTRO TO ELEC ENGR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92628,7 +92628,7 @@ export const REAL_COURSES = {
   },
   "EENG 2610": {
     "name": "CIRCUIT ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92698,7 +92698,7 @@ export const REAL_COURSES = {
   },
   "EENG 2611": {
     "name": "CIRCUIT ANALYSIS LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92768,7 +92768,7 @@ export const REAL_COURSES = {
   },
   "EENG 2620": {
     "name": "SIGNALS AND SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92796,7 +92796,7 @@ export const REAL_COURSES = {
   },
   "EENG 2621": {
     "name": "SIGNALS & SYSTEMS LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92824,7 +92824,7 @@ export const REAL_COURSES = {
   },
   "EENG 2710": {
     "name": "LOGIC DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -92957,7 +92957,7 @@ export const REAL_COURSES = {
   },
   "EENG 2711": {
     "name": "DIGITAL LOGIC LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93048,7 +93048,7 @@ export const REAL_COURSES = {
   },
   "EENG 2900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93076,7 +93076,7 @@ export const REAL_COURSES = {
   },
   "EENG 2905": {
     "name": "ENGINEERING TOOLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93104,7 +93104,7 @@ export const REAL_COURSES = {
   },
   "EENG 2920": {
     "name": "A&D CIRC DESIGN PROJ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93153,7 +93153,7 @@ export const REAL_COURSES = {
   },
   "EENG 3410": {
     "name": "ENGR ELECTROMAGNETICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93181,7 +93181,7 @@ export const REAL_COURSES = {
   },
   "EENG 3411": {
     "name": "ELECTROMAGNETICS LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93209,7 +93209,7 @@ export const REAL_COURSES = {
   },
   "EENG 3510": {
     "name": "ELECTRONICS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93237,7 +93237,7 @@ export const REAL_COURSES = {
   },
   "EENG 3511": {
     "name": "ELECTRONICS I LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93265,7 +93265,7 @@ export const REAL_COURSES = {
   },
   "EENG 3520": {
     "name": "ELECTRONICS II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93293,7 +93293,7 @@ export const REAL_COURSES = {
   },
   "EENG 3710": {
     "name": "COMPUTER ORGANIZATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93321,7 +93321,7 @@ export const REAL_COURSES = {
   },
   "EENG 3810": {
     "name": "COMMUNICATIONS SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93349,7 +93349,7 @@ export const REAL_COURSES = {
   },
   "EENG 3811": {
     "name": "COMM SYSTEMS LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93377,7 +93377,7 @@ export const REAL_COURSES = {
   },
   "EENG 3910": {
     "name": "EMBEDDED SYS DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93405,7 +93405,7 @@ export const REAL_COURSES = {
   },
   "EENG 3920": {
     "name": "COMM SYS DESIGN PROJ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93433,7 +93433,7 @@ export const REAL_COURSES = {
   },
   "EENG 4010": {
     "name": "TOPICS IN EE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93482,7 +93482,7 @@ export const REAL_COURSES = {
   },
   "EENG 4310": {
     "name": "CONTROL SYS DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93510,7 +93510,7 @@ export const REAL_COURSES = {
   },
   "EENG 4350": {
     "name": "RENEWABLE POWER SYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93538,7 +93538,7 @@ export const REAL_COURSES = {
   },
   "EENG 4410": {
     "name": "MICROWAVE ENGINEERING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93566,7 +93566,7 @@ export const REAL_COURSES = {
   },
   "EENG 4510": {
     "name": "DIGITAL COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93594,7 +93594,7 @@ export const REAL_COURSES = {
   },
   "EENG 4530": {
     "name": "ANALOG INTEG CIRC DES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93622,7 +93622,7 @@ export const REAL_COURSES = {
   },
   "EENG 4580": {
     "name": "POWER ELECTRONICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93650,7 +93650,7 @@ export const REAL_COURSES = {
   },
   "EENG 4610": {
     "name": "DIGITAL SIGNAL PROCESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93678,7 +93678,7 @@ export const REAL_COURSES = {
   },
   "EENG 4710": {
     "name": "VLSI DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93706,7 +93706,7 @@ export const REAL_COURSES = {
   },
   "EENG 4740": {
     "name": "DIG DESIGN TECHNIQUES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93734,7 +93734,7 @@ export const REAL_COURSES = {
   },
   "EENG 4850": {
     "name": "COMPUTER VISION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93762,7 +93762,7 @@ export const REAL_COURSES = {
   },
   "EENG 4900": {
     "name": "SPECIAL PROB IN EE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93874,7 +93874,7 @@ export const REAL_COURSES = {
   },
   "EENG 4910": {
     "name": "SENIOR DESIGN I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93902,7 +93902,7 @@ export const REAL_COURSES = {
   },
   "EENG 4920": {
     "name": "COOP IN EE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93930,7 +93930,7 @@ export const REAL_COURSES = {
   },
   "EENG 4990": {
     "name": "SR DESIGN II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -93958,7 +93958,7 @@ export const REAL_COURSES = {
   },
   "EENG 5310": {
     "name": "CONTROL SYSTEMS DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -94007,7 +94007,7 @@ export const REAL_COURSES = {
   },
   "EENG 5350": {
     "name": "REN POW",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -94056,7 +94056,7 @@ export const REAL_COURSES = {
   },
   "EENG 5410": {
     "name": "MICROWAVE ENGINEERING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -94105,7 +94105,7 @@ export const REAL_COURSES = {
   },
   "EENG 5540": {
     "name": "DIGITAL DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -94154,7 +94154,7 @@ export const REAL_COURSES = {
   },
   "EENG 5580": {
     "name": "POWER ELECTRONICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -94203,7 +94203,7 @@ export const REAL_COURSES = {
   },
   "EENG 5610": {
     "name": "SIGNAL PROCESSING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -94252,7 +94252,7 @@ export const REAL_COURSES = {
   },
   "EENG 5640": {
     "name": "COMPUTER VISION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -94301,7 +94301,7 @@ export const REAL_COURSES = {
   },
   "EENG 5810": {
     "name": "DIGITAL COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -94350,7 +94350,7 @@ export const REAL_COURSES = {
   },
   "EENG 5890": {
     "name": "STUDY OF TOPICS IN EE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -94715,7 +94715,7 @@ export const REAL_COURSES = {
   },
   "EENG 5900": {
     "name": "INDEPENDENT STUDY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -94891,7 +94891,7 @@ export const REAL_COURSES = {
   },
   "EENG 5932": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -94962,7 +94962,7 @@ export const REAL_COURSES = {
   },
   "EENG 5940": {
     "name": "ADV TOPICS IN ELEC ENGINEER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -95074,7 +95074,7 @@ export const REAL_COURSES = {
   },
   "EENG 5950": {
     "name": "MASTER'S THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -95292,7 +95292,7 @@ export const REAL_COURSES = {
   },
   "EENG 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -95320,7 +95320,7 @@ export const REAL_COURSES = {
   },
   "EENG 6940": {
     "name": "INDIVIDUAL RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -95686,7 +95686,7 @@ export const REAL_COURSES = {
   },
   "EENG 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -96008,7 +96008,7 @@ export const REAL_COURSES = {
   },
   "EMDS 5010": {
     "name": "EMER MGT THEORY & PRAC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -96078,7 +96078,7 @@ export const REAL_COURSES = {
   },
   "EMDS 5110": {
     "name": "DISTR RESRCH METH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -96148,7 +96148,7 @@ export const REAL_COURSES = {
   },
   "EMDS 5610": {
     "name": "DISASTER PREP AND MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -96175,7 +96175,7 @@ export const REAL_COURSES = {
   },
   "EMDS 5640": {
     "name": "COMMUNITY RECOVERY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -96203,7 +96203,7 @@ export const REAL_COURSES = {
   },
   "EMDS 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -96231,7 +96231,7 @@ export const REAL_COURSES = {
   },
   "EMDS 5950": {
     "name": "THESIS HOURS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -96364,7 +96364,7 @@ export const REAL_COURSES = {
   },
   "EMDS 5960": {
     "name": "DIRECTED READING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -96392,7 +96392,7 @@ export const REAL_COURSES = {
   },
   "EMGT 5060": {
     "name": "TECH INNOV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -96420,7 +96420,7 @@ export const REAL_COURSES = {
   },
   "EMGT 5070": {
     "name": "MGMT HUM SOCI DEV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -96448,7 +96448,7 @@ export const REAL_COURSES = {
   },
   "EMGT 5120": {
     "name": "ENERGY ENVIRON SUSTAIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -96476,7 +96476,7 @@ export const REAL_COURSES = {
   },
   "EMGT 5220": {
     "name": "BLDG INFO MODELING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -96504,7 +96504,7 @@ export const REAL_COURSES = {
   },
   "EMGT 5240": {
     "name": "HEAVY CONSTRUCTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -99511,7 +99511,7 @@ export const REAL_COURSES = {
   },
   "ENGL 1311": {
     "name": "HONORS FY WRITING I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -99581,7 +99581,7 @@ export const REAL_COURSES = {
   },
   "ENGL 1315": {
     "name": "WRITING ABOUT LIT I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -100783,7 +100783,7 @@ export const REAL_COURSES = {
   },
   "ENGL 1321": {
     "name": "HONORS FY WRITING II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -100832,7 +100832,7 @@ export const REAL_COURSES = {
   },
   "ENGL 2100": {
     "name": "INTRO CR WRIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -100923,7 +100923,7 @@ export const REAL_COURSES = {
   },
   "ENGL 2321": {
     "name": "BRITISH LITERATURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -100972,7 +100972,7 @@ export const REAL_COURSES = {
   },
   "ENGL 2326": {
     "name": "AMERICAN LITERATURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101062,7 +101062,7 @@ export const REAL_COURSES = {
   },
   "ENGL 2331": {
     "name": "WORLD LITERATURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101152,7 +101152,7 @@ export const REAL_COURSES = {
   },
   "ENGL 2341": {
     "name": "FORMS OF LIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101266,7 +101266,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3000": {
     "name": "LITERARY ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101378,7 +101378,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3110": {
     "name": "WRITING AND RHET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101427,7 +101427,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3140": {
     "name": "FICTION WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101560,7 +101560,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3150": {
     "name": "POETRY WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101651,7 +101651,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3160": {
     "name": "CREATIVE NONFICT WRIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101721,7 +101721,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3200": {
     "name": "RHET HISTORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101749,7 +101749,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3225": {
     "name": "GAMES & PLAY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101797,7 +101797,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3370": {
     "name": "BIBLE AS LITERATURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101825,7 +101825,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3430": {
     "name": "BRITISH LIT TO 1780",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101853,7 +101853,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3440": {
     "name": "BRITISH LIT II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101881,7 +101881,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3450": {
     "name": "SHORT STORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -101950,7 +101950,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3500": {
     "name": "BEGINNING GAME WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102078,7 +102078,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3830": {
     "name": "AMERICAN LIT TO 1870",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102106,7 +102106,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3840": {
     "name": "AMERICAN LIT FROM 1870",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102175,7 +102175,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3900": {
     "name": "WRITING FOR CAREERS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102222,7 +102222,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3920": {
     "name": "ETHNIC AM LIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102250,7 +102250,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3924": {
     "name": "WOMEN'S LITERATURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102278,7 +102278,7 @@ export const REAL_COURSES = {
   },
   "ENGL 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102306,7 +102306,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4100": {
     "name": "ADV FICTION WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102355,7 +102355,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4110": {
     "name": "ADV POETRY WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102383,7 +102383,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4120": {
     "name": "ADV CREATIVE NONFICT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102411,7 +102411,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4140": {
     "name": "ADV NARR DESIGN GAMING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102439,7 +102439,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4150": {
     "name": "LIT CRITICISM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102467,7 +102467,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4195": {
     "name": "GRAM & USAGE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102495,7 +102495,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4240": {
     "name": "WRITING CENTER STUDIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102523,7 +102523,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4280": {
     "name": "AFRICANA LIT/MED/CULT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102551,7 +102551,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4285": {
     "name": "AFRICANA THEORY/CRIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102579,7 +102579,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4410": {
     "name": "CHAUCER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102607,7 +102607,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4430": {
     "name": "SHAKESPEARE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102656,7 +102656,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4435": {
     "name": "VICTORIAN LIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102684,7 +102684,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4450": {
     "name": "SINGLE OR DUAL AUTHOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102775,7 +102775,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4610": {
     "name": "CHILDREN'S & YA LIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102803,7 +102803,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4650": {
     "name": "LIT AND ENVIRONMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102852,7 +102852,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4665": {
     "name": "SCIENCE FICTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102901,7 +102901,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4700": {
     "name": "LANGUAGE ARTS METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102929,7 +102929,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4800": {
     "name": "SEM LITR OR LANG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -102957,7 +102957,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103069,7 +103069,7 @@ export const REAL_COURSES = {
   },
   "ENGL 4951": {
     "name": "HONORS COLLEGE THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103139,7 +103139,7 @@ export const REAL_COURSES = {
   },
   "ENGL 5162": {
     "name": "CW CREATIVE NONFICT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103167,7 +103167,7 @@ export const REAL_COURSES = {
   },
   "ENGL 5200": {
     "name": "VICTORIAN LIT / CULT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103195,7 +103195,7 @@ export const REAL_COURSES = {
   },
   "ENGL 5320": {
     "name": "COMP THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103223,7 +103223,7 @@ export const REAL_COURSES = {
   },
   "ENGL 5420": {
     "name": "CR WR POET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103251,7 +103251,7 @@ export const REAL_COURSES = {
   },
   "ENGL 5530": {
     "name": "AM LIT / CULT 1914-PRES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103279,7 +103279,7 @@ export const REAL_COURSES = {
   },
   "ENGL 5550": {
     "name": "STUD IN TCHG COMP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103307,7 +103307,7 @@ export const REAL_COURSES = {
   },
   "ENGL 5800": {
     "name": "LITERARY GENRES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103335,7 +103335,7 @@ export const REAL_COURSES = {
   },
   "ENGL 5810": {
     "name": "CRITICAL THEORY SURVEY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103363,7 +103363,7 @@ export const REAL_COURSES = {
   },
   "ENGL 5820": {
     "name": "CR WR PROSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103391,7 +103391,7 @@ export const REAL_COURSES = {
   },
   "ENGL 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103604,7 +103604,7 @@ export const REAL_COURSES = {
   },
   "ENGL 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103758,7 +103758,7 @@ export const REAL_COURSES = {
   },
   "ENGL 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -103786,7 +103786,7 @@ export const REAL_COURSES = {
   },
   "ENGL 6941": {
     "name": "DIRECTED RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104045,7 +104045,7 @@ export const REAL_COURSES = {
   },
   "ENGL 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104324,7 +104324,7 @@ export const REAL_COURSES = {
   },
   "ENGR 1030": {
     "name": "TECH SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104373,7 +104373,7 @@ export const REAL_COURSES = {
   },
   "ENGR 1304": {
     "name": "ENGR GRAPHICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104464,7 +104464,7 @@ export const REAL_COURSES = {
   },
   "ENGR 2301": {
     "name": "STATICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104513,7 +104513,7 @@ export const REAL_COURSES = {
   },
   "ENGR 2302": {
     "name": "DYNAMICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104541,7 +104541,7 @@ export const REAL_COURSES = {
   },
   "ENGR 2332": {
     "name": "MECH OF MATRLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104569,7 +104569,7 @@ export const REAL_COURSES = {
   },
   "ENGR 3450": {
     "name": "ENG MATERIALS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104681,7 +104681,7 @@ export const REAL_COURSES = {
   },
   "EPSY 2000": {
     "name": "INTRO TO GIFTED ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104708,7 +104708,7 @@ export const REAL_COURSES = {
   },
   "EPSY 2010": {
     "name": "HOW PEOPLE LEARN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104778,7 +104778,7 @@ export const REAL_COURSES = {
   },
   "EPSY 3013": {
     "name": "READ UNDERST RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104805,7 +104805,7 @@ export const REAL_COURSES = {
   },
   "EPSY 3020": {
     "name": "INTRO TO CREATIVITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104832,7 +104832,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5000": {
     "name": "INTRO ED PSY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104881,7 +104881,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5033": {
     "name": "FIELD EXPERIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -104972,7 +104972,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5040": {
     "name": "STUDENT TEACHING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105000,7 +105000,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5041": {
     "name": "STUDENT TEACHING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105028,7 +105028,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5050": {
     "name": "FOUND RES METHODOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105119,7 +105119,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5060": {
     "name": "INTRO PROGRAM EVAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105147,7 +105147,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5105": {
     "name": "NAT NEEDS GIFTED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105175,7 +105175,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5123": {
     "name": "HUMAN DEVELOPMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105224,7 +105224,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5130": {
     "name": "TEACH GIFTED & TALENTED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105252,7 +105252,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5143": {
     "name": "ADV ADOLESCENT DEVELOP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105301,7 +105301,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5153": {
     "name": "ADULTHOOD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105350,7 +105350,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5210": {
     "name": "ED STATISTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105399,7 +105399,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5250": {
     "name": "GRANT WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105427,7 +105427,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5413": {
     "name": "FAMILY RELATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105476,7 +105476,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5550": {
     "name": "THEOR OF LEARNING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105504,7 +105504,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105722,7 +105722,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105749,7 +105749,7 @@ export const REAL_COURSES = {
   },
   "EPSY 5990": {
     "name": "RES OR PROG EVAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105776,7 +105776,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6000": {
     "name": "APPL RES DESIGN ANL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105804,7 +105804,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6010": {
     "name": "STATS ED RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105874,7 +105874,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6020": {
     "name": "RESEARCH METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -105902,7 +105902,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6030": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -106308,7 +106308,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6040": {
     "name": "FOUNDATIONS OF ED PSYCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -106336,7 +106336,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6110": {
     "name": "ID, CR & PR SOLV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -106364,7 +106364,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6113": {
     "name": "APP DEV THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -106392,7 +106392,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6210": {
     "name": "MULT REGRESSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -106420,7 +106420,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6220": {
     "name": "MODERN ED MEASURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -106448,7 +106448,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6225": {
     "name": "APP BAYESIAN DATA ANL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -106476,7 +106476,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6230": {
     "name": "HLM/MULTILEV MODEL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -106504,7 +106504,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6280": {
     "name": "QUALTATVE RESRCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -106532,7 +106532,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6510": {
     "name": "LS SEM2",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -106560,7 +106560,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6610": {
     "name": "GIFTEDNESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -106588,7 +106588,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -107146,7 +107146,7 @@ export const REAL_COURSES = {
   },
   "EPSY 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -107744,7 +107744,7 @@ export const REAL_COURSES = {
   },
   "EXCH 3000": {
     "name": "INTERNATIONAL EXCHANGE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -107772,7 +107772,7 @@ export const REAL_COURSES = {
   },
   "EXCH 5000": {
     "name": "INTERNATIONAL EXCHANGE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -107800,7 +107800,7 @@ export const REAL_COURSES = {
   },
   "FADM 2655": {
     "name": "TEXTILES FOR HOME FUR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -107828,7 +107828,7 @@ export const REAL_COURSES = {
   },
   "FADM 3410": {
     "name": "TECHNOLOGIES IN FADM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -107877,7 +107877,7 @@ export const REAL_COURSES = {
   },
   "FADM 3570": {
     "name": "FURN DECOR ACCESSORIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -107905,7 +107905,7 @@ export const REAL_COURSES = {
   },
   "FINA 2900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -107933,7 +107933,7 @@ export const REAL_COURSES = {
   },
   "FINA 3600": {
     "name": "TOPICS IN BANKING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -107961,7 +107961,7 @@ export const REAL_COURSES = {
   },
   "FINA 3770": {
     "name": "FINANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108258,7 +108258,7 @@ export const REAL_COURSES = {
   },
   "FINA 4100": {
     "name": "USING NUMBERS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108286,7 +108286,7 @@ export const REAL_COURSES = {
   },
   "FINA 4200": {
     "name": "INVESTMENTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108376,7 +108376,7 @@ export const REAL_COURSES = {
   },
   "FINA 4210": {
     "name": "INTRO TO DERIVATIVES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108404,7 +108404,7 @@ export const REAL_COURSES = {
   },
   "FINA 4300": {
     "name": "FINA STMTS & LIQUIDITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108452,7 +108452,7 @@ export const REAL_COURSES = {
   },
   "FINA 4310": {
     "name": "VALUATION & FINAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108522,7 +108522,7 @@ export const REAL_COURSES = {
   },
   "FINA 4330": {
     "name": "SUSTAINABLE FINANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108550,7 +108550,7 @@ export const REAL_COURSES = {
   },
   "FINA 4400": {
     "name": "FINAN MKTS & INST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108620,7 +108620,7 @@ export const REAL_COURSES = {
   },
   "FINA 4500": {
     "name": "INTERNATL FINANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108669,7 +108669,7 @@ export const REAL_COURSES = {
   },
   "FINA 4700": {
     "name": "EQUIPMENT FINANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108697,7 +108697,7 @@ export const REAL_COURSES = {
   },
   "FINA 4800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108747,7 +108747,7 @@ export const REAL_COURSES = {
   },
   "FINA 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108775,7 +108775,7 @@ export const REAL_COURSES = {
   },
   "FINA 5170": {
     "name": "FINANCIAL MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108866,7 +108866,7 @@ export const REAL_COURSES = {
   },
   "FINA 5210": {
     "name": "INV ANALY & MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108893,7 +108893,7 @@ export const REAL_COURSES = {
   },
   "FINA 5310": {
     "name": "ADV TOPS FIN MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108942,7 +108942,7 @@ export const REAL_COURSES = {
   },
   "FINA 5330": {
     "name": "SUSTAINABLE FINANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108970,7 +108970,7 @@ export const REAL_COURSES = {
   },
   "FINA 5340": {
     "name": "MERGERS & ACQUISITIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -108998,7 +108998,7 @@ export const REAL_COURSES = {
   },
   "FINA 5400": {
     "name": "FIN MKTS & INST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109045,7 +109045,7 @@ export const REAL_COURSES = {
   },
   "FINA 5500": {
     "name": "INT'L FIN MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109094,7 +109094,7 @@ export const REAL_COURSES = {
   },
   "FINA 5510": {
     "name": "THEORY OF FINANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109122,7 +109122,7 @@ export const REAL_COURSES = {
   },
   "FINA 5700": {
     "name": "FIN CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109150,7 +109150,7 @@ export const REAL_COURSES = {
   },
   "FINA 5800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109200,7 +109200,7 @@ export const REAL_COURSES = {
   },
   "FINA 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109228,7 +109228,7 @@ export const REAL_COURSES = {
   },
   "FINA 6010": {
     "name": "SEM BUSI ADMIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109256,7 +109256,7 @@ export const REAL_COURSES = {
   },
   "FINA 6012": {
     "name": "APPL EMPIR FIN I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109284,7 +109284,7 @@ export const REAL_COURSES = {
   },
   "FINA 6100": {
     "name": "THEORY OF FIN DEC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109312,7 +109312,7 @@ export const REAL_COURSES = {
   },
   "FINA 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109340,7 +109340,7 @@ export const REAL_COURSES = {
   },
   "FINA 6940": {
     "name": "INDIVIDUAL RES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109368,7 +109368,7 @@ export const REAL_COURSES = {
   },
   "FINA 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109480,7 +109480,7 @@ export const REAL_COURSES = {
   },
   "FIPL 2770": {
     "name": "PERSONAL FINANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109570,7 +109570,7 @@ export const REAL_COURSES = {
   },
   "FIPL 3100": {
     "name": "FUND OF FIN. PLNG.",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109598,7 +109598,7 @@ export const REAL_COURSES = {
   },
   "FIPL 4200": {
     "name": "L&H INSU",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109626,7 +109626,7 @@ export const REAL_COURSES = {
   },
   "FIPL 4210": {
     "name": "SEC LIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109654,7 +109654,7 @@ export const REAL_COURSES = {
   },
   "FIPL 4400": {
     "name": "RET PLAN EMP BEN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109682,7 +109682,7 @@ export const REAL_COURSES = {
   },
   "FIPL 4500": {
     "name": "ESTATE PLANNING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109710,7 +109710,7 @@ export const REAL_COURSES = {
   },
   "FIPL 4610": {
     "name": "COMP FIN PLANNING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109738,7 +109738,7 @@ export const REAL_COURSES = {
   },
   "FIPL 4800": {
     "name": "INTERN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109766,7 +109766,7 @@ export const REAL_COURSES = {
   },
   "FIPL 5100": {
     "name": "FUN PER FINANCE & INS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109794,7 +109794,7 @@ export const REAL_COURSES = {
   },
   "FIPL 5610": {
     "name": "FIN PLAN CAP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109822,7 +109822,7 @@ export const REAL_COURSES = {
   },
   "FIPL 5770": {
     "name": "RET PLN & EMP BEN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109850,7 +109850,7 @@ export const REAL_COURSES = {
   },
   "FIPL 5780": {
     "name": "ESTATE PLAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -109878,7 +109878,7 @@ export const REAL_COURSES = {
   },
   "FREN 1010": {
     "name": "ELEMENTARY FRENCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -110011,7 +110011,7 @@ export const REAL_COURSES = {
   },
   "FREN 1020": {
     "name": "ELEM FRENCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -110081,7 +110081,7 @@ export const REAL_COURSES = {
   },
   "FREN 2040": {
     "name": "INTERM FRENCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -110151,7 +110151,7 @@ export const REAL_COURSES = {
   },
   "FREN 2050": {
     "name": "INTERM FRENCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -110179,7 +110179,7 @@ export const REAL_COURSES = {
   },
   "FREN 3330": {
     "name": "LIVE & WORK IN FRANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -110207,7 +110207,7 @@ export const REAL_COURSES = {
   },
   "FREN 3340": {
     "name": "PARIS THRU CENTURIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -110235,7 +110235,7 @@ export const REAL_COURSES = {
   },
   "FREN 4500": {
     "name": "TOPICS FRENCH CULTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -110263,7 +110263,7 @@ export const REAL_COURSES = {
   },
   "GEOG 1000": {
     "name": "NATIONAL PARKS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -110291,7 +110291,7 @@ export const REAL_COURSES = {
   },
   "GEOG 1200": {
     "name": "GLOBAL SOCIETIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -110318,7 +110318,7 @@ export const REAL_COURSES = {
   },
   "GEOG 1500": {
     "name": "GEOSPATIAL URBAN ENVIR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -110345,7 +110345,7 @@ export const REAL_COURSES = {
   },
   "GEOG 1710": {
     "name": "EARTH SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -110963,7 +110963,7 @@ export const REAL_COURSES = {
   },
   "GEOG 2110": {
     "name": "FOUND GEOG RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -110991,7 +110991,7 @@ export const REAL_COURSES = {
   },
   "GEOG 2170": {
     "name": "CULTURE ENV & SOC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111019,7 +111019,7 @@ export const REAL_COURSES = {
   },
   "GEOG 2180": {
     "name": "GEO SOCIETY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111047,7 +111047,7 @@ export const REAL_COURSES = {
   },
   "GEOG 2900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111096,7 +111096,7 @@ export const REAL_COURSES = {
   },
   "GEOG 3010": {
     "name": "ECONOMIC GEOG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111124,7 +111124,7 @@ export const REAL_COURSES = {
   },
   "GEOG 3200": {
     "name": "SUSTAINABILITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111152,7 +111152,7 @@ export const REAL_COURSES = {
   },
   "GEOG 3500": {
     "name": "INTRO TO GIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111179,7 +111179,7 @@ export const REAL_COURSES = {
   },
   "GEOG 3600": {
     "name": "POLITICAL GEOGRAPHY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111207,7 +111207,7 @@ export const REAL_COURSES = {
   },
   "GEOG 4170": {
     "name": "MAP AND FIELD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111235,7 +111235,7 @@ export const REAL_COURSES = {
   },
   "GEOG 4195": {
     "name": "GEOSPATIAL DATA ANALYT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111263,7 +111263,7 @@ export const REAL_COURSES = {
   },
   "GEOG 4525": {
     "name": "LIDAR DATA IN GIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111290,7 +111290,7 @@ export const REAL_COURSES = {
   },
   "GEOG 4540": {
     "name": "INTRO ENTERPRISE GIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111318,7 +111318,7 @@ export const REAL_COURSES = {
   },
   "GEOG 4560": {
     "name": "INTRO PYTHON PROG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111346,7 +111346,7 @@ export const REAL_COURSES = {
   },
   "GEOG 4590": {
     "name": "ADV GIS PROG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111374,7 +111374,7 @@ export const REAL_COURSES = {
   },
   "GEOG 4750": {
     "name": "SURFACE WATER HYDRO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111402,7 +111402,7 @@ export const REAL_COURSES = {
   },
   "GEOG 4800": {
     "name": "GEOG CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111430,7 +111430,7 @@ export const REAL_COURSES = {
   },
   "GEOG 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111500,7 +111500,7 @@ export const REAL_COURSES = {
   },
   "GEOG 4920": {
     "name": "INTERSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111592,7 +111592,7 @@ export const REAL_COURSES = {
   },
   "GEOG 5160": {
     "name": "FOUND GEOG THOUGHT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111620,7 +111620,7 @@ export const REAL_COURSES = {
   },
   "GEOG 5195": {
     "name": "GEOSPATIAL ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111648,7 +111648,7 @@ export const REAL_COURSES = {
   },
   "GEOG 5510": {
     "name": "GIS APPLIED RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111676,7 +111676,7 @@ export const REAL_COURSES = {
   },
   "GEOG 5525": {
     "name": "LiDAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111703,7 +111703,7 @@ export const REAL_COURSES = {
   },
   "GEOG 5540": {
     "name": "ENTERPRISE GIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111731,7 +111731,7 @@ export const REAL_COURSES = {
   },
   "GEOG 5560": {
     "name": "PYTHON PROGRAMMING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111758,7 +111758,7 @@ export const REAL_COURSES = {
   },
   "GEOG 5590": {
     "name": "ADV GIS PROG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111786,7 +111786,7 @@ export const REAL_COURSES = {
   },
   "GEOG 5750": {
     "name": "SURFACE WATER HYDRO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111814,7 +111814,7 @@ export const REAL_COURSES = {
   },
   "GEOG 5800": {
     "name": "GEOG APPLICATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -111842,7 +111842,7 @@ export const REAL_COURSES = {
   },
   "GEOG 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -112017,7 +112017,7 @@ export const REAL_COURSES = {
   },
   "GEOG 5920": {
     "name": "RESEARCH PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -112108,7 +112108,7 @@ export const REAL_COURSES = {
   },
   "GEOG 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -112304,7 +112304,7 @@ export const REAL_COURSES = {
   },
   "GEOL 1610": {
     "name": "INTRO TO GEOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -112666,7 +112666,7 @@ export const REAL_COURSES = {
   },
   "GEOL 3000": {
     "name": "GEOLOGY OF TEXAS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -112694,7 +112694,7 @@ export const REAL_COURSES = {
   },
   "GEOL 3010": {
     "name": "ENVIRONMENTAL GEOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -112722,7 +112722,7 @@ export const REAL_COURSES = {
   },
   "GEOL 3020": {
     "name": "HISTORIC GEOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -112750,7 +112750,7 @@ export const REAL_COURSES = {
   },
   "GEOL 4850": {
     "name": "INTRO GW HYDROL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -112778,7 +112778,7 @@ export const REAL_COURSES = {
   },
   "GEOL 5850": {
     "name": "GROUNDWATER HYDRO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -112806,7 +112806,7 @@ export const REAL_COURSES = {
   },
   "GERM 1010": {
     "name": "ELEM GERMAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -112876,7 +112876,7 @@ export const REAL_COURSES = {
   },
   "GERM 1020": {
     "name": "ELEM GERMAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -112925,7 +112925,7 @@ export const REAL_COURSES = {
   },
   "GERM 2040": {
     "name": "INTERM GERMAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -112953,7 +112953,7 @@ export const REAL_COURSES = {
   },
   "GERM 2050": {
     "name": "INTERM GERMAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -112981,7 +112981,7 @@ export const REAL_COURSES = {
   },
   "GERM 3034": {
     "name": "ADV GERMAN GRAMMAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113009,7 +113009,7 @@ export const REAL_COURSES = {
   },
   "GERM 3060": {
     "name": "ADV GERM I: ORAL COM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113037,7 +113037,7 @@ export const REAL_COURSES = {
   },
   "GERM 4314": {
     "name": "THIRD REICH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113065,7 +113065,7 @@ export const REAL_COURSES = {
   },
   "GMSD 1800": {
     "name": "SURVEY OF GAMES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113093,7 +113093,7 @@ export const REAL_COURSES = {
   },
   "GMSD 4800": {
     "name": "GAME STUDIO 1",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113121,7 +113121,7 @@ export const REAL_COURSES = {
   },
   "GRSC 5000Z": {
     "name": "GRAD STUDENT TCH EXCLNC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113189,7 +113189,7 @@ export const REAL_COURSES = {
   },
   "HDFS 1013": {
     "name": "HUMAN DEVELOPMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113297,7 +113297,7 @@ export const REAL_COURSES = {
   },
   "HDFS 1023": {
     "name": "ASSESSMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113325,7 +113325,7 @@ export const REAL_COURSES = {
   },
   "HDFS 2013": {
     "name": "INTRO TO HDFS THEORIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113353,7 +113353,7 @@ export const REAL_COURSES = {
   },
   "HDFS 2033": {
     "name": "PARENTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113400,7 +113400,7 @@ export const REAL_COURSES = {
   },
   "HDFS 2042": {
     "name": "PROFESSIONAL DEVELOP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113428,7 +113428,7 @@ export const REAL_COURSES = {
   },
   "HDFS 2313": {
     "name": "COURTSHIP AND MARRIAGE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113556,7 +113556,7 @@ export const REAL_COURSES = {
   },
   "HDFS 3113": {
     "name": "INFANT CHILD DEVEL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113584,7 +113584,7 @@ export const REAL_COURSES = {
   },
   "HDFS 3123": {
     "name": "CHILD DEV FOR NON-MAJ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113631,7 +113631,7 @@ export const REAL_COURSES = {
   },
   "HDFS 3313": {
     "name": "INTERPERSONAL RELATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113701,7 +113701,7 @@ export const REAL_COURSES = {
   },
   "HDFS 3423": {
     "name": "FAMILY SCHOOL COM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113748,7 +113748,7 @@ export const REAL_COURSES = {
   },
   "HDFS 3533": {
     "name": "FAMILIES IN CRISIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113776,7 +113776,7 @@ export const REAL_COURSES = {
   },
   "HDFS 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113846,7 +113846,7 @@ export const REAL_COURSES = {
   },
   "HDFS 4011": {
     "name": "PRE-INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113874,7 +113874,7 @@ export const REAL_COURSES = {
   },
   "HDFS 4023": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113902,7 +113902,7 @@ export const REAL_COURSES = {
   },
   "HDFS 4133": {
     "name": "ADOL & EMERGING ADULT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113930,7 +113930,7 @@ export const REAL_COURSES = {
   },
   "HDFS 4213": {
     "name": "CHILD LIFE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113958,7 +113958,7 @@ export const REAL_COURSES = {
   },
   "HDFS 4323": {
     "name": "FAMILY LAW AND POLICY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -113986,7 +113986,7 @@ export const REAL_COURSES = {
   },
   "HDFS 4353": {
     "name": "CURRENT RESEARCH IN FS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -114014,7 +114014,7 @@ export const REAL_COURSES = {
   },
   "HDFS 4433": {
     "name": "FAMILY RESOURCE MGT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -114042,7 +114042,7 @@ export const REAL_COURSES = {
   },
   "HDFS 4900": {
     "name": "SPECIAL PROBS IN HDFS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -114091,7 +114091,7 @@ export const REAL_COURSES = {
   },
   "HDFS 4951": {
     "name": "HONORS THESIS IN HDFS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -114119,7 +114119,7 @@ export const REAL_COURSES = {
   },
   "HINF 4770": {
     "name": "HEALTH DATA ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -114147,7 +114147,7 @@ export const REAL_COURSES = {
   },
   "HINF 5204": {
     "name": "HI TERMS AND STANDARDS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -114196,7 +114196,7 @@ export const REAL_COURSES = {
   },
   "HINF 5365": {
     "name": "INFO SYS HEALTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -114265,7 +114265,7 @@ export const REAL_COURSES = {
   },
   "HINF 5637": {
     "name": "FUNDAMENTAL HEALTHINFO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -114292,7 +114292,7 @@ export const REAL_COURSES = {
   },
   "HINF 5638": {
     "name": "CONSUMER HI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -114360,7 +114360,7 @@ export const REAL_COURSES = {
   },
   "HINF 5770": {
     "name": "INTRO HEALTH DATA ANLY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -114409,7 +114409,7 @@ export const REAL_COURSES = {
   },
   "HINF 5955": {
     "name": "HI CAPSTONE PROJECT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -114458,7 +114458,7 @@ export const REAL_COURSES = {
   },
   "HIST 1050": {
     "name": "WRLD TO 16TH CENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -114485,7 +114485,7 @@ export const REAL_COURSES = {
   },
   "HIST 1060": {
     "name": "WRLD FROM 16TH CENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -117989,7 +117989,7 @@ export const REAL_COURSES = {
   },
   "HIST 2675": {
     "name": "HNRS US TO 1865",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118017,7 +118017,7 @@ export const REAL_COURSES = {
   },
   "HIST 2685": {
     "name": "HNRS US FM 1865",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118045,7 +118045,7 @@ export const REAL_COURSES = {
   },
   "HIST 3000": {
     "name": "HISTORIAN'S CRAFT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118094,7 +118094,7 @@ export const REAL_COURSES = {
   },
   "HIST 3010": {
     "name": "HISTORY VIDEO GAMES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118122,7 +118122,7 @@ export const REAL_COURSES = {
   },
   "HIST 3020": {
     "name": "HEALTH HUMANITIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118150,7 +118150,7 @@ export const REAL_COURSES = {
   },
   "HIST 3150": {
     "name": "HIST DEV MEX-AM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118178,7 +118178,7 @@ export const REAL_COURSES = {
   },
   "HIST 3240": {
     "name": "AFRICAN AM TO 1865",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118226,7 +118226,7 @@ export const REAL_COURSES = {
   },
   "HIST 3300": {
     "name": "ANCIENT NEAR EAST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118254,7 +118254,7 @@ export const REAL_COURSES = {
   },
   "HIST 3303": {
     "name": "ROMAN REPUBLIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118282,7 +118282,7 @@ export const REAL_COURSES = {
   },
   "HIST 3308": {
     "name": "ANCIENT ISRAEL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118310,7 +118310,7 @@ export const REAL_COURSES = {
   },
   "HIST 3410": {
     "name": "HIST AMER CHILDHOOD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118338,7 +118338,7 @@ export const REAL_COURSES = {
   },
   "HIST 3495": {
     "name": "U.S. FOOD HISTORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118365,7 +118365,7 @@ export const REAL_COURSES = {
   },
   "HIST 3570": {
     "name": "JAPANESE HISTORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118392,7 +118392,7 @@ export const REAL_COURSES = {
   },
   "HIST 3700": {
     "name": "TEXAS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118420,7 +118420,7 @@ export const REAL_COURSES = {
   },
   "HIST 3850": {
     "name": "EARLY US 1789-1848",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118448,7 +118448,7 @@ export const REAL_COURSES = {
   },
   "HIST 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118497,7 +118497,7 @@ export const REAL_COURSES = {
   },
   "HIST 4070": {
     "name": "WORLD WAR II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118525,7 +118525,7 @@ export const REAL_COURSES = {
   },
   "HIST 4072": {
     "name": "WWII IN THE PACIFIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118553,7 +118553,7 @@ export const REAL_COURSES = {
   },
   "HIST 4123": {
     "name": "SLANDER AND LIBEL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118581,7 +118581,7 @@ export const REAL_COURSES = {
   },
   "HIST 4171": {
     "name": "COLONIAL LATIN AMERICA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118609,7 +118609,7 @@ export const REAL_COURSES = {
   },
   "HIST 4218": {
     "name": "EARLY MEDIEVAL EUROPE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118637,7 +118637,7 @@ export const REAL_COURSES = {
   },
   "HIST 4261": {
     "name": "TOPICS IN HIST GROUP A",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118707,7 +118707,7 @@ export const REAL_COURSES = {
   },
   "HIST 4335": {
     "name": "EUR : AGE OF REVOLUTIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118734,7 +118734,7 @@ export const REAL_COURSES = {
   },
   "HIST 4385": {
     "name": "NAZI GERMANY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118762,7 +118762,7 @@ export const REAL_COURSES = {
   },
   "HIST 4435": {
     "name": "AMER JEWISH EXPERIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118790,7 +118790,7 @@ export const REAL_COURSES = {
   },
   "HIST 4490": {
     "name": "AMERICAN REVOLUTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118818,7 +118818,7 @@ export const REAL_COURSES = {
   },
   "HIST 4565": {
     "name": "MOD CHIN MIL HIST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118846,7 +118846,7 @@ export const REAL_COURSES = {
   },
   "HIST 4640": {
     "name": "US MIL HIST 19TH CENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118874,7 +118874,7 @@ export const REAL_COURSES = {
   },
   "HIST 4750": {
     "name": "SOC STUDIES TEACH MTHD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118902,7 +118902,7 @@ export const REAL_COURSES = {
   },
   "HIST 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -118972,7 +118972,7 @@ export const REAL_COURSES = {
   },
   "HIST 5040": {
     "name": "STU MOD EUR HIST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119000,7 +119000,7 @@ export const REAL_COURSES = {
   },
   "HIST 5100": {
     "name": "SEM IN US HISTORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119027,7 +119027,7 @@ export const REAL_COURSES = {
   },
   "HIST 5110": {
     "name": "STUD IN US HIST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119055,7 +119055,7 @@ export const REAL_COURSES = {
   },
   "HIST 5270": {
     "name": "AMERICAN WEST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119083,7 +119083,7 @@ export const REAL_COURSES = {
   },
   "HIST 5390": {
     "name": "THE HOLOCAUST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119111,7 +119111,7 @@ export const REAL_COURSES = {
   },
   "HIST 5555": {
     "name": "HISTORY PEDAGOGY LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119139,7 +119139,7 @@ export const REAL_COURSES = {
   },
   "HIST 5643": {
     "name": "US ARMY 19TH CENTURY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119166,7 +119166,7 @@ export const REAL_COURSES = {
   },
   "HIST 5700": {
     "name": "TEXAS HISTORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119194,7 +119194,7 @@ export const REAL_COURSES = {
   },
   "HIST 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119328,7 +119328,7 @@ export const REAL_COURSES = {
   },
   "HIST 5940": {
     "name": "HIST FUNDAMENTALS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119356,7 +119356,7 @@ export const REAL_COURSES = {
   },
   "HIST 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119489,7 +119489,7 @@ export const REAL_COURSES = {
   },
   "HIST 6278": {
     "name": "SEM: MODERN AMERICA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119517,7 +119517,7 @@ export const REAL_COURSES = {
   },
   "HIST 6279": {
     "name": "SEM: CULTURAL HISTORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119545,7 +119545,7 @@ export const REAL_COURSES = {
   },
   "HIST 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119720,7 +119720,7 @@ export const REAL_COURSES = {
   },
   "HIST 6940": {
     "name": "INDV RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -119853,7 +119853,7 @@ export const REAL_COURSES = {
   },
   "HIST 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120133,7 +120133,7 @@ export const REAL_COURSES = {
   },
   "HLSC 6500": {
     "name": "RESEARCH METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120161,7 +120161,7 @@ export const REAL_COURSES = {
   },
   "HLSC 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120336,7 +120336,7 @@ export const REAL_COURSES = {
   },
   "HLSV 5300": {
     "name": "INFO SYS HCARE MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120383,7 +120383,7 @@ export const REAL_COURSES = {
   },
   "HLSV 5450": {
     "name": "HEALTH SVS ADMIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120431,7 +120431,7 @@ export const REAL_COURSES = {
   },
   "HLSV 5550": {
     "name": "MANAGED CARE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120458,7 +120458,7 @@ export const REAL_COURSES = {
   },
   "HLSV 5720": {
     "name": "HUMAN RES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120485,7 +120485,7 @@ export const REAL_COURSES = {
   },
   "HLSV 5820": {
     "name": "MKTNG HEALTH SRVCS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120533,7 +120533,7 @@ export const REAL_COURSES = {
   },
   "HLSV 5860": {
     "name": "HEALTH ECONOMICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120580,7 +120580,7 @@ export const REAL_COURSES = {
   },
   "HLSV 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120608,7 +120608,7 @@ export const REAL_COURSES = {
   },
   "HLSV 5940": {
     "name": "HSLV CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120656,7 +120656,7 @@ export const REAL_COURSES = {
   },
   "HLTH 1100": {
     "name": "SCHOOL & COMM HEALTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120683,7 +120683,7 @@ export const REAL_COURSES = {
   },
   "HLTH 1900": {
     "name": "PRIN OF HEALTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120710,7 +120710,7 @@ export const REAL_COURSES = {
   },
   "HLTH 2200": {
     "name": "HUMAN SEXUALITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120819,7 +120819,7 @@ export const REAL_COURSES = {
   },
   "HLTH 3085": {
     "name": "APP SPORT SCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120847,7 +120847,7 @@ export const REAL_COURSES = {
   },
   "HLTH 3150": {
     "name": "PSYCHOLOGY OF EXERCISE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120875,7 +120875,7 @@ export const REAL_COURSES = {
   },
   "HLTH 3300": {
     "name": "HLTH EMERGENCIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120966,7 +120966,7 @@ export const REAL_COURSES = {
   },
   "HLTH 4300": {
     "name": "WORKPLACE WELLNESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -120994,7 +120994,7 @@ export const REAL_COURSES = {
   },
   "HLTH 4340": {
     "name": "MINORITY POP AND HLTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -121022,7 +121022,7 @@ export const REAL_COURSES = {
   },
   "HLTH 4600": {
     "name": "BHVR CHG STRAT HP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -121071,7 +121071,7 @@ export const REAL_COURSES = {
   },
   "HLTH 4850": {
     "name": "INTERN IN HLTH BEHAV F",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -121099,7 +121099,7 @@ export const REAL_COURSES = {
   },
   "HMGT 1420": {
     "name": "FOOD SANITATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -121168,7 +121168,7 @@ export const REAL_COURSES = {
   },
   "HMGT 1450": {
     "name": "PRIN OF NUTRITION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -121215,7 +121215,7 @@ export const REAL_COURSES = {
   },
   "HMGT 1470": {
     "name": "PROF FOOD PREP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -121306,7 +121306,7 @@ export const REAL_COURSES = {
   },
   "HMGT 1500": {
     "name": "ORIENT HOSP IND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -121376,7 +121376,7 @@ export const REAL_COURSES = {
   },
   "HMGT 2280": {
     "name": "HOSP IND FIN ACCT I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -121425,7 +121425,7 @@ export const REAL_COURSES = {
   },
   "HMGT 2460": {
     "name": "NUTRITION SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122154,7 +122154,7 @@ export const REAL_COURSES = {
   },
   "HMGT 2470": {
     "name": "INTRO BAKING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122203,7 +122203,7 @@ export const REAL_COURSES = {
   },
   "HMGT 2800": {
     "name": "TRAVEL & TOURISM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122230,7 +122230,7 @@ export const REAL_COURSES = {
   },
   "HMGT 2980": {
     "name": "EXPERIMENT COURSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122258,7 +122258,7 @@ export const REAL_COURSES = {
   },
   "HMGT 3200": {
     "name": "HOSPITALITY IND LAW",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122286,7 +122286,7 @@ export const REAL_COURSES = {
   },
   "HMGT 3251": {
     "name": "RESTAURANT OPERATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122356,7 +122356,7 @@ export const REAL_COURSES = {
   },
   "HMGT 3260": {
     "name": "RESORT/CLUB MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122383,7 +122383,7 @@ export const REAL_COURSES = {
   },
   "HMGT 3300": {
     "name": "HOSP IND MKT/SALES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122410,7 +122410,7 @@ export const REAL_COURSES = {
   },
   "HMGT 3460": {
     "name": "HEALTHYSUSTAINABLEMEAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122437,7 +122437,7 @@ export const REAL_COURSES = {
   },
   "HMGT 3660": {
     "name": "COMMUNITY NUTRITION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122465,7 +122465,7 @@ export const REAL_COURSES = {
   },
   "HMGT 3700": {
     "name": "HOTEL OPERATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122492,7 +122492,7 @@ export const REAL_COURSES = {
   },
   "HMGT 3860": {
     "name": "HOPS ORG & TALENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122541,7 +122541,7 @@ export const REAL_COURSES = {
   },
   "HMGT 3900": {
     "name": "PRIN OF VITICULTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122569,7 +122569,7 @@ export const REAL_COURSES = {
   },
   "HMGT 3920": {
     "name": "REC DEV HOSP INDU",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122597,7 +122597,7 @@ export const REAL_COURSES = {
   },
   "HMGT 3940": {
     "name": "MARKETING WINE CRAFT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122625,7 +122625,7 @@ export const REAL_COURSES = {
   },
   "HMGT 4150": {
     "name": "CASINO MANAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122653,7 +122653,7 @@ export const REAL_COURSES = {
   },
   "HMGT 4210": {
     "name": "HOSP COST CONTROLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122680,7 +122680,7 @@ export const REAL_COURSES = {
   },
   "HMGT 4300": {
     "name": "BEVERAGE SURVEY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122813,7 +122813,7 @@ export const REAL_COURSES = {
   },
   "HMGT 4480": {
     "name": "HOSP IND FINANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122841,7 +122841,7 @@ export const REAL_COURSES = {
   },
   "HMGT 4600": {
     "name": "TECH & INNOV IN HET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122868,7 +122868,7 @@ export const REAL_COURSES = {
   },
   "HMGT 4820": {
     "name": "PROPERTIES MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122895,7 +122895,7 @@ export const REAL_COURSES = {
   },
   "HMGT 4860": {
     "name": "HOSP BUS STRAT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122923,7 +122923,7 @@ export const REAL_COURSES = {
   },
   "HMGT 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122951,7 +122951,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5150": {
     "name": "CASINO MANAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -122979,7 +122979,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5200": {
     "name": "BEVERAGE SURVEY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123070,7 +123070,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5250": {
     "name": "RESTAURANT DEVEL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123097,7 +123097,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5480": {
     "name": "HOSP IND FINANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123125,7 +123125,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5500": {
     "name": "TECH. & INNOV IN HET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123152,7 +123152,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5530": {
     "name": "INT SUSTAIN TOURISM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123180,7 +123180,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5540": {
     "name": "TOURISM SERV MGMT/MKT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123208,7 +123208,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5630": {
     "name": "AD CONV AND EVENT MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123235,7 +123235,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5790": {
     "name": "FIELD EXPERIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123284,7 +123284,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5820": {
     "name": "PROPERTIES MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123311,7 +123311,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5860": {
     "name": "STRAT MGMT IN HOSP IND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123338,7 +123338,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123367,7 +123367,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123395,7 +123395,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5920": {
     "name": "PROBLEM LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123464,7 +123464,7 @@ export const REAL_COURSES = {
   },
   "HMGT 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123594,7 +123594,7 @@ export const REAL_COURSES = {
   },
   "HNRS 1000": {
     "name": "HONORS FYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123685,7 +123685,7 @@ export const REAL_COURSES = {
   },
   "HNRS 1100": {
     "name": "THE GOOD SOCIETY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123734,7 +123734,7 @@ export const REAL_COURSES = {
   },
   "HNRS 1500": {
     "name": "INTRODUCTION RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123783,7 +123783,7 @@ export const REAL_COURSES = {
   },
   "HNRS 3500": {
     "name": "THESIS PROPOSAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123811,7 +123811,7 @@ export const REAL_COURSES = {
   },
   "HNRS 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123839,7 +123839,7 @@ export const REAL_COURSES = {
   },
   "HNRS 4200Z": {
     "name": "HONORS ELA SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123929,7 +123929,7 @@ export const REAL_COURSES = {
   },
   "HNRS 4951": {
     "name": "HONORS COLLEGE THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -123957,7 +123957,7 @@ export const REAL_COURSES = {
   },
   "HTAN 5300": {
     "name": "HTM DATA ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124006,7 +124006,7 @@ export const REAL_COURSES = {
   },
   "HUMA 3010": {
     "name": "DIGITAL HUMANITIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124055,7 +124055,7 @@ export const REAL_COURSES = {
   },
   "HUMA 3020": {
     "name": "MEDHEALTH HUMANITIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124083,7 +124083,7 @@ export const REAL_COURSES = {
   },
   "HUMA 4920": {
     "name": "APPLD HUM INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124111,7 +124111,7 @@ export const REAL_COURSES = {
   },
   "ICON 3800": {
     "name": "CONSUMER PSYCHOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124138,7 +124138,7 @@ export const REAL_COURSES = {
   },
   "ICON 4440": {
     "name": "CONSUMER ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124165,7 +124165,7 @@ export const REAL_COURSES = {
   },
   "ICON 4880": {
     "name": "INTEGRATED RETL STRAT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124192,7 +124192,7 @@ export const REAL_COURSES = {
   },
   "INDS 1001": {
     "name": "SEMINAR IN INDS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124220,7 +124220,7 @@ export const REAL_COURSES = {
   },
   "INDS 2001": {
     "name": "SEMINAR IN INDS II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124248,7 +124248,7 @@ export const REAL_COURSES = {
   },
   "INDS 3010": {
     "name": "DIGITAL TRENDS IN ID",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124276,7 +124276,7 @@ export const REAL_COURSES = {
   },
   "INDS 3020": {
     "name": "CHANNEL SELLING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124304,7 +124304,7 @@ export const REAL_COURSES = {
   },
   "INDS 3060": {
     "name": "CPX & SYS DYN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124332,7 +124332,7 @@ export const REAL_COURSES = {
   },
   "INDS 4800": {
     "name": "INTERNSHIP INDS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124380,7 +124380,7 @@ export const REAL_COURSES = {
   },
   "INFO 1700": {
     "name": "AI-TECH ETHIC INFO ECO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124407,7 +124407,7 @@ export const REAL_COURSES = {
   },
   "INFO 4080": {
     "name": "RESRCH METH &EVAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124434,7 +124434,7 @@ export const REAL_COURSES = {
   },
   "INFO 4100": {
     "name": "INTRO TO INFO SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124461,7 +124461,7 @@ export const REAL_COURSES = {
   },
   "INFO 4203": {
     "name": "INFO INDEXING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124488,7 +124488,7 @@ export const REAL_COURSES = {
   },
   "INFO 4206": {
     "name": "INFO RETRIEVAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124515,7 +124515,7 @@ export const REAL_COURSES = {
   },
   "INFO 4223": {
     "name": "INTRO TO METADATA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124542,7 +124542,7 @@ export const REAL_COURSES = {
   },
   "INFO 4230": {
     "name": "REC MGMT OPER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124569,7 +124569,7 @@ export const REAL_COURSES = {
   },
   "INFO 4300": {
     "name": "ADMIN INFO AGENCIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124596,7 +124596,7 @@ export const REAL_COURSES = {
   },
   "INFO 4306": {
     "name": "PROJ MGMT & INFO SYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124643,7 +124643,7 @@ export const REAL_COURSES = {
   },
   "INFO 4307": {
     "name": "KM TOOLS & TECH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124670,7 +124670,7 @@ export const REAL_COURSES = {
   },
   "INFO 4365": {
     "name": "HEALTH SCI & INFO MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124717,7 +124717,7 @@ export const REAL_COURSES = {
   },
   "INFO 4400": {
     "name": "EVAL & DEV INFO RES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124744,7 +124744,7 @@ export const REAL_COURSES = {
   },
   "INFO 4430": {
     "name": "INFO RES:YG ADULT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124771,7 +124771,7 @@ export const REAL_COURSES = {
   },
   "INFO 4615": {
     "name": "ELEC INFO SERV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124798,7 +124798,7 @@ export const REAL_COURSES = {
   },
   "INFO 4637": {
     "name": "MEDICAL INFORMATICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124825,7 +124825,7 @@ export const REAL_COURSES = {
   },
   "INFO 4646": {
     "name": "INFO RES:BUSINESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124852,7 +124852,7 @@ export const REAL_COURSES = {
   },
   "INFO 4670": {
     "name": "DATA ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124920,7 +124920,7 @@ export const REAL_COURSES = {
   },
   "INFO 4685": {
     "name": "INFO RES:CULT DIV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124947,7 +124947,7 @@ export const REAL_COURSES = {
   },
   "INFO 4707": {
     "name": "INFO ORG & MODELING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -124995,7 +124995,7 @@ export const REAL_COURSES = {
   },
   "INFO 4709": {
     "name": "ANALYSIS & VISUAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125043,7 +125043,7 @@ export const REAL_COURSES = {
   },
   "INFO 4710": {
     "name": "INTRO TO INFO TECH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125070,7 +125070,7 @@ export const REAL_COURSES = {
   },
   "INFO 4730": {
     "name": "DIG CURATION & PRES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125117,7 +125117,7 @@ export const REAL_COURSES = {
   },
   "INFO 4745": {
     "name": "INFO ARCHITECTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125144,7 +125144,7 @@ export const REAL_COURSES = {
   },
   "INFO 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125171,7 +125171,7 @@ export const REAL_COURSES = {
   },
   "INFO 4951": {
     "name": "HONORS COLLEGE THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125199,7 +125199,7 @@ export const REAL_COURSES = {
   },
   "INFO 5000": {
     "name": "INFO & KNOWL PROFESSNS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125389,7 +125389,7 @@ export const REAL_COURSES = {
   },
   "INFO 5001": {
     "name": "SCH LIBRARY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125416,7 +125416,7 @@ export const REAL_COURSES = {
   },
   "INFO 5050": {
     "name": "TREND/PRACTICE SCL LIB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125443,7 +125443,7 @@ export const REAL_COURSES = {
   },
   "INFO 5080": {
     "name": "RES METH &ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125490,7 +125490,7 @@ export const REAL_COURSES = {
   },
   "INFO 5090": {
     "name": "PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125681,7 +125681,7 @@ export const REAL_COURSES = {
   },
   "INFO 5092": {
     "name": "MUSEUM ARCH INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125728,7 +125728,7 @@ export const REAL_COURSES = {
   },
   "INFO 5191": {
     "name": "PRACT1 SLC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125755,7 +125755,7 @@ export const REAL_COURSES = {
   },
   "INFO 5192": {
     "name": "PRACT2 SLC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125782,7 +125782,7 @@ export const REAL_COURSES = {
   },
   "INFO 5193": {
     "name": "PRACT3 SLC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125809,7 +125809,7 @@ export const REAL_COURSES = {
   },
   "INFO 5200": {
     "name": "INFO ORGANIZATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125877,7 +125877,7 @@ export const REAL_COURSES = {
   },
   "INFO 5206": {
     "name": "INF RETRIEV DESGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125924,7 +125924,7 @@ export const REAL_COURSES = {
   },
   "INFO 5208": {
     "name": "ORGANIZATION & MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125951,7 +125951,7 @@ export const REAL_COURSES = {
   },
   "INFO 5210": {
     "name": "INTRO CATALOGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -125998,7 +125998,7 @@ export const REAL_COURSES = {
   },
   "INFO 5220": {
     "name": "ADV CATALOGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126025,7 +126025,7 @@ export const REAL_COURSES = {
   },
   "INFO 5223": {
     "name": "METADATA I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126072,7 +126072,7 @@ export const REAL_COURSES = {
   },
   "INFO 5230": {
     "name": "DOCS AND RECORDS MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126119,7 +126119,7 @@ export const REAL_COURSES = {
   },
   "INFO 5240": {
     "name": "ARCHIVAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126166,7 +126166,7 @@ export const REAL_COURSES = {
   },
   "INFO 5290": {
     "name": "SPECIAL COLL&ARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126215,7 +126215,7 @@ export const REAL_COURSES = {
   },
   "INFO 5295": {
     "name": "PRESERVATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126242,7 +126242,7 @@ export const REAL_COURSES = {
   },
   "INFO 5297": {
     "name": "INTRO SPEC MAT PRESERV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126270,7 +126270,7 @@ export const REAL_COURSES = {
   },
   "INFO 5300": {
     "name": "MGMT OF INFO AGENCY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126317,7 +126317,7 @@ export const REAL_COURSES = {
   },
   "INFO 5305": {
     "name": "SYS ANLY & DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126364,7 +126364,7 @@ export const REAL_COURSES = {
   },
   "INFO 5306": {
     "name": "PROJ MGMT - INFO SYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126411,7 +126411,7 @@ export const REAL_COURSES = {
   },
   "INFO 5307": {
     "name": "KNOWLEDGE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126560,7 +126560,7 @@ export const REAL_COURSES = {
   },
   "INFO 5310": {
     "name": "MARKETING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126587,7 +126587,7 @@ export const REAL_COURSES = {
   },
   "INFO 5320": {
     "name": "PUBLIC LIBRARIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126634,7 +126634,7 @@ export const REAL_COURSES = {
   },
   "INFO 5330": {
     "name": "ACAD &COM COL LIB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126661,7 +126661,7 @@ export const REAL_COURSES = {
   },
   "INFO 5340": {
     "name": "LEARN RES CTR&SER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126688,7 +126688,7 @@ export const REAL_COURSES = {
   },
   "INFO 5345": {
     "name": "LIB OP POL DEV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126715,7 +126715,7 @@ export const REAL_COURSES = {
   },
   "INFO 5347": {
     "name": "DIGITAL CITIZENSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126742,7 +126742,7 @@ export const REAL_COURSES = {
   },
   "INFO 5371": {
     "name": "ARCHIVES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126829,7 +126829,7 @@ export const REAL_COURSES = {
   },
   "INFO 5375": {
     "name": "ARCHIVAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126876,7 +126876,7 @@ export const REAL_COURSES = {
   },
   "INFO 5390": {
     "name": "TECH SV:LIB&INFO CTR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126903,7 +126903,7 @@ export const REAL_COURSES = {
   },
   "INFO 5400": {
     "name": "INFO RES DEVELOP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126950,7 +126950,7 @@ export const REAL_COURSES = {
   },
   "INFO 5405": {
     "name": "ADV INFO RES DEV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -126977,7 +126977,7 @@ export const REAL_COURSES = {
   },
   "INFO 5415": {
     "name": "GRAPHIC NOVELS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127004,7 +127004,7 @@ export const REAL_COURSES = {
   },
   "INFO 5420": {
     "name": "LIT FOR YOUTH SL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127031,7 +127031,7 @@ export const REAL_COURSES = {
   },
   "INFO 5421": {
     "name": "LIT YOUTH PL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127058,7 +127058,7 @@ export const REAL_COURSES = {
   },
   "INFO 5440": {
     "name": "STORYTELLING INFO PROF",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127085,7 +127085,7 @@ export const REAL_COURSES = {
   },
   "INFO 5442": {
     "name": "DIGITAL STORYTELLING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127112,7 +127112,7 @@ export const REAL_COURSES = {
   },
   "INFO 5446": {
     "name": "LIB PROG DEV WITH LS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127139,7 +127139,7 @@ export const REAL_COURSES = {
   },
   "INFO 5503": {
     "name": "KM PROCESSES&PRACTICES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127166,7 +127166,7 @@ export const REAL_COURSES = {
   },
   "INFO 5600": {
     "name": "INFO ACCESS & KNOW INQ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127315,7 +127315,7 @@ export const REAL_COURSES = {
   },
   "INFO 5615": {
     "name": "ELECTRONIC INFO SV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127342,7 +127342,7 @@ export const REAL_COURSES = {
   },
   "INFO 5634": {
     "name": "DISASTER MGT INFO PRO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127369,7 +127369,7 @@ export const REAL_COURSES = {
   },
   "INFO 5635": {
     "name": "GENOMICS FOR INFO PROF",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127397,7 +127397,7 @@ export const REAL_COURSES = {
   },
   "INFO 5647": {
     "name": "LEGAL INFO&ACCESS SV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127424,7 +127424,7 @@ export const REAL_COURSES = {
   },
   "INFO 5685": {
     "name": "SV-CULT DIV COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127451,7 +127451,7 @@ export const REAL_COURSES = {
   },
   "INFO 5707": {
     "name": "DATA MODELING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127580,7 +127580,7 @@ export const REAL_COURSES = {
   },
   "INFO 5709": {
     "name": "VISUALIZATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127627,7 +127627,7 @@ export const REAL_COURSES = {
   },
   "INFO 5715": {
     "name": "VIBE CODING AI FOR DEV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127655,7 +127655,7 @@ export const REAL_COURSES = {
   },
   "INFO 5720": {
     "name": "INST MAT PROD&USE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127682,7 +127682,7 @@ export const REAL_COURSES = {
   },
   "INFO 5731": {
     "name": "COMPUTATIONAL METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127710,7 +127710,7 @@ export const REAL_COURSES = {
   },
   "INFO 5735": {
     "name": "USABILITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127737,7 +127737,7 @@ export const REAL_COURSES = {
   },
   "INFO 5737": {
     "name": "INFO SECURITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127886,7 +127886,7 @@ export const REAL_COURSES = {
   },
   "INFO 5740": {
     "name": "DIGITAL LIBRARIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127913,7 +127913,7 @@ export const REAL_COURSES = {
   },
   "INFO 5742": {
     "name": "WEB ARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127940,7 +127940,7 @@ export const REAL_COURSES = {
   },
   "INFO 5745": {
     "name": "INFO ARCHITECTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -127967,7 +127967,7 @@ export const REAL_COURSES = {
   },
   "INFO 5770": {
     "name": "INTRO HEALTH DATA ANLY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -128015,7 +128015,7 @@ export const REAL_COURSES = {
   },
   "INFO 5810": {
     "name": "DATA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -128063,7 +128063,7 @@ export const REAL_COURSES = {
   },
   "INFO 5814": {
     "name": "WEBSITE DEVELOPMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -128090,7 +128090,7 @@ export const REAL_COURSES = {
   },
   "INFO 5815": {
     "name": "TOPICS DIGITAL IMGNG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -128117,7 +128117,7 @@ export const REAL_COURSES = {
   },
   "INFO 5841": {
     "name": "DATA CUR MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -128144,7 +128144,7 @@ export const REAL_COURSES = {
   },
   "INFO 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -128535,7 +128535,7 @@ export const REAL_COURSES = {
   },
   "INFO 5911": {
     "name": "IS COLLOQUIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -128563,7 +128563,7 @@ export const REAL_COURSES = {
   },
   "INFO 6000": {
     "name": "SEMINAR:INFO SCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -128612,7 +128612,7 @@ export const REAL_COURSES = {
   },
   "INFO 6010": {
     "name": "INFO METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -128640,7 +128640,7 @@ export const REAL_COURSES = {
   },
   "INFO 6660": {
     "name": "READINGS: INFO SCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -129466,7 +129466,7 @@ export const REAL_COURSES = {
   },
   "INFO 6880": {
     "name": "INFO SCI&TECH SEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -129515,7 +129515,7 @@ export const REAL_COURSES = {
   },
   "INFO 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -130286,7 +130286,7 @@ export const REAL_COURSES = {
   },
   "INFO 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -130744,7 +130744,7 @@ export const REAL_COURSES = {
   },
   "INFO 6911": {
     "name": "IS COLLOQUIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -130772,7 +130772,7 @@ export const REAL_COURSES = {
   },
   "INFO 6940": {
     "name": "G RES METHODOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -130821,7 +130821,7 @@ export const REAL_COURSES = {
   },
   "INFO 6950": {
     "name": "DOCT DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131480,7 +131480,7 @@ export const REAL_COURSES = {
   },
   "INSD 5110": {
     "name": "INTRO INSD RSCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131528,7 +131528,7 @@ export const REAL_COURSES = {
   },
   "INSD 5800": {
     "name": "INTERSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131555,7 +131555,7 @@ export const REAL_COURSES = {
   },
   "INSD 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131604,7 +131604,7 @@ export const REAL_COURSES = {
   },
   "INSD 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131633,7 +131633,7 @@ export const REAL_COURSES = {
   },
   "INSD 5940": {
     "name": "MA INTERDISC CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131681,7 +131681,7 @@ export const REAL_COURSES = {
   },
   "INSD 5941": {
     "name": "MS INTERDISC CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131729,7 +131729,7 @@ export const REAL_COURSES = {
   },
   "INST 2100": {
     "name": "INTRO INTERNATIONAL ST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131778,7 +131778,7 @@ export const REAL_COURSES = {
   },
   "INST 4850": {
     "name": "INST SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131827,7 +131827,7 @@ export const REAL_COURSES = {
   },
   "INST 4851": {
     "name": "INTERNATIONAL SECURITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131855,7 +131855,7 @@ export const REAL_COURSES = {
   },
   "INST 4856": {
     "name": "HUMAN TRAFFICKING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131883,7 +131883,7 @@ export const REAL_COURSES = {
   },
   "INST 5600": {
     "name": "ISSUES & POLICIES INST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131911,7 +131911,7 @@ export const REAL_COURSES = {
   },
   "INST 5700": {
     "name": "INST PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131939,7 +131939,7 @@ export const REAL_COURSES = {
   },
   "INST 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -131988,7 +131988,7 @@ export const REAL_COURSES = {
   },
   "INTE 3020Z": {
     "name": "GIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132017,7 +132017,7 @@ export const REAL_COURSES = {
   },
   "INTE 5020Z": {
     "name": "GIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132046,7 +132046,7 @@ export const REAL_COURSES = {
   },
   "ITAL 1010": {
     "name": "ELEM ITALIAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132095,7 +132095,7 @@ export const REAL_COURSES = {
   },
   "ITAL 2040": {
     "name": "INTERMEDIATE ITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132123,7 +132123,7 @@ export const REAL_COURSES = {
   },
   "ITAL 3050": {
     "name": "ITAL CULTURE THRU FILM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132151,7 +132151,7 @@ export const REAL_COURSES = {
   },
   "JAPN 1010": {
     "name": "ELEM JAPANESE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132368,7 +132368,7 @@ export const REAL_COURSES = {
   },
   "JAPN 1020": {
     "name": "ELEM JAPANESE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132459,7 +132459,7 @@ export const REAL_COURSES = {
   },
   "JAPN 2040": {
     "name": "INTERMEDIATE JAPN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132508,7 +132508,7 @@ export const REAL_COURSES = {
   },
   "JAPN 2050": {
     "name": "INTERMEDIATE JAPN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132536,7 +132536,7 @@ export const REAL_COURSES = {
   },
   "JAPN 3020": {
     "name": "ADVANCED JAPANESE I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132585,7 +132585,7 @@ export const REAL_COURSES = {
   },
   "JAPN 3030": {
     "name": "ADVANCED JAPANESE II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132613,7 +132613,7 @@ export const REAL_COURSES = {
   },
   "JAPN 3048": {
     "name": "JAPN FOOD CULTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132641,7 +132641,7 @@ export const REAL_COURSES = {
   },
   "JAPN 3062": {
     "name": "RAPID READING JAPANESE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132669,7 +132669,7 @@ export const REAL_COURSES = {
   },
   "JAPN 3064": {
     "name": "JAPN GRAMMAR AND KANJI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132697,7 +132697,7 @@ export const REAL_COURSES = {
   },
   "JAPN 4020": {
     "name": "ADVANCED JAPANESE III",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132725,7 +132725,7 @@ export const REAL_COURSES = {
   },
   "JAPN 4044": {
     "name": "LIVES OF THE SAMURAI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132753,7 +132753,7 @@ export const REAL_COURSES = {
   },
   "JAPN 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132781,7 +132781,7 @@ export const REAL_COURSES = {
   },
   "JOUR 1210": {
     "name": "MASS COMM & SOCIETY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132809,7 +132809,7 @@ export const REAL_COURSES = {
   },
   "JOUR 2250": {
     "name": "MEDIA LITERACY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -132836,7 +132836,7 @@ export const REAL_COURSES = {
   },
   "JOUR 2310": {
     "name": "INTRO TO MEDIA WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133073,7 +133073,7 @@ export const REAL_COURSES = {
   },
   "JOUR 2400": {
     "name": "FUNDAMENTALS OF PR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133100,7 +133100,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3200": {
     "name": "MASS COMM RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133127,7 +133127,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3250": {
     "name": "GAME DESIGN FOR JOUR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133154,7 +133154,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3270": {
     "name": "MEDIA ENTREP & INNOV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133203,7 +133203,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3300": {
     "name": "INTRO TO VISCOMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133357,7 +133357,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3310": {
     "name": "FEATURE WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133385,7 +133385,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3315": {
     "name": "VIDEO NEWS RES/REPORT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133413,7 +133413,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3321": {
     "name": "NEWS REPORT / WRIT / EDIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133482,7 +133482,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3322": {
     "name": "EDITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133550,7 +133550,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3323": {
     "name": "BDCST / WEB NEWS WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133620,7 +133620,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3340": {
     "name": "DIGITAL MEDIA FOR JOUR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133667,7 +133667,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3343": {
     "name": "VIS NEWS STORYTELLING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133716,7 +133716,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3410": {
     "name": "PR FOR NON-PROFITS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133765,7 +133765,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3420": {
     "name": "PR WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133814,7 +133814,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3430": {
     "name": "CRISIS COMMUNICATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133842,7 +133842,7 @@ export const REAL_COURSES = {
   },
   "JOUR 3700": {
     "name": "FUND PHOTOJOURNALISM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -133891,7 +133891,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4210": {
     "name": "TOPICS IN JOUR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134024,7 +134024,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4212": {
     "name": "SCI HTH ENV REPORT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134052,7 +134052,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4240": {
     "name": "INTERNATIONAL MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134079,7 +134079,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4250": {
     "name": "RACE, GENDER & MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134106,7 +134106,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4270": {
     "name": "STRATEGIC SOCIAL MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134133,7 +134133,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4280": {
     "name": "MEDIA MANAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134161,7 +134161,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4323": {
     "name": "ADV BDCST / WB NEWS WRIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134189,7 +134189,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4350": {
     "name": "SPORTS JOURNALISM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134217,7 +134217,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4360": {
     "name": "AUD/VIDEO SPORTS JOUR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134245,7 +134245,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4410": {
     "name": "REPORT PUB AFFA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134293,7 +134293,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4440": {
     "name": "PR CASE STUDIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134321,7 +134321,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4460": {
     "name": "PR COMMUNICATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134349,7 +134349,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4480": {
     "name": "PR CAMPAIGNS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134377,7 +134377,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4620": {
     "name": "MASS COMM LAW & ETHICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134405,7 +134405,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4720": {
     "name": "MULTIMEDIA STORYTELL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134433,7 +134433,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4800": {
     "name": "PROFESSIONAL INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134676,7 +134676,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4810": {
     "name": "NEWS / SPORTS PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134789,7 +134789,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134859,7 +134859,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4951": {
     "name": "HONORS COLLEGE THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134887,7 +134887,7 @@ export const REAL_COURSES = {
   },
   "JOUR 4999": {
     "name": "NEWS CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134936,7 +134936,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5040": {
     "name": "MEDIA STUDIES/THEORIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -134985,7 +134985,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5100": {
     "name": "PRBLMS PUBLIC REL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135013,7 +135013,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5180": {
     "name": "ADV PR CAMPAIGNS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135062,7 +135062,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5210": {
     "name": "RACE, GENDER & MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135109,7 +135109,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5250": {
     "name": "QUANTITATIVE RES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135158,7 +135158,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5260": {
     "name": "QUALITATIVE RES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135205,7 +135205,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5290": {
     "name": "SC HLTH & ENVIRON REPTG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135233,7 +135233,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5310": {
     "name": "MEDIA ETHICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135282,7 +135282,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5320": {
     "name": "NEW MEDIA TECHNOLOGIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135310,7 +135310,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5330": {
     "name": "STRATEGIC SOCIAL MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135357,7 +135357,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5350": {
     "name": "SEMINAR IN JOURN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135385,7 +135385,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5700": {
     "name": "ADV FEATURE WRIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135434,7 +135434,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5750": {
     "name": "ADV MULTIMED STORYTELL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135462,7 +135462,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5800": {
     "name": "PROF INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135512,7 +135512,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5900": {
     "name": "ADVAN PROB JOUR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135689,7 +135689,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5910": {
     "name": "ADVA PROB JOUR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135738,7 +135738,7 @@ export const REAL_COURSES = {
   },
   "JOUR 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -135871,7 +135871,7 @@ export const REAL_COURSES = {
   },
   "KINE 2010": {
     "name": "FUND STRENGTH & COND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136108,7 +136108,7 @@ export const REAL_COURSES = {
   },
   "KINE 2030": {
     "name": "INTRO TO KINE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136318,7 +136318,7 @@ export const REAL_COURSES = {
   },
   "KINE 2050": {
     "name": "SOCIOLOGY OF SPRT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136467,7 +136467,7 @@ export const REAL_COURSES = {
   },
   "KINE 2105": {
     "name": "A&P FOR MOVEMENT SCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136495,7 +136495,7 @@ export const REAL_COURSES = {
   },
   "KINE 2240": {
     "name": "COACHING SOCCER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136544,7 +136544,7 @@ export const REAL_COURSES = {
   },
   "KINE 2900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136572,7 +136572,7 @@ export const REAL_COURSES = {
   },
   "KINE 3020": {
     "name": "MVMT IND W DISABILITIE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136621,7 +136621,7 @@ export const REAL_COURSES = {
   },
   "KINE 3030": {
     "name": "FOUND SPORT NUTRITION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136669,7 +136669,7 @@ export const REAL_COURSES = {
   },
   "KINE 3050": {
     "name": "BIOMECHANICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136718,7 +136718,7 @@ export const REAL_COURSES = {
   },
   "KINE 3080": {
     "name": "PHYSIO BASES EXER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136809,7 +136809,7 @@ export const REAL_COURSES = {
   },
   "KINE 3090": {
     "name": "MOTOR BEHAVIOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136858,7 +136858,7 @@ export const REAL_COURSES = {
   },
   "KINE 3250": {
     "name": "COAC INDIV SPTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136886,7 +136886,7 @@ export const REAL_COURSES = {
   },
   "KINE 3260": {
     "name": "YOUTH SPORT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136914,7 +136914,7 @@ export const REAL_COURSES = {
   },
   "KINE 3500": {
     "name": "MOTOR DEVELOPMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136942,7 +136942,7 @@ export const REAL_COURSES = {
   },
   "KINE 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -136991,7 +136991,7 @@ export const REAL_COURSES = {
   },
   "KINE 4000": {
     "name": "PSYCH OF SPORT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137040,7 +137040,7 @@ export const REAL_COURSES = {
   },
   "KINE 4050": {
     "name": "QUANT ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137089,7 +137089,7 @@ export const REAL_COURSES = {
   },
   "KINE 4200": {
     "name": "BASIC ATH TRAIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137117,7 +137117,7 @@ export const REAL_COURSES = {
   },
   "KINE 4300": {
     "name": "EXERCISE LEADERS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137166,7 +137166,7 @@ export const REAL_COURSES = {
   },
   "KINE 4310": {
     "name": "ADV STRENGTH AND COND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137194,7 +137194,7 @@ export const REAL_COURSES = {
   },
   "KINE 4320": {
     "name": "EXER TEST & PRESC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137222,7 +137222,7 @@ export const REAL_COURSES = {
   },
   "KINE 4325": {
     "name": "FITNESS TESTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137313,7 +137313,7 @@ export const REAL_COURSES = {
   },
   "KINE 4860": {
     "name": "INTERNSHIP IN KINE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137341,7 +137341,7 @@ export const REAL_COURSES = {
   },
   "KINE 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137391,7 +137391,7 @@ export const REAL_COURSES = {
   },
   "KINE 5100": {
     "name": "RESEARCH PERSP KHPR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137419,7 +137419,7 @@ export const REAL_COURSES = {
   },
   "KINE 5102": {
     "name": "STUDENT TEACH KINE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137447,7 +137447,7 @@ export const REAL_COURSES = {
   },
   "KINE 5125": {
     "name": "SPORT EXER PSYCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137475,7 +137475,7 @@ export const REAL_COURSES = {
   },
   "KINE 5205": {
     "name": "SPT & EX PSYCH RES SEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137503,7 +137503,7 @@ export const REAL_COURSES = {
   },
   "KINE 5301": {
     "name": "PHYSIOLOGY OF EXER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137531,7 +137531,7 @@ export const REAL_COURSES = {
   },
   "KINE 5310": {
     "name": "EX FIT SPEC POPS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137559,7 +137559,7 @@ export const REAL_COURSES = {
   },
   "KINE 5400": {
     "name": "CLINIC APP EX PHYS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137587,7 +137587,7 @@ export const REAL_COURSES = {
   },
   "KINE 5860": {
     "name": "PRACTICUM/INTERN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137741,7 +137741,7 @@ export const REAL_COURSES = {
   },
   "KINE 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -137997,7 +137997,7 @@ export const REAL_COURSES = {
   },
   "KINE 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138191,7 +138191,7 @@ export const REAL_COURSES = {
   },
   "KINE 5920": {
     "name": "RESEARCH PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138324,7 +138324,7 @@ export const REAL_COURSES = {
   },
   "KINE 5940": {
     "name": "CURR TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138373,7 +138373,7 @@ export const REAL_COURSES = {
   },
   "KINE 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138422,7 +138422,7 @@ export const REAL_COURSES = {
   },
   "KINE 6010": {
     "name": "SEM HUM PERF AND MVMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138450,7 +138450,7 @@ export const REAL_COURSES = {
   },
   "KINE 6100": {
     "name": "RESEARCH PERS HPMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138478,7 +138478,7 @@ export const REAL_COURSES = {
   },
   "KINE 6125": {
     "name": "SPORT EXER PSYCH II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138506,7 +138506,7 @@ export const REAL_COURSES = {
   },
   "KINE 6150": {
     "name": "CUR TOP HUM PERF PSYCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138534,7 +138534,7 @@ export const REAL_COURSES = {
   },
   "KINE 6205": {
     "name": "SPT & EX PSYCH PRO SEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138562,7 +138562,7 @@ export const REAL_COURSES = {
   },
   "KINE 6301": {
     "name": "EX PHYS II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138590,7 +138590,7 @@ export const REAL_COURSES = {
   },
   "KINE 6400": {
     "name": "CLINIC APP EX PHYS II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138618,7 +138618,7 @@ export const REAL_COURSES = {
   },
   "KINE 6700": {
     "name": "CURRICULUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138646,7 +138646,7 @@ export const REAL_COURSES = {
   },
   "KINE 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138674,7 +138674,7 @@ export const REAL_COURSES = {
   },
   "KINE 6910": {
     "name": "INDEPENDENT RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -138891,7 +138891,7 @@ export const REAL_COURSES = {
   },
   "KINE 6950": {
     "name": "DOCTORAL DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139024,7 +139024,7 @@ export const REAL_COURSES = {
   },
   "LATI 1010": {
     "name": "ELEM LATIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139073,7 +139073,7 @@ export const REAL_COURSES = {
   },
   "LATI 2040": {
     "name": "INTERM LATIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139101,7 +139101,7 @@ export const REAL_COURSES = {
   },
   "LGAV 3100": {
     "name": "AV INTRO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139149,7 +139149,7 @@ export const REAL_COURSES = {
   },
   "LGAV 3110": {
     "name": "AV MAINT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139177,7 +139177,7 @@ export const REAL_COURSES = {
   },
   "LGAV 3120": {
     "name": "AVIATION SAFETY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139205,7 +139205,7 @@ export const REAL_COURSES = {
   },
   "LGAV 3130": {
     "name": "AIR CARGO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139233,7 +139233,7 @@ export const REAL_COURSES = {
   },
   "LGAV 3140": {
     "name": "AIR PASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139261,7 +139261,7 @@ export const REAL_COURSES = {
   },
   "LGAV 3150": {
     "name": "TRANSPORTATION REGS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139289,7 +139289,7 @@ export const REAL_COURSES = {
   },
   "LGAV 4100": {
     "name": "AIRPORT INFRA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139317,7 +139317,7 @@ export const REAL_COURSES = {
   },
   "LGAV 4980": {
     "name": "EXPERIMENT COURSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139345,7 +139345,7 @@ export const REAL_COURSES = {
   },
   "LING 2050": {
     "name": "LANGUAGE OF NOW",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139478,7 +139478,7 @@ export const REAL_COURSES = {
   },
   "LING 2090": {
     "name": "CONLANG-LANG INVENTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139527,7 +139527,7 @@ export const REAL_COURSES = {
   },
   "LING 3020": {
     "name": "FORENSIC LING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139576,7 +139576,7 @@ export const REAL_COURSES = {
   },
   "LING 3060": {
     "name": "LANGUAGE STUDY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139603,7 +139603,7 @@ export const REAL_COURSES = {
   },
   "LING 3070": {
     "name": "INTRO TO LINGUISTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139630,7 +139630,7 @@ export const REAL_COURSES = {
   },
   "LING 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139658,7 +139658,7 @@ export const REAL_COURSES = {
   },
   "LING 4010": {
     "name": "LANG VARIATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139707,7 +139707,7 @@ export const REAL_COURSES = {
   },
   "LING 4020": {
     "name": "MOD ENG STRUCTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139734,7 +139734,7 @@ export const REAL_COURSES = {
   },
   "LING 4040": {
     "name": "PHONETICS / PHONOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139762,7 +139762,7 @@ export const REAL_COURSES = {
   },
   "LING 4050": {
     "name": "MORPHOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139790,7 +139790,7 @@ export const REAL_COURSES = {
   },
   "LING 4080": {
     "name": "TEACHING ESL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139817,7 +139817,7 @@ export const REAL_COURSES = {
   },
   "LING 4090": {
     "name": "SEMANTICS / PRAGMATICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139845,7 +139845,7 @@ export const REAL_COURSES = {
   },
   "LING 4135": {
     "name": "PYTHON FOR TEXT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139873,7 +139873,7 @@ export const REAL_COURSES = {
   },
   "LING 4950": {
     "name": "CAPSTONE FIELD EXP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139901,7 +139901,7 @@ export const REAL_COURSES = {
   },
   "LING 4951": {
     "name": "HONORS COLLEGE THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139929,7 +139929,7 @@ export const REAL_COURSES = {
   },
   "LING 5040": {
     "name": "PRIN OF LINGUISTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139956,7 +139956,7 @@ export const REAL_COURSES = {
   },
   "LING 5070": {
     "name": "RESEARCH DESIGN LING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -139984,7 +139984,7 @@ export const REAL_COURSES = {
   },
   "LING 5080": {
     "name": "TEACHING ESL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140011,7 +140011,7 @@ export const REAL_COURSES = {
   },
   "LING 5090": {
     "name": "PEDAGOGICAL GRAM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140058,7 +140058,7 @@ export const REAL_COURSES = {
   },
   "LING 5300": {
     "name": "PHONOLOGY I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140107,7 +140107,7 @@ export const REAL_COURSES = {
   },
   "LING 5380": {
     "name": "FIELD METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140135,7 +140135,7 @@ export const REAL_COURSES = {
   },
   "LING 5405": {
     "name": "PROGRAMMING FOR LING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140163,7 +140163,7 @@ export const REAL_COURSES = {
   },
   "LING 5412": {
     "name": "ADV MODELS OF LANGUAGE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140191,7 +140191,7 @@ export const REAL_COURSES = {
   },
   "LING 5530": {
     "name": "SEM & PRAG I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140240,7 +140240,7 @@ export const REAL_COURSES = {
   },
   "LING 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140289,7 +140289,7 @@ export const REAL_COURSES = {
   },
   "LING 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140317,7 +140317,7 @@ export const REAL_COURSES = {
   },
   "LING 5990": {
     "name": "GRAD SEMINAR IN LING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140345,7 +140345,7 @@ export const REAL_COURSES = {
   },
   "LING 6030": {
     "name": "SEM & PRAG II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140373,7 +140373,7 @@ export const REAL_COURSES = {
   },
   "LING 6050": {
     "name": "PHONOLOGY II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140401,7 +140401,7 @@ export const REAL_COURSES = {
   },
   "LING 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140450,7 +140450,7 @@ export const REAL_COURSES = {
   },
   "LSCM 3960": {
     "name": "LOGISTICS SPLY CHN MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140582,7 +140582,7 @@ export const REAL_COURSES = {
   },
   "LSCM 4360": {
     "name": "INTERNATIONAL SCM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140652,7 +140652,7 @@ export const REAL_COURSES = {
   },
   "LSCM 4510": {
     "name": "LSCM AND BUS ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140679,7 +140679,7 @@ export const REAL_COURSES = {
   },
   "LSCM 4530": {
     "name": "E-LOGISTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140728,7 +140728,7 @@ export const REAL_COURSES = {
   },
   "LSCM 4540": {
     "name": "ERP Applications",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140755,7 +140755,7 @@ export const REAL_COURSES = {
   },
   "LSCM 4560": {
     "name": "TRANSPORTATION MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140804,7 +140804,7 @@ export const REAL_COURSES = {
   },
   "LSCM 4800": {
     "name": "LOGISTICS INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140854,7 +140854,7 @@ export const REAL_COURSES = {
   },
   "LSCM 4860": {
     "name": "ADV LOGISTICS MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140903,7 +140903,7 @@ export const REAL_COURSES = {
   },
   "LSCM 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140952,7 +140952,7 @@ export const REAL_COURSES = {
   },
   "LSCM 4980": {
     "name": "EXPERIMENT COURSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -140980,7 +140980,7 @@ export const REAL_COURSES = {
   },
   "LSCM 5830": {
     "name": "DIST & LOG ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141008,7 +141008,7 @@ export const REAL_COURSES = {
   },
   "LSCM 5860": {
     "name": "SCM PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141036,7 +141036,7 @@ export const REAL_COURSES = {
   },
   "LSCM 6001": {
     "name": "GREEN WORKSHOP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141064,7 +141064,7 @@ export const REAL_COURSES = {
   },
   "LSCM 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141113,7 +141113,7 @@ export const REAL_COURSES = {
   },
   "LSCM 6950": {
     "name": "DOCTORAL DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141267,7 +141267,7 @@ export const REAL_COURSES = {
   },
   "LTEC 1100": {
     "name": "COMPUTER APPL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141294,7 +141294,7 @@ export const REAL_COURSES = {
   },
   "LTEC 2100": {
     "name": "INFORMATION AGE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141321,7 +141321,7 @@ export const REAL_COURSES = {
   },
   "LTEC 2600": {
     "name": "DIGITAL TOOLS IN ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141433,7 +141433,7 @@ export const REAL_COURSES = {
   },
   "LTEC 2980": {
     "name": "EXPERIMENTAL COURSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141461,7 +141461,7 @@ export const REAL_COURSES = {
   },
   "LTEC 3000": {
     "name": "FOUNDATION LTEC STEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141488,7 +141488,7 @@ export const REAL_COURSES = {
   },
   "LTEC 3010": {
     "name": "PERSONAL DEVELOPM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141575,7 +141575,7 @@ export const REAL_COURSES = {
   },
   "LTEC 3200": {
     "name": "LEAD ETHICS STEM PROF",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141602,7 +141602,7 @@ export const REAL_COURSES = {
   },
   "LTEC 3260": {
     "name": "WEB AUTHORING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141650,7 +141650,7 @@ export const REAL_COURSES = {
   },
   "LTEC 3530": {
     "name": "DATA COMM & NETWORKING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141677,7 +141677,7 @@ export const REAL_COURSES = {
   },
   "LTEC 4000": {
     "name": "TRAINING AND DEVELOP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141704,7 +141704,7 @@ export const REAL_COURSES = {
   },
   "LTEC 4040": {
     "name": "ORG DEV & PERF IMP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141731,7 +141731,7 @@ export const REAL_COURSES = {
   },
   "LTEC 4050": {
     "name": "ENTREPRENEURSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141758,7 +141758,7 @@ export const REAL_COURSES = {
   },
   "LTEC 4060": {
     "name": "PROJ MAG & PERF IMP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141806,7 +141806,7 @@ export const REAL_COURSES = {
   },
   "LTEC 4121": {
     "name": "TECH PRESENT SKILLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141833,7 +141833,7 @@ export const REAL_COURSES = {
   },
   "LTEC 4510": {
     "name": "COMM BUS ED&IND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141860,7 +141860,7 @@ export const REAL_COURSES = {
   },
   "LTEC 4560": {
     "name": "INTERNET SVCS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141887,7 +141887,7 @@ export const REAL_COURSES = {
   },
   "LTEC 4741": {
     "name": "LTEC CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141915,7 +141915,7 @@ export const REAL_COURSES = {
   },
   "LTEC 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -141964,7 +141964,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5030": {
     "name": "FOUNDATIONS OF LTEC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142014,7 +142014,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5040": {
     "name": "ONLINE INSTRUCTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142042,7 +142042,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5100": {
     "name": "FOUNDATIONS OF WLP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142069,7 +142069,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5121": {
     "name": "CORP TR PRESENT SKILLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142096,7 +142096,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5210": {
     "name": "INSTR SYST DESIGN I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142144,7 +142144,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5220": {
     "name": "MULTIMEDIA/TECH APPS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142192,7 +142192,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5300": {
     "name": "LEARNING & COGNITION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142242,7 +142242,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5420": {
     "name": "WEB AUTHORING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142269,7 +142269,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5450": {
     "name": "INTERNET SERVICES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142296,7 +142296,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5510": {
     "name": "TECH BASED LEARN ENVS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142344,7 +142344,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5580": {
     "name": "LTEC MS CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142372,7 +142372,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5601": {
     "name": "LA INTRODUCTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142420,7 +142420,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5603": {
     "name": "LA TEXT MINING AND NLP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142468,7 +142468,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5640": {
     "name": "ORG DEV TECH & CHGE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142495,7 +142495,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5660": {
     "name": "PROJ MGT PERF IMP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142522,7 +142522,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5701": {
     "name": "AI FOUNDATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142572,7 +142572,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5702": {
     "name": "AI EVALUATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142620,7 +142620,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142708,7 +142708,7 @@ export const REAL_COURSES = {
   },
   "LTEC 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142755,7 +142755,7 @@ export const REAL_COURSES = {
   },
   "LTEC 6000": {
     "name": "PHIL OF COMP LTEC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142803,7 +142803,7 @@ export const REAL_COURSES = {
   },
   "LTEC 6020": {
     "name": "AD INST DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142851,7 +142851,7 @@ export const REAL_COURSES = {
   },
   "LTEC 6030": {
     "name": "EMERGING TECHNOLOGIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142899,7 +142899,7 @@ export const REAL_COURSES = {
   },
   "LTEC 6230": {
     "name": "LTEC PROD DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142947,7 +142947,7 @@ export const REAL_COURSES = {
   },
   "LTEC 6501": {
     "name": "INTRO RSCH LT LIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -142995,7 +142995,7 @@ export const REAL_COURSES = {
   },
   "LTEC 6511": {
     "name": "RESEARCH IN LTEC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -143043,7 +143043,7 @@ export const REAL_COURSES = {
   },
   "LTEC 6514": {
     "name": "SEMNR ADV RSCH LT LIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -143071,7 +143071,7 @@ export const REAL_COURSES = {
   },
   "LTEC 6516": {
     "name": "COMP MED DISC ANALY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -143119,7 +143119,7 @@ export const REAL_COURSES = {
   },
   "LTEC 6700": {
     "name": "PRACT/INTERN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -143146,7 +143146,7 @@ export const REAL_COURSES = {
   },
   "LTEC 6900": {
     "name": "SPEC PROB LTEC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -143940,7 +143940,7 @@ export const REAL_COURSES = {
   },
   "LTEC 6950": {
     "name": "DISSERTATION LTEC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -145507,7 +145507,7 @@ export const REAL_COURSES = {
   },
   "MATH 1100": {
     "name": "ALGEBRA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -145868,7 +145868,7 @@ export const REAL_COURSES = {
   },
   "MATH 1180": {
     "name": "MATH FOR BUS ECON LIFE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -146229,7 +146229,7 @@ export const REAL_COURSES = {
   },
   "MATH 1190": {
     "name": "BUS CALCULUS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -146735,7 +146735,7 @@ export const REAL_COURSES = {
   },
   "MATH 1350": {
     "name": "MATH FOR EL ED I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -146763,7 +146763,7 @@ export const REAL_COURSES = {
   },
   "MATH 1580": {
     "name": "SURVEY MATH APPL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -147062,7 +147062,7 @@ export const REAL_COURSES = {
   },
   "MATH 1600": {
     "name": "TRIGONOMETRY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -147090,7 +147090,7 @@ export const REAL_COURSES = {
   },
   "MATH 1650": {
     "name": "PRE-CALCULUS",
-    "credits": 3,
+    "credits": 4,
     "verified": true,
     "sections": [
       {
@@ -149842,7 +149842,7 @@ export const REAL_COURSES = {
   },
   "MATH 1710": {
     "name": "CALCULUS I",
-    "credits": 3,
+    "credits": 4,
     "verified": true,
     "sections": [
       {
@@ -150613,7 +150613,7 @@ export const REAL_COURSES = {
   },
   "MATH 1720": {
     "name": "CALCULUS II",
-    "credits": 3,
+    "credits": 4,
     "verified": true,
     "sections": [
       {
@@ -151518,7 +151518,7 @@ export const REAL_COURSES = {
   },
   "MATH 1810": {
     "name": "CAL I FOR SCI. ENG.",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -151933,7 +151933,7 @@ export const REAL_COURSES = {
   },
   "MATH 2730": {
     "name": "MULTIVARIABLE CAL",
-    "credits": 3,
+    "credits": 4,
     "verified": true,
     "sections": [
       {
@@ -152112,7 +152112,7 @@ export const REAL_COURSES = {
   },
   "MATH 2900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -152140,7 +152140,7 @@ export const REAL_COURSES = {
   },
   "MATH 2996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -152218,7 +152218,7 @@ export const REAL_COURSES = {
   },
   "MATH 3180": {
     "name": "PROB FOR ENGINEERS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -152246,7 +152246,7 @@ export const REAL_COURSES = {
   },
   "MATH 3350": {
     "name": "NUMERICAL ANAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -152409,7 +152409,7 @@ export const REAL_COURSES = {
   },
   "MATH 340": {
     "name": "PRE BEGINNING ALGEBRA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -152763,7 +152763,7 @@ export const REAL_COURSES = {
   },
   "MATH 350": {
     "name": "BEGINNING ALGEBRA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -152968,7 +152968,7 @@ export const REAL_COURSES = {
   },
   "MATH 3610": {
     "name": "REAL ANALYSIS II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -152996,7 +152996,7 @@ export const REAL_COURSES = {
   },
   "MATH 3740": {
     "name": "VECTOR CALCULUS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153024,7 +153024,7 @@ export const REAL_COURSES = {
   },
   "MATH 3850": {
     "name": "MATH MODELING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153073,7 +153073,7 @@ export const REAL_COURSES = {
   },
   "MATH 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153122,7 +153122,7 @@ export const REAL_COURSES = {
   },
   "MATH 4050": {
     "name": "SECONDARY MATH METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153150,7 +153150,7 @@ export const REAL_COURSES = {
   },
   "MATH 4520": {
     "name": "COMPLEX VARIABLE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153178,7 +153178,7 @@ export const REAL_COURSES = {
   },
   "MATH 4610": {
     "name": "PROBABILITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153206,7 +153206,7 @@ export const REAL_COURSES = {
   },
   "MATH 4810": {
     "name": "BIOINFO ALG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153234,7 +153234,7 @@ export const REAL_COURSES = {
   },
   "MATH 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153367,7 +153367,7 @@ export const REAL_COURSES = {
   },
   "MATH 5000": {
     "name": "INSTRUCT ISSUES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153395,7 +153395,7 @@ export const REAL_COURSES = {
   },
   "MATH 5110": {
     "name": "INTRO TO ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153423,7 +153423,7 @@ export const REAL_COURSES = {
   },
   "MATH 5310": {
     "name": "REAL ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153472,7 +153472,7 @@ export const REAL_COURSES = {
   },
   "MATH 5400": {
     "name": "COMPLEX VARIABLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153500,7 +153500,7 @@ export const REAL_COURSES = {
   },
   "MATH 5410": {
     "name": "COMPLEX ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153528,7 +153528,7 @@ export const REAL_COURSES = {
   },
   "MATH 5520": {
     "name": "MODERN ALGEBRA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153577,7 +153577,7 @@ export const REAL_COURSES = {
   },
   "MATH 5610": {
     "name": "TOPOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -153626,7 +153626,7 @@ export const REAL_COURSES = {
   },
   "MATH 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154053,7 +154053,7 @@ export const REAL_COURSES = {
   },
   "MATH 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154123,7 +154123,7 @@ export const REAL_COURSES = {
   },
   "MATH 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154151,7 +154151,7 @@ export const REAL_COURSES = {
   },
   "MATH 6010": {
     "name": "LOGIC&FOUNDATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154179,7 +154179,7 @@ export const REAL_COURSES = {
   },
   "MATH 6110": {
     "name": "TOPICS IN ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154207,7 +154207,7 @@ export const REAL_COURSES = {
   },
   "MATH 6510": {
     "name": "TOPICS ALGEBRA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154235,7 +154235,7 @@ export const REAL_COURSES = {
   },
   "MATH 6710": {
     "name": "APPLIED MATH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154263,7 +154263,7 @@ export const REAL_COURSES = {
   },
   "MATH 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154417,7 +154417,7 @@ export const REAL_COURSES = {
   },
   "MATH 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154529,7 +154529,7 @@ export const REAL_COURSES = {
   },
   "MATH 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154809,7 +154809,7 @@ export const REAL_COURSES = {
   },
   "MDSE 1490": {
     "name": "ADULTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154858,7 +154858,7 @@ export const REAL_COURSES = {
   },
   "MDSE 2350": {
     "name": "TREND ANALYSIS &FORECASTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154886,7 +154886,7 @@ export const REAL_COURSES = {
   },
   "MDSE 2490": {
     "name": "INTRO TO MERCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154914,7 +154914,7 @@ export const REAL_COURSES = {
   },
   "MDSE 2650": {
     "name": "TEXTILES FOR APPAREL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154942,7 +154942,7 @@ export const REAL_COURSES = {
   },
   "MDSE 2700": {
     "name": "EXCEL FOR INDUSTRY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -154989,7 +154989,7 @@ export const REAL_COURSES = {
   },
   "MDSE 2750": {
     "name": "CONSUM GLOB MARK",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155037,7 +155037,7 @@ export const REAL_COURSES = {
   },
   "MDSE 2790": {
     "name": "TALENT DEV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155064,7 +155064,7 @@ export const REAL_COURSES = {
   },
   "MDSE 3200": {
     "name": "FASHION STYLING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155092,7 +155092,7 @@ export const REAL_COURSES = {
   },
   "MDSE 3350": {
     "name": "HISTORY OF FASHION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155141,7 +155141,7 @@ export const REAL_COURSES = {
   },
   "MDSE 3370": {
     "name": "SOC PSYCH OF DRESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155169,7 +155169,7 @@ export const REAL_COURSES = {
   },
   "MDSE 3510": {
     "name": "BUYING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155197,7 +155197,7 @@ export const REAL_COURSES = {
   },
   "MDSE 3900": {
     "name": "BRAND & PROMO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155244,7 +155244,7 @@ export const REAL_COURSES = {
   },
   "MDSE 4002": {
     "name": "DALLAS STUDY TOUR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155272,7 +155272,7 @@ export const REAL_COURSES = {
   },
   "MDSE 4010": {
     "name": "GLOBAL SOURCING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155319,7 +155319,7 @@ export const REAL_COURSES = {
   },
   "MDSE 4080": {
     "name": "RETAIL START-UP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155368,7 +155368,7 @@ export const REAL_COURSES = {
   },
   "MDSE 4250": {
     "name": "PRODUCT DEVELOPMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155438,7 +155438,7 @@ export const REAL_COURSES = {
   },
   "MDSE 4560": {
     "name": "SUSTAINABLE MDSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155465,7 +155465,7 @@ export const REAL_COURSES = {
   },
   "MDSE 4660": {
     "name": "ADV APPLICATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155493,7 +155493,7 @@ export const REAL_COURSES = {
   },
   "MDSE 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155542,7 +155542,7 @@ export const REAL_COURSES = {
   },
   "MDSE 4951": {
     "name": "HONORS COLLEGE THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155570,7 +155570,7 @@ export const REAL_COURSES = {
   },
   "MDSE 5090": {
     "name": "DIGITAL MERCHANDISING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155598,7 +155598,7 @@ export const REAL_COURSES = {
   },
   "MDSE 5330": {
     "name": "CONSUMER ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155625,7 +155625,7 @@ export const REAL_COURSES = {
   },
   "MDSE 5560": {
     "name": "SUSTAINABLE MDSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155672,7 +155672,7 @@ export const REAL_COURSES = {
   },
   "MDSE 5570": {
     "name": "MERCH ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155700,7 +155700,7 @@ export const REAL_COURSES = {
   },
   "MDSE 5660": {
     "name": "ADV MERCH APP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155749,7 +155749,7 @@ export const REAL_COURSES = {
   },
   "MDSE 5750": {
     "name": "DIGITAL RETAILING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155776,7 +155776,7 @@ export const REAL_COURSES = {
   },
   "MDSE 5790": {
     "name": "FIELD EXPERIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155863,7 +155863,7 @@ export const REAL_COURSES = {
   },
   "MDSE 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155932,7 +155932,7 @@ export const REAL_COURSES = {
   },
   "MDSE 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -155960,7 +155960,7 @@ export const REAL_COURSES = {
   },
   "MDSE 5920": {
     "name": "PROBLEM LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156130,7 +156130,7 @@ export const REAL_COURSES = {
   },
   "MDSE 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156217,7 +156217,7 @@ export const REAL_COURSES = {
   },
   "MDSE 5960": {
     "name": "CONSUMER INSIGHTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156245,7 +156245,7 @@ export const REAL_COURSES = {
   },
   "MEEN 1000": {
     "name": "DISCOVER MEE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156273,7 +156273,7 @@ export const REAL_COURSES = {
   },
   "MEEN 2110": {
     "name": "ENGR DATA ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156301,7 +156301,7 @@ export const REAL_COURSES = {
   },
   "MEEN 2210": {
     "name": "THERMO I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156329,7 +156329,7 @@ export const REAL_COURSES = {
   },
   "MEEN 2240": {
     "name": "PROG FOR MECH ENG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156378,7 +156378,7 @@ export const REAL_COURSES = {
   },
   "MEEN 2999Z": {
     "name": "MEEN RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156407,7 +156407,7 @@ export const REAL_COURSES = {
   },
   "MEEN 3100": {
     "name": "MANUFACTURING PROCESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156519,7 +156519,7 @@ export const REAL_COURSES = {
   },
   "MEEN 3110": {
     "name": "THERMODYNAMICS II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156547,7 +156547,7 @@ export const REAL_COURSES = {
   },
   "MEEN 3120": {
     "name": "FLUID MECHANICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156575,7 +156575,7 @@ export const REAL_COURSES = {
   },
   "MEEN 3130": {
     "name": "MACHINE ELEMENTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156603,7 +156603,7 @@ export const REAL_COURSES = {
   },
   "MEEN 3210": {
     "name": "HEAT TRANSFER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156631,7 +156631,7 @@ export const REAL_COURSES = {
   },
   "MEEN 3230": {
     "name": "SYS DYNAM & CONTROL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156659,7 +156659,7 @@ export const REAL_COURSES = {
   },
   "MEEN 3240": {
     "name": "MEE LAB I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156750,7 +156750,7 @@ export const REAL_COURSES = {
   },
   "MEEN 3242": {
     "name": "MEE LAB II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156820,7 +156820,7 @@ export const REAL_COURSES = {
   },
   "MEEN 3250": {
     "name": "NUMERICAL METHODS MEE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156848,7 +156848,7 @@ export const REAL_COURSES = {
   },
   "MEEN 4030": {
     "name": "PROD DSN DVLP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156876,7 +156876,7 @@ export const REAL_COURSES = {
   },
   "MEEN 4140": {
     "name": "FEA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -156925,7 +156925,7 @@ export const REAL_COURSES = {
   },
   "MEEN 4150": {
     "name": "MEE DESIGN I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157037,7 +157037,7 @@ export const REAL_COURSES = {
   },
   "MEEN 4160": {
     "name": "MECHANICAL VIBRATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157065,7 +157065,7 @@ export const REAL_COURSES = {
   },
   "MEEN 4250": {
     "name": "MEE DESIGN II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157114,7 +157114,7 @@ export const REAL_COURSES = {
   },
   "MEEN 4760": {
     "name": "INTRO TO ROBOTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157142,7 +157142,7 @@ export const REAL_COURSES = {
   },
   "MEEN 4800": {
     "name": "TOPICS IN MEE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157212,7 +157212,7 @@ export const REAL_COURSES = {
   },
   "MEEN 4810": {
     "name": "TOPICS IN MEE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157282,7 +157282,7 @@ export const REAL_COURSES = {
   },
   "MEEN 4920": {
     "name": "MEE CO OP EDUCATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157374,7 +157374,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5000": {
     "name": "ENERGY FUNDAMENTALS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157423,7 +157423,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5020": {
     "name": "DESIGN OF EXPERIMENTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157470,7 +157470,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5030": {
     "name": "PROD DSGN & DEVELOP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157498,7 +157498,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5120": {
     "name": "ENERGY ENVIRON SUSTAIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157526,7 +157526,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5130": {
     "name": "PROD RELIAB AND QUAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157554,7 +157554,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5170": {
     "name": "THERMAL MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157582,7 +157582,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5300": {
     "name": "ADV THERMODYNAMICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157631,7 +157631,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5440": {
     "name": "FEA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157680,7 +157680,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5480": {
     "name": "ENERGY MATERIALS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157708,7 +157708,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5520": {
     "name": "MANUFACTURING FOR MEE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157757,7 +157757,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5740": {
     "name": "ROBO & AUTO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157806,7 +157806,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5800": {
     "name": "TOPICS IN MEE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -157876,7 +157876,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5890": {
     "name": "DIRECTED STUDY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -158052,7 +158052,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5920": {
     "name": "MEE CO OP EDUCATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -158080,7 +158080,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5940Z": {
     "name": "MEEN SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -158108,7 +158108,7 @@ export const REAL_COURSES = {
   },
   "MEEN 5950": {
     "name": "MASTERS THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -158346,7 +158346,7 @@ export const REAL_COURSES = {
   },
   "MEEN 6940": {
     "name": "RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -158691,7 +158691,7 @@ export const REAL_COURSES = {
   },
   "MEEN 6950": {
     "name": "DOCTORAL DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -158950,7 +158950,7 @@ export const REAL_COURSES = {
   },
   "MEET 2900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -158978,7 +158978,7 @@ export const REAL_COURSES = {
   },
   "MEET 3650": {
     "name": "DESIGN MECH COMP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -159006,7 +159006,7 @@ export const REAL_COURSES = {
   },
   "MEET 3940": {
     "name": "FLUID MECH APPL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -159055,7 +159055,7 @@ export const REAL_COURSES = {
   },
   "MEET 3990": {
     "name": "APPLIED THERMODYN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -159083,7 +159083,7 @@ export const REAL_COURSES = {
   },
   "MEET 4050": {
     "name": "MECHANICAL DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -159132,7 +159132,7 @@ export const REAL_COURSES = {
   },
   "MEET 4350": {
     "name": "HEAT TRANSFER APP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -159160,7 +159160,7 @@ export const REAL_COURSES = {
   },
   "MEET 4780": {
     "name": "SENIOR DESIGN I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -159188,7 +159188,7 @@ export const REAL_COURSES = {
   },
   "MEET 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -159216,7 +159216,7 @@ export const REAL_COURSES = {
   },
   "MEET 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -159244,7 +159244,7 @@ export const REAL_COURSES = {
   },
   "MEET 4920": {
     "name": "COOP EDUC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -159314,7 +159314,7 @@ export const REAL_COURSES = {
   },
   "MFET 3110": {
     "name": "MACHINING PROCESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -159426,7 +159426,7 @@ export const REAL_COURSES = {
   },
   "MFET 4200": {
     "name": "ENGR COST ANALYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -159454,7 +159454,7 @@ export const REAL_COURSES = {
   },
   "MFET 4210": {
     "name": "CAD/CAM SYS OPER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -159503,7 +159503,7 @@ export const REAL_COURSES = {
   },
   "MGMT 3660": {
     "name": "BUS WRITING PRES SKILL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -159846,7 +159846,7 @@ export const REAL_COURSES = {
   },
   "MGMT 3720": {
     "name": "ORG BEHAVIOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160138,7 +160138,7 @@ export const REAL_COURSES = {
   },
   "MGMT 3721": {
     "name": "ESSEN. OF ORG. BEHAV.",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160206,7 +160206,7 @@ export const REAL_COURSES = {
   },
   "MGMT 3820": {
     "name": "MGMT CONCEPTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160337,7 +160337,7 @@ export const REAL_COURSES = {
   },
   "MGMT 3850": {
     "name": "ENTREPRENEURSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160445,7 +160445,7 @@ export const REAL_COURSES = {
   },
   "MGMT 3860": {
     "name": "HUMAN RES MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160513,7 +160513,7 @@ export const REAL_COURSES = {
   },
   "MGMT 3880": {
     "name": "BUS ETHICS & RESP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160580,7 +160580,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4100": {
     "name": "BUSINESS PLANNING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160608,7 +160608,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4130": {
     "name": "PEOPLE ANALYTICS & IS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160636,7 +160636,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4150": {
     "name": "POWER AND INFLUENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160664,7 +160664,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4180": {
     "name": "WKPLACE HELTH/SAF",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160692,7 +160692,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4210": {
     "name": "E-MANAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160719,7 +160719,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4220": {
     "name": "ENTREPRENEURIAL GROWTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160747,7 +160747,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4235": {
     "name": "SOCIAL ENTREP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160775,7 +160775,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4270": {
     "name": "SUSTAINABILITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160803,7 +160803,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4300": {
     "name": "TALENT MANGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160830,7 +160830,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4335": {
     "name": "TECH & INNOV MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160857,7 +160857,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4470": {
     "name": "LEADERSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -160968,7 +160968,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4660": {
     "name": "INTERNATIONAL MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161077,7 +161077,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4710": {
     "name": "FAMILY ENTRP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161105,7 +161105,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4790": {
     "name": "STRATEGIC HRM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161133,7 +161133,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161241,7 +161241,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4840": {
     "name": "STRATEGIC REWARDS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161269,7 +161269,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4860": {
     "name": "DESIGN & CHANGE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161317,7 +161317,7 @@ export const REAL_COURSES = {
   },
   "MGMT 4940": {
     "name": "STRATEGIC MANAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161471,7 +161471,7 @@ export const REAL_COURSES = {
   },
   "MGMT 5120": {
     "name": "ORG DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161520,7 +161520,7 @@ export const REAL_COURSES = {
   },
   "MGMT 5140": {
     "name": "ORG BEHAV & ANLY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161632,7 +161632,7 @@ export const REAL_COURSES = {
   },
   "MGMT 5190": {
     "name": "ADMIN STRATEGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161723,7 +161723,7 @@ export const REAL_COURSES = {
   },
   "MGMT 5210": {
     "name": "HR MGMT SEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161751,7 +161751,7 @@ export const REAL_COURSES = {
   },
   "MGMT 5260": {
     "name": "WORKFORCE PLAN & EMPL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161779,7 +161779,7 @@ export const REAL_COURSES = {
   },
   "MGMT 5300": {
     "name": "ENTREPRENEURSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161807,7 +161807,7 @@ export const REAL_COURSES = {
   },
   "MGMT 5510": {
     "name": "MGMT INNOVATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161835,7 +161835,7 @@ export const REAL_COURSES = {
   },
   "MGMT 5660": {
     "name": "INTERNATNL MANGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161863,7 +161863,7 @@ export const REAL_COURSES = {
   },
   "MGMT 5710": {
     "name": "SEM BUS ETHICS SOC RES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161933,7 +161933,7 @@ export const REAL_COURSES = {
   },
   "MGMT 5760": {
     "name": "STRATEGIC MANAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161961,7 +161961,7 @@ export const REAL_COURSES = {
   },
   "MGMT 5870": {
     "name": "LDRSHP RSRCH DEV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -161989,7 +161989,7 @@ export const REAL_COURSES = {
   },
   "MGMT 5890": {
     "name": "COMPNSTN&MOTVTN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162017,7 +162017,7 @@ export const REAL_COURSES = {
   },
   "MGMT 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162045,7 +162045,7 @@ export const REAL_COURSES = {
   },
   "MGMT 6100": {
     "name": "SEM IN ORG BEH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162073,7 +162073,7 @@ export const REAL_COURSES = {
   },
   "MGMT 6820": {
     "name": "SEM IN ORG TH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162101,7 +162101,7 @@ export const REAL_COURSES = {
   },
   "MGMT 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162234,7 +162234,7 @@ export const REAL_COURSES = {
   },
   "MILS 1141": {
     "name": "FOUNDATIONS/LDRSHP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162262,7 +162262,7 @@ export const REAL_COURSES = {
   },
   "MILS 1142": {
     "name": "INTRO TO LDRSHP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162290,7 +162290,7 @@ export const REAL_COURSES = {
   },
   "MILS 1180": {
     "name": "LDRSHP LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162402,7 +162402,7 @@ export const REAL_COURSES = {
   },
   "MILS 2251": {
     "name": "INDIV/TEAM DEVOLMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162430,7 +162430,7 @@ export const REAL_COURSES = {
   },
   "MILS 2291": {
     "name": "CONFERENCE COURSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162458,7 +162458,7 @@ export const REAL_COURSES = {
   },
   "MILS 2900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162507,7 +162507,7 @@ export const REAL_COURSES = {
   },
   "MILS 3341": {
     "name": "LEADERSHIP I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162535,7 +162535,7 @@ export const REAL_COURSES = {
   },
   "MILS 4341": {
     "name": "ADV LEADERSHIP I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162563,7 +162563,7 @@ export const REAL_COURSES = {
   },
   "MILS 4391": {
     "name": "CONFERENCE COURSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162591,7 +162591,7 @@ export const REAL_COURSES = {
   },
   "MILS 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162680,7 +162680,7 @@ export const REAL_COURSES = {
   },
   "MKTG 2650": {
     "name": "CULTURE & CONSUMPTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162708,7 +162708,7 @@ export const REAL_COURSES = {
   },
   "MKTG 3010": {
     "name": "SELLING COMMUNICATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -162840,7 +162840,7 @@ export const REAL_COURSES = {
   },
   "MKTG 3650": {
     "name": "MARKETING FOUNDATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163013,7 +163013,7 @@ export const REAL_COURSES = {
   },
   "MKTG 3651": {
     "name": "NON-MAJOR MKTG INTRO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163124,7 +163124,7 @@ export const REAL_COURSES = {
   },
   "MKTG 3660": {
     "name": "ADVERTISING MGT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163172,7 +163172,7 @@ export const REAL_COURSES = {
   },
   "MKTG 3700": {
     "name": "MARKETING METRICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163220,7 +163220,7 @@ export const REAL_COURSES = {
   },
   "MKTG 3710": {
     "name": "MKTG RES AND ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163310,7 +163310,7 @@ export const REAL_COURSES = {
   },
   "MKTG 3720": {
     "name": "DIGITAL MARKETING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163401,7 +163401,7 @@ export const REAL_COURSES = {
   },
   "MKTG 3881": {
     "name": "PERSONAL DEVELOPMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163450,7 +163450,7 @@ export const REAL_COURSES = {
   },
   "MKTG 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163478,7 +163478,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4120": {
     "name": "CONSUMER BEHAVIOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163547,7 +163547,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4280": {
     "name": "GLOBAL MARKETING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163637,7 +163637,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4330": {
     "name": "PROD PLNG BRND MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163707,7 +163707,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4470": {
     "name": "BUSINESS MARKETING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163735,7 +163735,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4520": {
     "name": "MARKETING CHANNELS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163762,7 +163762,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4570": {
     "name": "SALES ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163790,7 +163790,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4600": {
     "name": "RETAILING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163838,7 +163838,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4620": {
     "name": "E-MKTG TOOLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163866,7 +163866,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4670": {
     "name": "ADVANCED SALES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163894,7 +163894,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4770": {
     "name": "SALES MANAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163922,7 +163922,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4800": {
     "name": "INTERNSHIP IN M OR L",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163950,7 +163950,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4805": {
     "name": "SALES INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -163978,7 +163978,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4890": {
     "name": "MARKETING PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164027,7 +164027,7 @@ export const REAL_COURSES = {
   },
   "MKTG 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164076,7 +164076,7 @@ export const REAL_COURSES = {
   },
   "MKTG 5150": {
     "name": "MKTG MANAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164188,7 +164188,7 @@ export const REAL_COURSES = {
   },
   "MKTG 5200": {
     "name": "CONSUMER BEHAVIOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164258,7 +164258,7 @@ export const REAL_COURSES = {
   },
   "MKTG 5240": {
     "name": "MKTG METRICS FOR MGRS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164286,7 +164286,7 @@ export const REAL_COURSES = {
   },
   "MKTG 5250": {
     "name": "ADV MKTG ANALYTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164314,7 +164314,7 @@ export const REAL_COURSES = {
   },
   "MKTG 5400": {
     "name": "PRODUCT AND BRAND MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164342,7 +164342,7 @@ export const REAL_COURSES = {
   },
   "MKTG 5550": {
     "name": "GLOBAL MARKETING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164370,7 +164370,7 @@ export const REAL_COURSES = {
   },
   "MKTG 5620": {
     "name": "DIGITAL MARKETING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164398,7 +164398,7 @@ export const REAL_COURSES = {
   },
   "MKTG 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164426,7 +164426,7 @@ export const REAL_COURSES = {
   },
   "MKTG 6001": {
     "name": "GREEN WORKSHOP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164454,7 +164454,7 @@ export const REAL_COURSES = {
   },
   "MKTG 6010": {
     "name": "MARKETING THOUGHT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164482,7 +164482,7 @@ export const REAL_COURSES = {
   },
   "MKTG 6050": {
     "name": "SYS THEO & EXPERIMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164510,7 +164510,7 @@ export const REAL_COURSES = {
   },
   "MKTG 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164559,7 +164559,7 @@ export const REAL_COURSES = {
   },
   "MKTG 6940": {
     "name": "INDIVIDUAL RES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164587,7 +164587,7 @@ export const REAL_COURSES = {
   },
   "MKTG 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164720,7 +164720,7 @@ export const REAL_COURSES = {
   },
   "MRTS 1330": {
     "name": "MRTS FOUNDATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164769,7 +164769,7 @@ export const REAL_COURSES = {
   },
   "MRTS 2010": {
     "name": "INTRO TO MRTS WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -164879,7 +164879,7 @@ export const REAL_COURSES = {
   },
   "MRTS 2210": {
     "name": "MRTS PRODUCTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165075,7 +165075,7 @@ export const REAL_COURSES = {
   },
   "MRTS 2300": {
     "name": "DIGITAL ASSET CREATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165124,7 +165124,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3210": {
     "name": "AUDIO PRODUCTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165215,7 +165215,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3220": {
     "name": "STUDIO PRODUCTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165390,7 +165390,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3230": {
     "name": "FILM STYLE PROD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165481,7 +165481,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3250": {
     "name": "INTRO TO GAME DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165509,7 +165509,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3300": {
     "name": "RADIO TV ANNCING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165537,7 +165537,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3330": {
     "name": "SPORTS BROADCASTING I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165565,7 +165565,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3365": {
     "name": "MEDIA ETHICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165612,7 +165612,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3400": {
     "name": "INTERM SCREENWRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165681,7 +165681,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3470": {
     "name": "INTL FILM HIST TO 1945",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165709,7 +165709,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3482": {
     "name": "RADIO PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165758,7 +165758,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3500": {
     "name": "RPTG FOR DIGITAL MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165807,7 +165807,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3525": {
     "name": "CONTENT DEV DIGI MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165877,7 +165877,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3540": {
     "name": "MOTION DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165926,7 +165926,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3560": {
     "name": "INTV & PERFORMANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -165954,7 +165954,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3610": {
     "name": "FILM AND TV ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166003,7 +166003,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3615": {
     "name": "UNDRSTNDG MEDIA IND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166031,7 +166031,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3620": {
     "name": "DIGITAL MEDIA / SOCIETY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166059,7 +166059,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3630": {
     "name": "GAME STUDIES PCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166087,7 +166087,7 @@ export const REAL_COURSES = {
   },
   "MRTS 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166115,7 +166115,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4140": {
     "name": "ADV FILM PROD I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166143,7 +166143,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4150": {
     "name": "CINEMATOGRAPHY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166192,7 +166192,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4210": {
     "name": "ADV AUDIO PROD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166220,7 +166220,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4320": {
     "name": "MEDIA LAW & REG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166248,7 +166248,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4360": {
     "name": "GLOBAL MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166276,7 +166276,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4411": {
     "name": "VIDEO PROD TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166346,7 +166346,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4415": {
     "name": "FILM/TV STUD TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166374,7 +166374,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4430": {
     "name": "MEDIA MANAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166401,7 +166401,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4435": {
     "name": "MEDIA MKTG/BRNDG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166429,7 +166429,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4450": {
     "name": "MEDIA IND STUD TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166457,7 +166457,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4465": {
     "name": "TV WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166485,7 +166485,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4480": {
     "name": "MRTS INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166556,7 +166556,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4500": {
     "name": "ADV SCREENWRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166584,7 +166584,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4550": {
     "name": "CINEMA VERITE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166612,7 +166612,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4660": {
     "name": "GENDER AND GAMING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166640,7 +166640,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4740": {
     "name": "EDITING I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166689,7 +166689,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4755": {
     "name": "VIRTUAL STUDIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166717,7 +166717,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4810": {
     "name": "DIRECT NARR MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166745,7 +166745,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4820": {
     "name": "PROD NARR MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166773,7 +166773,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4850": {
     "name": "TV NEWS PRODUCING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166822,7 +166822,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166850,7 +166850,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4912": {
     "name": "SPEC PROB FILM PROD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166878,7 +166878,7 @@ export const REAL_COURSES = {
   },
   "MRTS 4951": {
     "name": "HONORS COLLEGE THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166906,7 +166906,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5100": {
     "name": "INTRO GRAD MEDIA ARTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166934,7 +166934,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5180": {
     "name": "MRTS INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -166983,7 +166983,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5260": {
     "name": "GENDER AND GAMING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167011,7 +167011,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5340": {
     "name": "HIST OF DOC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167039,7 +167039,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5350": {
     "name": "TV NEWS PRODUCING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167067,7 +167067,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5400": {
     "name": "MEDIA STUDIES TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167116,7 +167116,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5460": {
     "name": "GLOBAL MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167144,7 +167144,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5480": {
     "name": "MRTS PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167193,7 +167193,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5500": {
     "name": "ADV SCREENWRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167221,7 +167221,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5650": {
     "name": "GRAD AUDIO PRODUCTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167249,7 +167249,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5702": {
     "name": "FILM PROD TOPICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167298,7 +167298,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5750": {
     "name": "CINEMA/VIDEO VERITE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167326,7 +167326,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5790": {
     "name": "ADV DOC WORKSHOP I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167354,7 +167354,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5804": {
     "name": "MFA COLLOQUIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167382,7 +167382,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167431,7 +167431,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5912": {
     "name": "SPEC PROB FILM PROD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167543,7 +167543,7 @@ export const REAL_COURSES = {
   },
   "MRTS 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167739,7 +167739,7 @@ export const REAL_COURSES = {
   },
   "MSCI 6710": {
     "name": "ECONOMETRICS METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167767,7 +167767,7 @@ export const REAL_COURSES = {
   },
   "MSCI 6740": {
     "name": "THEORY & APPS OF MODEL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167795,7 +167795,7 @@ export const REAL_COURSES = {
   },
   "MSCI 6750": {
     "name": "MGT SCIENCE SEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167823,7 +167823,7 @@ export const REAL_COURSES = {
   },
   "MSCI 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -167976,7 +167976,7 @@ export const REAL_COURSES = {
   },
   "MSCI 6940": {
     "name": "INDIVIDUAL RES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168004,7 +168004,7 @@ export const REAL_COURSES = {
   },
   "MSCI 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168095,7 +168095,7 @@ export const REAL_COURSES = {
   },
   "MTSE 1100": {
     "name": "DISCOVER MSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168123,7 +168123,7 @@ export const REAL_COURSES = {
   },
   "MTSE 2000": {
     "name": "STUFF MATTERS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168151,7 +168151,7 @@ export const REAL_COURSES = {
   },
   "MTSE 2002": {
     "name": "STUFF MATTERS LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168179,7 +168179,7 @@ export const REAL_COURSES = {
   },
   "MTSE 3000": {
     "name": "FUNDAMENTALS OF MSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168249,7 +168249,7 @@ export const REAL_COURSES = {
   },
   "MTSE 3003": {
     "name": "FUND MAT SCI ENG LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168298,7 +168298,7 @@ export const REAL_COURSES = {
   },
   "MTSE 3010": {
     "name": "BONDING AND STRUCTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168326,7 +168326,7 @@ export const REAL_COURSES = {
   },
   "MTSE 3020": {
     "name": "MICROSTRUCTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168354,7 +168354,7 @@ export const REAL_COURSES = {
   },
   "MTSE 3030": {
     "name": "THERMODYNAMICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168382,7 +168382,7 @@ export const REAL_COURSES = {
   },
   "MTSE 3040": {
     "name": "TRANSPORT PHENOMENA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168410,7 +168410,7 @@ export const REAL_COURSES = {
   },
   "MTSE 3090": {
     "name": "MSE LAB I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168438,7 +168438,7 @@ export const REAL_COURSES = {
   },
   "MTSE 4010": {
     "name": "PHYSICAL METALLURGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168466,7 +168466,7 @@ export const REAL_COURSES = {
   },
   "MTSE 4030": {
     "name": "CERAMICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168494,7 +168494,7 @@ export const REAL_COURSES = {
   },
   "MTSE 4060": {
     "name": "MATERIALS SELECTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168522,7 +168522,7 @@ export const REAL_COURSES = {
   },
   "MTSE 4090": {
     "name": "MSE PROJECT I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168550,7 +168550,7 @@ export const REAL_COURSES = {
   },
   "MTSE 4900": {
     "name": "SPECIAL TOPICS MSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168599,7 +168599,7 @@ export const REAL_COURSES = {
   },
   "MTSE 4910": {
     "name": "MAT SCI RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168690,7 +168690,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5000": {
     "name": "THERMODYNAMIC MAT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168739,7 +168739,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5010": {
     "name": "BOND, STRUC & CRYST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168788,7 +168788,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5100": {
     "name": "INTRO TO MATER SCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168858,7 +168858,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5200": {
     "name": "ADV METALLUR SCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168907,7 +168907,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5300": {
     "name": "CERAMICS & CR PROCESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168956,7 +168956,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5560": {
     "name": "COMPOUND SEMICONDUCTOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -168984,7 +168984,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5600": {
     "name": "MATLS CHARACTER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -169012,7 +169012,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5640": {
     "name": "ADDITIVE MANUFACTURING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -169040,7 +169040,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5700": {
     "name": "SEM MATSCI & ENGIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -169068,7 +169068,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5800": {
     "name": "STUDIES IN MAT SCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -169265,7 +169265,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5820": {
     "name": "INTERNSHIP MAT SCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -169314,7 +169314,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -169573,7 +169573,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5920": {
     "name": "PROB LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -169643,7 +169643,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5930": {
     "name": "PROB LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -169755,7 +169755,7 @@ export const REAL_COURSES = {
   },
   "MTSE 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -170014,7 +170014,7 @@ export const REAL_COURSES = {
   },
   "MTSE 6600": {
     "name": "TEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -170042,7 +170042,7 @@ export const REAL_COURSES = {
   },
   "MTSE 6605": {
     "name": "TEM LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -170070,7 +170070,7 @@ export const REAL_COURSES = {
   },
   "MTSE 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -170140,7 +170140,7 @@ export const REAL_COURSES = {
   },
   "MTSE 6940": {
     "name": "INDV RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -171284,7 +171284,7 @@ export const REAL_COURSES = {
   },
   "MTSE 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -171691,7 +171691,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1501": {
     "name": "PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -172139,7 +172139,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1502": {
     "name": "ORGAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -172251,7 +172251,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1503": {
     "name": "VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -172910,7 +172910,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1504": {
     "name": "VIOLIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -173106,7 +173106,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1505": {
     "name": "VIOLA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -173197,7 +173197,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1506": {
     "name": "CELLO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -173288,7 +173288,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1507": {
     "name": "DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -173421,7 +173421,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1508": {
     "name": "FLUTE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -173638,7 +173638,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1509": {
     "name": "OBOE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -173708,7 +173708,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1511": {
     "name": "CLARINET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -173862,7 +173862,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1512": {
     "name": "SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -174226,7 +174226,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1513": {
     "name": "BASSOON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -174317,7 +174317,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1514": {
     "name": "FRENCH HORN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -174471,7 +174471,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1516": {
     "name": "TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -174814,7 +174814,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1517": {
     "name": "TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -175052,7 +175052,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1518": {
     "name": "EUPHONIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -175164,7 +175164,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1519": {
     "name": "TUBA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -175276,7 +175276,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1521": {
     "name": "PERCUSSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -175703,7 +175703,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1522": {
     "name": "HARP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -175773,7 +175773,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1526": {
     "name": "JAZZ GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -175927,7 +175927,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1527": {
     "name": "GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -176039,7 +176039,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1528": {
     "name": "HARPSICHORD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -176109,7 +176109,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1532": {
     "name": "JAZZ PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -176265,7 +176265,7 @@ export const REAL_COURSES = {
   },
   "MUAC 1540": {
     "name": "LESSONS ELECTRONICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -176461,7 +176461,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3501": {
     "name": "PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -176909,7 +176909,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3502": {
     "name": "ORGAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -177021,7 +177021,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3503": {
     "name": "VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -177532,7 +177532,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3504": {
     "name": "VIOLIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -177728,7 +177728,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3505": {
     "name": "VIOLA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -177840,7 +177840,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3506": {
     "name": "CELLO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -177952,7 +177952,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3507": {
     "name": "DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -178085,7 +178085,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3508": {
     "name": "FLUTE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -178302,7 +178302,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3509": {
     "name": "OBOE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -178393,7 +178393,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3511": {
     "name": "CLARINET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -178568,7 +178568,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3512": {
     "name": "SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -178743,7 +178743,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3513": {
     "name": "BASSOON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -178834,7 +178834,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3514": {
     "name": "FRENCH HORN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -178988,7 +178988,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3516": {
     "name": "TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -179205,7 +179205,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3517": {
     "name": "TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -179380,7 +179380,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3518": {
     "name": "EUPHONIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -179492,7 +179492,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3519": {
     "name": "TUBA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -179604,7 +179604,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3521": {
     "name": "PERCUSSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -179989,7 +179989,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3522": {
     "name": "HARP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -180059,7 +180059,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3526": {
     "name": "JAZZ GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -180213,7 +180213,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3527": {
     "name": "GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -180325,7 +180325,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3528": {
     "name": "HARPSICHORD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -180395,7 +180395,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3531": {
     "name": "JAZZ PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -180528,7 +180528,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3532": {
     "name": "JAZZ SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -180640,7 +180640,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3533": {
     "name": "JAZZ VOICE APPLIED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -180752,7 +180752,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3536": {
     "name": "JAZZ TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -180864,7 +180864,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3537": {
     "name": "JAZZ TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -180934,7 +180934,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3538": {
     "name": "JAZZ BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -180983,7 +180983,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3539": {
     "name": "JAZZ COMP ARR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -181011,7 +181011,7 @@ export const REAL_COURSES = {
   },
   "MUAC 3540": {
     "name": "MUAC ELECTRONICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -181186,7 +181186,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5501": {
     "name": "PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -181634,7 +181634,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5502": {
     "name": "ORGAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -181746,7 +181746,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5503": {
     "name": "VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -182257,7 +182257,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5504": {
     "name": "VIOLIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -182453,7 +182453,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5505": {
     "name": "VIOLA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -182544,7 +182544,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5506": {
     "name": "CELLO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -182635,7 +182635,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5507": {
     "name": "DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -182726,7 +182726,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5508": {
     "name": "FLUTE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -182838,7 +182838,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5509": {
     "name": "OBOE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -182908,7 +182908,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5511": {
     "name": "CLARINET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -183062,7 +183062,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5512": {
     "name": "SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -183153,7 +183153,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5513": {
     "name": "BASSOON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -183244,7 +183244,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5514": {
     "name": "FRENCH HORN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -183398,7 +183398,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5516": {
     "name": "TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -183615,7 +183615,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5517": {
     "name": "TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -183727,7 +183727,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5518": {
     "name": "EUPHONIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -183797,7 +183797,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5519": {
     "name": "TUBA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -183909,7 +183909,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5521": {
     "name": "PERCUSSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -184357,7 +184357,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5522": {
     "name": "HARP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -184406,7 +184406,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5527": {
     "name": "GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -184476,7 +184476,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5528": {
     "name": "HARPSICHORD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -184546,7 +184546,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5532": {
     "name": "EARLY INSTRUMENTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -184763,7 +184763,7 @@ export const REAL_COURSES = {
   },
   "MUAC 5534": {
     "name": "COLLAB PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -184812,7 +184812,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6501": {
     "name": "PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -185260,7 +185260,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6502": {
     "name": "ORGAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -185372,7 +185372,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6503": {
     "name": "VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -185883,7 +185883,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6504": {
     "name": "VIOLIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -186058,7 +186058,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6505": {
     "name": "VIOLA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -186149,7 +186149,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6506": {
     "name": "CELLO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -186240,7 +186240,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6507": {
     "name": "DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -186331,7 +186331,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6508": {
     "name": "FLUTE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -186443,7 +186443,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6509": {
     "name": "OBOE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -186513,7 +186513,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6511": {
     "name": "CLARINET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -186667,7 +186667,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6512": {
     "name": "SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -186758,7 +186758,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6513": {
     "name": "BASSOON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -186849,7 +186849,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6514": {
     "name": "FRENCH HORN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -186982,7 +186982,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6516": {
     "name": "TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -187178,7 +187178,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6517": {
     "name": "TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -187290,7 +187290,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6518": {
     "name": "EUPHONIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -187360,7 +187360,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6519": {
     "name": "TUBA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -187451,7 +187451,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6521": {
     "name": "PERCUSSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -187899,7 +187899,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6522": {
     "name": "HARP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -187969,7 +187969,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6527": {
     "name": "GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -188039,7 +188039,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6528": {
     "name": "HARPSICHORD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -188109,7 +188109,7 @@ export const REAL_COURSES = {
   },
   "MUAC 6534": {
     "name": "COLLAB PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -188158,7 +188158,7 @@ export const REAL_COURSES = {
   },
   "MUAE 2100": {
     "name": "SOUND ENGINEERING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -188207,7 +188207,7 @@ export const REAL_COURSES = {
   },
   "MUAE 3100": {
     "name": "FUND OF DIGITAL AUDIO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -188298,7 +188298,7 @@ export const REAL_COURSES = {
   },
   "MUAE 3200": {
     "name": "DIGI AUDIO WORKST TECH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -188326,7 +188326,7 @@ export const REAL_COURSES = {
   },
   "MUAE 3300": {
     "name": "TECH MIX & MASTERING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -188354,7 +188354,7 @@ export const REAL_COURSES = {
   },
   "MUAE 4500": {
     "name": "COMM MUSIC CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -188382,7 +188382,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1001": {
     "name": "PIANO NON MUS MAJ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -188473,7 +188473,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1002": {
     "name": "PIANO NON MUS MAJ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -188522,7 +188522,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1011": {
     "name": "KEYBD SKLS MU MAJ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -188844,7 +188844,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1012": {
     "name": "KEYBD SKLS MU MAJ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -188893,7 +188893,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1013": {
     "name": "KEYBD SKLS MU MAJ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189068,7 +189068,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1014": {
     "name": "KEYBD SKLS MU MAJ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189138,7 +189138,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1101": {
     "name": "INTRO WINDS PERCUSSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189166,7 +189166,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1102": {
     "name": "HIGH BRASS METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189215,7 +189215,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1107": {
     "name": "GUITAR CLASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189243,7 +189243,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1117": {
     "name": "PERCUSSION CLASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189334,7 +189334,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1121": {
     "name": "STRINGS CLASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189404,7 +189404,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1124": {
     "name": "VOICE NON MUS MAJ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189432,7 +189432,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1125": {
     "name": "FLUTE AND SAXOPHONE ME",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189481,7 +189481,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1202": {
     "name": "LOW BRASS METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189530,7 +189530,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1224": {
     "name": "VOICE MUSIC MAJ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189600,7 +189600,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1225": {
     "name": "CLARINET, OBOE, AND BA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189649,7 +189649,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1905": {
     "name": "ENGL & SPANISH DICTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189698,7 +189698,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1906": {
     "name": "FRENCH DICTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189726,7 +189726,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1907": {
     "name": "GERMAN DICTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189754,7 +189754,7 @@ export const REAL_COURSES = {
   },
   "MUAG 1909": {
     "name": "ITALIAN DICTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189782,7 +189782,7 @@ export const REAL_COURSES = {
   },
   "MUAG 3230": {
     "name": "KEYBOARD IMPROVISATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189810,7 +189810,7 @@ export const REAL_COURSES = {
   },
   "MUAG 3240": {
     "name": "PIANO ACCOMPNG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189838,7 +189838,7 @@ export const REAL_COURSES = {
   },
   "MUAG 3260": {
     "name": "PIANO LITERATURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189866,7 +189866,7 @@ export const REAL_COURSES = {
   },
   "MUAG 3800": {
     "name": "FNDMNTLS CONDCTNG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189957,7 +189957,7 @@ export const REAL_COURSES = {
   },
   "MUAG 3820": {
     "name": "CHORAL CONDUCTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -189985,7 +189985,7 @@ export const REAL_COURSES = {
   },
   "MUAG 3870": {
     "name": "INSTRUMNTL CONDUC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -190055,7 +190055,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4001": {
     "name": "STU TEACH STUDIO PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -190083,7 +190083,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4002": {
     "name": "STU TEACH GRP PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -190111,7 +190111,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4050": {
     "name": "SYMPH LIT WIND BAND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -190139,7 +190139,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4070": {
     "name": "OPERATIC LIT I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -190167,7 +190167,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4225": {
     "name": "ORATORIO REP AND PRAC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -190195,7 +190195,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4250": {
     "name": "TOPICS VOCAL LIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -190223,7 +190223,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4300": {
     "name": "SCI & PED SINGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -190251,7 +190251,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4310": {
     "name": "SCI & PED SINGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -190279,7 +190279,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4350": {
     "name": "REPAIR MUS INSTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -190328,7 +190328,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4360": {
     "name": "INSTRU PEDA REPER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -190356,7 +190356,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4420": {
     "name": "HARPSICHORD LIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -190384,7 +190384,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4700": {
     "name": "SENIOR RECITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -190979,7 +190979,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4710": {
     "name": "INST SR RECITAL CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -191133,7 +191133,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4711": {
     "name": "KEYBD SR REC CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -191161,7 +191161,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4712": {
     "name": "VOICE SR REC CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -191189,7 +191189,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4740": {
     "name": "SEM CHURCH MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -191217,7 +191217,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -191644,7 +191644,7 @@ export const REAL_COURSES = {
   },
   "MUAG 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -191756,7 +191756,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5000": {
     "name": "CHORAL TECHNIQUES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -191784,7 +191784,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5001": {
     "name": "STU TEACH STUDIO PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -191854,7 +191854,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5002": {
     "name": "STU TEACH GRP PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -191882,7 +191882,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5070": {
     "name": "OPERA LIT 1",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -191910,7 +191910,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5200": {
     "name": "PIANO LITERATURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -191938,7 +191938,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5225": {
     "name": "ORATORIO REP PRACT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -191966,7 +191966,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5250": {
     "name": "COLLAB PIANO PED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -191994,7 +191994,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5260": {
     "name": "COLLAB PIANO TECH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -192022,7 +192022,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5300": {
     "name": "SCI & PED SINGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -192050,7 +192050,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5310": {
     "name": "TOPICS VOCAL LIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -192078,7 +192078,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5350": {
     "name": "REPAIR MUS INSTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -192127,7 +192127,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5360": {
     "name": "INSTRU PEDA REPER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -192155,7 +192155,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5550": {
     "name": "BASSO CONTINUO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -192183,7 +192183,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5560": {
     "name": "ADV PIANO PED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -192211,7 +192211,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5701": {
     "name": "MASTER'S RECITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -192974,7 +192974,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5702": {
     "name": "MASTER'S RECITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -193149,7 +193149,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5800": {
     "name": "ADV CHORAL CONDUC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -193177,7 +193177,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5805": {
     "name": "FNDMNTLS CONDUCTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -193205,7 +193205,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5811": {
     "name": "CHORAL LIT II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -193233,7 +193233,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5815": {
     "name": "SYMPHONIC LIT I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -193261,7 +193261,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5850": {
     "name": "ADV INSTRU CONDUC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -193373,7 +193373,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5860": {
     "name": "SYMPHONIC LIT - WINDS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -193401,7 +193401,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -193872,7 +193872,7 @@ export const REAL_COURSES = {
   },
   "MUAG 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -194089,7 +194089,7 @@ export const REAL_COURSES = {
   },
   "MUAG 6260": {
     "name": "PIANO LITERATURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -194117,7 +194117,7 @@ export const REAL_COURSES = {
   },
   "MUAG 6290": {
     "name": "VOCAL LITERATURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -194145,7 +194145,7 @@ export const REAL_COURSES = {
   },
   "MUAG 6360": {
     "name": "INSTRUMENTAL LIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -194677,7 +194677,7 @@ export const REAL_COURSES = {
   },
   "MUAG 6370": {
     "name": "INSTRUMENTAL LIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -195062,7 +195062,7 @@ export const REAL_COURSES = {
   },
   "MUAG 6850": {
     "name": "ADV SCORE RDG & I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -195090,7 +195090,7 @@ export const REAL_COURSES = {
   },
   "MUAG 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -195308,7 +195308,7 @@ export const REAL_COURSES = {
   },
   "MUAG 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -195441,7 +195441,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1501": {
     "name": "PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -195889,7 +195889,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1502": {
     "name": "ORGAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -196001,7 +196001,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1503": {
     "name": "VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -196512,7 +196512,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1504": {
     "name": "VIOLIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -196687,7 +196687,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1505": {
     "name": "VIOLA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -196799,7 +196799,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1506": {
     "name": "CELLO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -196890,7 +196890,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1507": {
     "name": "DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -197023,7 +197023,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1508": {
     "name": "FLUTE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -197240,7 +197240,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1509": {
     "name": "OBOE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -197331,7 +197331,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1511": {
     "name": "CLARINET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -197506,7 +197506,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1512": {
     "name": "SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -197681,7 +197681,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1513": {
     "name": "BASSOON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -197772,7 +197772,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1514": {
     "name": "FRENCH HORN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -197926,7 +197926,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1516": {
     "name": "TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -198143,7 +198143,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1517": {
     "name": "TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -198318,7 +198318,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1518": {
     "name": "EUPHONIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -198430,7 +198430,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1519": {
     "name": "TUBA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -198542,7 +198542,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1521": {
     "name": "PERCUSSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -198969,7 +198969,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1522": {
     "name": "HARP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -199039,7 +199039,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1527": {
     "name": "GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -199151,7 +199151,7 @@ export const REAL_COURSES = {
   },
   "MUAM 1528": {
     "name": "HARPSICHORD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -199221,7 +199221,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3501": {
     "name": "PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -199669,7 +199669,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3502": {
     "name": "ORGAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -199781,7 +199781,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3503": {
     "name": "VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -200292,7 +200292,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3504": {
     "name": "VIOLIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -200467,7 +200467,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3505": {
     "name": "VIOLA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -200579,7 +200579,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3506": {
     "name": "CELLO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -200670,7 +200670,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3507": {
     "name": "DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -200803,7 +200803,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3508": {
     "name": "FLUTE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -201020,7 +201020,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3509": {
     "name": "OBOE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -201111,7 +201111,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3511": {
     "name": "CLARINET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -201286,7 +201286,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3512": {
     "name": "SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -201461,7 +201461,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3513": {
     "name": "BASSOON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -201552,7 +201552,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3514": {
     "name": "FRENCH HORN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -201706,7 +201706,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3516": {
     "name": "TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -201923,7 +201923,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3517": {
     "name": "TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -202098,7 +202098,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3518": {
     "name": "EUPHONIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -202210,7 +202210,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3519": {
     "name": "TUBA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -202344,7 +202344,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3521": {
     "name": "PERCUSSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -202729,7 +202729,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3522": {
     "name": "HARP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -202799,7 +202799,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3527": {
     "name": "GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -202911,7 +202911,7 @@ export const REAL_COURSES = {
   },
   "MUAM 3528": {
     "name": "HARPSICHORD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -202981,7 +202981,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5501": {
     "name": "PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -203429,7 +203429,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5502": {
     "name": "ORGAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -203541,7 +203541,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5503": {
     "name": "VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -204052,7 +204052,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5504": {
     "name": "VIOLIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -204248,7 +204248,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5505": {
     "name": "VIOLA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -204381,7 +204381,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5506": {
     "name": "CELLO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -204472,7 +204472,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5507": {
     "name": "DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -204605,7 +204605,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5508": {
     "name": "FLUTE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -204780,7 +204780,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5509": {
     "name": "OBOE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -204871,7 +204871,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5511": {
     "name": "CLARINET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -205109,7 +205109,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5512": {
     "name": "SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -205221,7 +205221,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5513": {
     "name": "BASSOON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -205312,7 +205312,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5514": {
     "name": "FRENCH HORN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -205445,7 +205445,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5516": {
     "name": "TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -205683,7 +205683,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5517": {
     "name": "TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -205858,7 +205858,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5518": {
     "name": "EUPHONIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -205971,7 +205971,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5519": {
     "name": "TUBA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -206104,7 +206104,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5521": {
     "name": "PERCUSSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -206384,7 +206384,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5522": {
     "name": "HARP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -206475,7 +206475,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5527": {
     "name": "GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -206566,7 +206566,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5528": {
     "name": "HARPSICHORD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -206636,7 +206636,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5533": {
     "name": "CONDUCTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -206727,7 +206727,7 @@ export const REAL_COURSES = {
   },
   "MUAM 5534": {
     "name": "COLLAB PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -206818,7 +206818,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6501": {
     "name": "PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -207287,7 +207287,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6502": {
     "name": "ORGAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -207399,7 +207399,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6503": {
     "name": "VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -207910,7 +207910,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6504": {
     "name": "VIOLIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -208064,7 +208064,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6505": {
     "name": "VIOLA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -208176,7 +208176,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6506": {
     "name": "CELLO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -208267,7 +208267,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6507": {
     "name": "DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -208358,7 +208358,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6508": {
     "name": "FLUTE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -208470,7 +208470,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6509": {
     "name": "OBOE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -208540,7 +208540,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6511": {
     "name": "CLARINET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -208715,7 +208715,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6512": {
     "name": "SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -208806,7 +208806,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6513": {
     "name": "BASSOON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -208897,7 +208897,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6514": {
     "name": "FRENCH HORN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -209051,7 +209051,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6516": {
     "name": "TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -209247,7 +209247,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6517": {
     "name": "TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -209359,7 +209359,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6518": {
     "name": "EUPHONIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -209429,7 +209429,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6519": {
     "name": "TUBA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -209520,7 +209520,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6521": {
     "name": "PERCUSSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -209758,7 +209758,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6522": {
     "name": "HARP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -209828,7 +209828,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6527": {
     "name": "GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -209898,7 +209898,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6528": {
     "name": "HARPSICHORD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -209968,7 +209968,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6533": {
     "name": "CONDUCTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -210038,7 +210038,7 @@ export const REAL_COURSES = {
   },
   "MUAM 6534": {
     "name": "COLLAB PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -210151,7 +210151,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1501": {
     "name": "PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -210620,7 +210620,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1502": {
     "name": "ORGAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -210732,7 +210732,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1503": {
     "name": "VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -211328,7 +211328,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1504": {
     "name": "VIOLIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -211545,7 +211545,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1505": {
     "name": "VIOLA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -211636,7 +211636,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1506": {
     "name": "CELLO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -211748,7 +211748,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1507": {
     "name": "DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -211881,7 +211881,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1508": {
     "name": "FLUTE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -212098,7 +212098,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1509": {
     "name": "OBOE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -212189,7 +212189,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1511": {
     "name": "CLARINET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -212343,7 +212343,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1512": {
     "name": "SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -212581,7 +212581,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1513": {
     "name": "BASSOON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -212672,7 +212672,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1514": {
     "name": "FRENCH HORN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -212826,7 +212826,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1516": {
     "name": "TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -213085,7 +213085,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1517": {
     "name": "TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -213302,7 +213302,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1518": {
     "name": "EUPHONIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -213435,7 +213435,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1519": {
     "name": "TUBA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -213547,7 +213547,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1521": {
     "name": "PERCUSSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -213974,7 +213974,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1522": {
     "name": "HARP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -214065,7 +214065,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1524": {
     "name": "VOC COACHING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -214135,7 +214135,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1525": {
     "name": "BAROQUE HARP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -214163,7 +214163,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1526": {
     "name": "JAZZ GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -214233,7 +214233,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1527": {
     "name": "GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -214345,7 +214345,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1528": {
     "name": "HARPSICHORD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -214415,7 +214415,7 @@ export const REAL_COURSES = {
   },
   "MUAS 1531": {
     "name": "KEYBOARD CONTINUO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -214464,7 +214464,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3501": {
     "name": "PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -214933,7 +214933,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3502": {
     "name": "ORGAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -215045,7 +215045,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3503": {
     "name": "VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -215556,7 +215556,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3504": {
     "name": "VIOLIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -215773,7 +215773,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3505": {
     "name": "VIOLA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -215864,7 +215864,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3506": {
     "name": "CELLO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -215976,7 +215976,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3507": {
     "name": "DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -216130,7 +216130,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3508": {
     "name": "FLUTE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -216347,7 +216347,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3509": {
     "name": "OBOE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -216438,7 +216438,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3511": {
     "name": "CLARINET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -216592,7 +216592,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3512": {
     "name": "SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -216767,7 +216767,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3513": {
     "name": "BASSOON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -216858,7 +216858,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3514": {
     "name": "FRENCH HORN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -217012,7 +217012,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3516": {
     "name": "TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -217271,7 +217271,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3517": {
     "name": "TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -217488,7 +217488,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3518": {
     "name": "EUPHONIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -217621,7 +217621,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3519": {
     "name": "TUBA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -217733,7 +217733,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3521": {
     "name": "PERCUSSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -218118,7 +218118,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3522": {
     "name": "HARP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -218188,7 +218188,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3523": {
     "name": "FUNCT PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -218279,7 +218279,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3524": {
     "name": "VOC COACHING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -218391,7 +218391,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3527": {
     "name": "GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -218524,7 +218524,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3528": {
     "name": "HARPSICHORD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -218594,7 +218594,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3531": {
     "name": "KEYBOARD CONTINUO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -218643,7 +218643,7 @@ export const REAL_COURSES = {
   },
   "MUAS 3532": {
     "name": "EARLY INSTRUMENTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -218860,7 +218860,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5501": {
     "name": "PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -219329,7 +219329,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5502": {
     "name": "ORGAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -219441,7 +219441,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5503": {
     "name": "VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -219952,7 +219952,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5504": {
     "name": "VIOLIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -220148,7 +220148,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5505": {
     "name": "VIOLA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -220239,7 +220239,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5506": {
     "name": "CELLO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -220330,7 +220330,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5507": {
     "name": "DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -220442,7 +220442,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5508": {
     "name": "FLUTE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -220596,7 +220596,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5509": {
     "name": "OBOE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -220666,7 +220666,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5511": {
     "name": "CLARINET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -220799,7 +220799,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5512": {
     "name": "SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -220911,7 +220911,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5513": {
     "name": "BASSOON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -220981,7 +220981,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5514": {
     "name": "FRENCH HORN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -221114,7 +221114,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5516": {
     "name": "TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -221310,7 +221310,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5517": {
     "name": "TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -221485,7 +221485,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5518": {
     "name": "EUPHONIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -221555,7 +221555,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5519": {
     "name": "TUBA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -221667,7 +221667,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5521": {
     "name": "PERCUSSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -222073,7 +222073,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5522": {
     "name": "HARP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -222122,7 +222122,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5523": {
     "name": "FUNCT PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -222213,7 +222213,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5524": {
     "name": "VOCAL COACHING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -222410,7 +222410,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5527": {
     "name": "GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -222501,7 +222501,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5528": {
     "name": "HARPSICHORD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -222571,7 +222571,7 @@ export const REAL_COURSES = {
   },
   "MUAS 5531": {
     "name": "KEYBOARD CONTINUO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -222620,7 +222620,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6501": {
     "name": "PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -223068,7 +223068,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6502": {
     "name": "ORGAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -223180,7 +223180,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6503": {
     "name": "VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -223691,7 +223691,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6504": {
     "name": "VIOLIN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -223887,7 +223887,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6505": {
     "name": "VIOLA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -223978,7 +223978,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6506": {
     "name": "CELLO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -224069,7 +224069,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6507": {
     "name": "DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -224160,7 +224160,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6508": {
     "name": "FLUTE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -224314,7 +224314,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6509": {
     "name": "OBOE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -224384,7 +224384,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6511": {
     "name": "CLARINET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -224517,7 +224517,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6512": {
     "name": "SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -224608,7 +224608,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6513": {
     "name": "BASSOON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -224699,7 +224699,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6514": {
     "name": "FRENCH HORN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -224853,7 +224853,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6516": {
     "name": "TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -225049,7 +225049,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6517": {
     "name": "TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -225204,7 +225204,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6518": {
     "name": "EUPHONIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -225274,7 +225274,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6519": {
     "name": "TUBA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -225365,7 +225365,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6521": {
     "name": "PERCUSSION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -225771,7 +225771,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6522": {
     "name": "HARP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -225820,7 +225820,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6524": {
     "name": "VOCAL COACHING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -225995,7 +225995,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6527": {
     "name": "GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -226065,7 +226065,7 @@ export const REAL_COURSES = {
   },
   "MUAS 6528": {
     "name": "HARPSICHORD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -226135,7 +226135,7 @@ export const REAL_COURSES = {
   },
   "MUCE 4000": {
     "name": "MUCE BUSINESS AND ENTR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -226163,7 +226163,7 @@ export const REAL_COURSES = {
   },
   "MUCE 4020": {
     "name": "MUCE MUSIC LEADERSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -226191,7 +226191,7 @@ export const REAL_COURSES = {
   },
   "MUCE 4030": {
     "name": "MUCE PRACTICUM / INTERNS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -226219,7 +226219,7 @@ export const REAL_COURSES = {
   },
   "MUCE 5000": {
     "name": "MUCE BUSINESS AND ENTR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -226248,7 +226248,7 @@ export const REAL_COURSES = {
   },
   "MUCE 5020": {
     "name": "MUCE MUSIC LEADERSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -226276,7 +226276,7 @@ export const REAL_COURSES = {
   },
   "MUCE 5030": {
     "name": "MUCE PRACTICUM/INTERSH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -226304,7 +226304,7 @@ export const REAL_COURSES = {
   },
   "MUCM 3510": {
     "name": "STRING CHMBR MUSI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -226668,7 +226668,7 @@ export const REAL_COURSES = {
   },
   "MUCM 3520": {
     "name": "WDWND CHMBR MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -227032,7 +227032,7 @@ export const REAL_COURSES = {
   },
   "MUCM 3530": {
     "name": "BRASS CHMBR MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -227461,7 +227461,7 @@ export const REAL_COURSES = {
   },
   "MUCM 3550": {
     "name": "JAZZ CHAMBR MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -227825,7 +227825,7 @@ export const REAL_COURSES = {
   },
   "MUCM 3560": {
     "name": "MIXED CHAMBER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -227937,7 +227937,7 @@ export const REAL_COURSES = {
   },
   "MUCM 3617": {
     "name": "PERCUSSION ENSEMB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -228238,7 +228238,7 @@ export const REAL_COURSES = {
   },
   "MUCM 3621": {
     "name": "GUITAR ENSEMBLE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -228266,7 +228266,7 @@ export const REAL_COURSES = {
   },
   "MUCM 3630": {
     "name": "HARP ENSEMBLE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -228294,7 +228294,7 @@ export const REAL_COURSES = {
   },
   "MUCM 5510": {
     "name": "STRING CHMBR MUSI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -228658,7 +228658,7 @@ export const REAL_COURSES = {
   },
   "MUCM 5510Z": {
     "name": "STRING CHMBR MUSI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -228980,7 +228980,7 @@ export const REAL_COURSES = {
   },
   "MUCM 5520": {
     "name": "WDWND CHMBR MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -229324,7 +229324,7 @@ export const REAL_COURSES = {
   },
   "MUCM 5520Z": {
     "name": "WDWND CHMBR MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -229604,7 +229604,7 @@ export const REAL_COURSES = {
   },
   "MUCM 5530": {
     "name": "BRASS CHMBR MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -230033,7 +230033,7 @@ export const REAL_COURSES = {
   },
   "MUCM 5530Z": {
     "name": "BRASS CHMBR MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -230397,7 +230397,7 @@ export const REAL_COURSES = {
   },
   "MUCM 5550": {
     "name": "JAZZ CHAMBR MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -230761,7 +230761,7 @@ export const REAL_COURSES = {
   },
   "MUCM 5550Z": {
     "name": "JAZZ CHAMBR MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -230789,7 +230789,7 @@ export const REAL_COURSES = {
   },
   "MUCM 5560": {
     "name": "MIXED CHAMBER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -230901,7 +230901,7 @@ export const REAL_COURSES = {
   },
   "MUCM 5560Z": {
     "name": "MIXED CHAMBER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -231013,7 +231013,7 @@ export const REAL_COURSES = {
   },
   "MUCO 1000": {
     "name": "CREATIVE PRACT MUS IND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -231041,7 +231041,7 @@ export const REAL_COURSES = {
   },
   "MUCO 2300": {
     "name": "COM MUS WRITING PRODUC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -231069,7 +231069,7 @@ export const REAL_COURSES = {
   },
   "MUCP 1180": {
     "name": "CONT. MAT. AND TECH. I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -231118,7 +231118,7 @@ export const REAL_COURSES = {
   },
   "MUCP 2080": {
     "name": "SECONDARY COMP I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -231377,7 +231377,7 @@ export const REAL_COURSES = {
   },
   "MUCP 2180": {
     "name": "INTERMEDIATE COMP I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -231615,7 +231615,7 @@ export const REAL_COURSES = {
   },
   "MUCP 2190": {
     "name": "INTERMEDIATE COMP II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -231811,7 +231811,7 @@ export const REAL_COURSES = {
   },
   "MUCP 2200": {
     "name": "COMPOSITION SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -231839,7 +231839,7 @@ export const REAL_COURSES = {
   },
   "MUCP 3180": {
     "name": "ADVANCED COMP I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -232077,7 +232077,7 @@ export const REAL_COURSES = {
   },
   "MUCP 3190": {
     "name": "ADVANCED COMP II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -232294,7 +232294,7 @@ export const REAL_COURSES = {
   },
   "MUCP 3320": {
     "name": "INSTRUMENTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -232322,7 +232322,7 @@ export const REAL_COURSES = {
   },
   "MUCP 4080": {
     "name": "SECONDARY COMP II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -232581,7 +232581,7 @@ export const REAL_COURSES = {
   },
   "MUCP 4180": {
     "name": "ADVANCED COMP III",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -232798,7 +232798,7 @@ export const REAL_COURSES = {
   },
   "MUCP 4195": {
     "name": "SR COMP CAPSTONE PROJ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -232931,7 +232931,7 @@ export const REAL_COURSES = {
   },
   "MUCP 4550": {
     "name": "SONICVISUAL AESTHETICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -232959,7 +232959,7 @@ export const REAL_COURSES = {
   },
   "MUCP 4685": {
     "name": "TOPICS IN COMPOSITION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -232987,7 +232987,7 @@ export const REAL_COURSES = {
   },
   "MUCP 4690": {
     "name": "COMPUTER MUSIC MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -233015,7 +233015,7 @@ export const REAL_COURSES = {
   },
   "MUCP 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -233169,7 +233169,7 @@ export const REAL_COURSES = {
   },
   "MUCP 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -233281,7 +233281,7 @@ export const REAL_COURSES = {
   },
   "MUCP 5080": {
     "name": "COMPOSITION SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -233435,7 +233435,7 @@ export const REAL_COURSES = {
   },
   "MUCP 5180": {
     "name": "SECONDARY COMP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -233694,7 +233694,7 @@ export const REAL_COURSES = {
   },
   "MUCP 5185": {
     "name": "CONCENTRATION COMP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -233911,7 +233911,7 @@ export const REAL_COURSES = {
   },
   "MUCP 5190": {
     "name": "MASTER'S COMPOSITION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -234128,7 +234128,7 @@ export const REAL_COURSES = {
   },
   "MUCP 5550": {
     "name": "SONIC-VISUAL AESTHETIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -234156,7 +234156,7 @@ export const REAL_COURSES = {
   },
   "MUCP 5685": {
     "name": "TOPICS IN COMPOSITION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -234184,7 +234184,7 @@ export const REAL_COURSES = {
   },
   "MUCP 5690": {
     "name": "TOPICS COMP MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -234212,7 +234212,7 @@ export const REAL_COURSES = {
   },
   "MUCP 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -234408,7 +234408,7 @@ export const REAL_COURSES = {
   },
   "MUCP 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -234499,7 +234499,7 @@ export const REAL_COURSES = {
   },
   "MUCP 6190": {
     "name": "DOCTORAL COMPOSITION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -234737,7 +234737,7 @@ export const REAL_COURSES = {
   },
   "MUCP 6200": {
     "name": "ADV RES COMPUTER MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -234954,7 +234954,7 @@ export const REAL_COURSES = {
   },
   "MUCP 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235087,7 +235087,7 @@ export const REAL_COURSES = {
   },
   "MUCP 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235220,7 +235220,7 @@ export const REAL_COURSES = {
   },
   "MUCS 3100Z": {
     "name": "COLLO CRITICAL STUDIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235248,7 +235248,7 @@ export const REAL_COURSES = {
   },
   "MUCS 4000": {
     "name": "SENIOR CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235339,7 +235339,7 @@ export const REAL_COURSES = {
   },
   "MUED 2310": {
     "name": "INTRO TO MUSIC ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235409,7 +235409,7 @@ export const REAL_COURSES = {
   },
   "MUED 3100": {
     "name": "MUSIC ED IN CHILDHOOD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235458,7 +235458,7 @@ export const REAL_COURSES = {
   },
   "MUED 3200": {
     "name": "MUSIC ED ADOLESCENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235507,7 +235507,7 @@ export const REAL_COURSES = {
   },
   "MUED 4103": {
     "name": "ADV ELEM GEN MUS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235535,7 +235535,7 @@ export const REAL_COURSES = {
   },
   "MUED 4109": {
     "name": "TCH INSTR MUS ELEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235584,7 +235584,7 @@ export const REAL_COURSES = {
   },
   "MUED 4203": {
     "name": "MUS PERF CHORAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235612,7 +235612,7 @@ export const REAL_COURSES = {
   },
   "MUED 4209": {
     "name": "MUS PERF INSTR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235661,7 +235661,7 @@ export const REAL_COURSES = {
   },
   "MUED 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235752,7 +235752,7 @@ export const REAL_COURSES = {
   },
   "MUED 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235843,7 +235843,7 @@ export const REAL_COURSES = {
   },
   "MUED 4951": {
     "name": "HONORS COLLEGE THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235871,7 +235871,7 @@ export const REAL_COURSES = {
   },
   "MUED 5120": {
     "name": "APP RSCH MUSIC ED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235899,7 +235899,7 @@ export const REAL_COURSES = {
   },
   "MUED 5510": {
     "name": "PHIL FOUND MUSTCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -235927,7 +235927,7 @@ export const REAL_COURSES = {
   },
   "MUED 5890": {
     "name": "PROJECT PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -236270,7 +236270,7 @@ export const REAL_COURSES = {
   },
   "MUED 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -236445,7 +236445,7 @@ export const REAL_COURSES = {
   },
   "MUED 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -236578,7 +236578,7 @@ export const REAL_COURSES = {
   },
   "MUED 6440": {
     "name": "MEAS OF MUS BEHAV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -236606,7 +236606,7 @@ export const REAL_COURSES = {
   },
   "MUED 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -236760,7 +236760,7 @@ export const REAL_COURSES = {
   },
   "MUED 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -236893,7 +236893,7 @@ export const REAL_COURSES = {
   },
   "MUEN 2602": {
     "name": "BRASS ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237152,7 +237152,7 @@ export const REAL_COURSES = {
   },
   "MUEN 2611": {
     "name": "JAZZ ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237180,7 +237180,7 @@ export const REAL_COURSES = {
   },
   "MUEN 2621": {
     "name": "STRING ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237229,7 +237229,7 @@ export const REAL_COURSES = {
   },
   "MUEN 2625": {
     "name": "WIND ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237257,7 +237257,7 @@ export const REAL_COURSES = {
   },
   "MUEN 2626": {
     "name": "MARIACHI AGUILAS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237285,7 +237285,7 @@ export const REAL_COURSES = {
   },
   "MUEN 3040": {
     "name": "OPERA THEATER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237335,7 +237335,7 @@ export const REAL_COURSES = {
   },
   "MUEN 4530": {
     "name": "VOX AQUILAE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237405,7 +237405,7 @@ export const REAL_COURSES = {
   },
   "MUEN 4585": {
     "name": "NOVA ENSEMBLE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237433,7 +237433,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5040": {
     "name": "GRAD OPERA THEATR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237483,7 +237483,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5040Z": {
     "name": "GRAD OPERA THEATR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237533,7 +237533,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5530": {
     "name": "EARLY MUSIC ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237603,7 +237603,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5530Z": {
     "name": "EARLY MUSIC ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237673,7 +237673,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5585": {
     "name": "NOVA ENSEMBLE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237701,7 +237701,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5585Z": {
     "name": "NOVA ENSEMBLE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237729,7 +237729,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5602": {
     "name": "BRASS ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -237989,7 +237989,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5602Z": {
     "name": "BRASS ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -238164,7 +238164,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5611": {
     "name": "JAZZ ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -238213,7 +238213,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5611Z": {
     "name": "JAZZ ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -238283,7 +238283,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5617": {
     "name": "PERCUSSION ENSEMB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -238584,7 +238584,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5617Z": {
     "name": "PERCUSSION ENSEMB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -238864,7 +238864,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5621": {
     "name": "STRING ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -238934,7 +238934,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5621Z": {
     "name": "STRING ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239025,7 +239025,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5625": {
     "name": "WIND ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239053,7 +239053,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5625Z": {
     "name": "WIND ENSEMBLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239081,7 +239081,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5626": {
     "name": "MARIACHI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239109,7 +239109,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5626Z": {
     "name": "MARIACHI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239137,7 +239137,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5630": {
     "name": "HARP ENSEMBLE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239165,7 +239165,7 @@ export const REAL_COURSES = {
   },
   "MUEN 5630Z": {
     "name": "HARP ENSEMBLE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239193,7 +239193,7 @@ export const REAL_COURSES = {
   },
   "MUET 2000": {
     "name": "GLOBAL POP MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239221,7 +239221,7 @@ export const REAL_COURSES = {
   },
   "MUET 3030": {
     "name": "MUSIC CULTR WORLD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239353,7 +239353,7 @@ export const REAL_COURSES = {
   },
   "MUET 3060": {
     "name": "AFRICAN-AMERICAN MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239381,7 +239381,7 @@ export const REAL_COURSES = {
   },
   "MUET 3080": {
     "name": "LATIN AMERICAN MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239409,7 +239409,7 @@ export const REAL_COURSES = {
   },
   "MUET 3617": {
     "name": "AFR MUS & MOVEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239437,7 +239437,7 @@ export const REAL_COURSES = {
   },
   "MUET 4500": {
     "name": "ETHNOMUSICOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239465,7 +239465,7 @@ export const REAL_COURSES = {
   },
   "MUET 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239598,7 +239598,7 @@ export const REAL_COURSES = {
   },
   "MUET 5020": {
     "name": "ANTHROPOLOGY OF SOUND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239626,7 +239626,7 @@ export const REAL_COURSES = {
   },
   "MUET 5030": {
     "name": "MUSIC CULTURES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239654,7 +239654,7 @@ export const REAL_COURSES = {
   },
   "MUET 5080": {
     "name": "LATIN AMERICAN MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239682,7 +239682,7 @@ export const REAL_COURSES = {
   },
   "MUET 5210": {
     "name": "SEM ETHNOMUSICOL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239731,7 +239731,7 @@ export const REAL_COURSES = {
   },
   "MUET 5617": {
     "name": "AFRICAN MUSIC/MOVEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239759,7 +239759,7 @@ export const REAL_COURSES = {
   },
   "MUET 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239892,7 +239892,7 @@ export const REAL_COURSES = {
   },
   "MUET 6000": {
     "name": "PROSEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239920,7 +239920,7 @@ export const REAL_COURSES = {
   },
   "MUET 6010": {
     "name": "CURRENT ISSUES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -239969,7 +239969,7 @@ export const REAL_COURSES = {
   },
   "MUGC 4890": {
     "name": "STUDIES IN MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -240165,7 +240165,7 @@ export const REAL_COURSES = {
   },
   "MUGC 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -240340,7 +240340,7 @@ export const REAL_COURSES = {
   },
   "MUGC 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -240515,7 +240515,7 @@ export const REAL_COURSES = {
   },
   "MUGC 5890": {
     "name": "STUDIES IN MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -240733,7 +240733,7 @@ export const REAL_COURSES = {
   },
   "MUGC 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -240908,7 +240908,7 @@ export const REAL_COURSES = {
   },
   "MUGC 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -241083,7 +241083,7 @@ export const REAL_COURSES = {
   },
   "MUGC 5930": {
     "name": "PROB LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -241237,7 +241237,7 @@ export const REAL_COURSES = {
   },
   "MUGC 5941": {
     "name": "GRAD ART CERT RECITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -241412,7 +241412,7 @@ export const REAL_COURSES = {
   },
   "MUGC 5942": {
     "name": "GRAD ART CERT RECITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -241545,7 +241545,7 @@ export const REAL_COURSES = {
   },
   "MUGC 5943": {
     "name": "GRAD ART CERT RECITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -241678,7 +241678,7 @@ export const REAL_COURSES = {
   },
   "MUGC 5944": {
     "name": "GRAD ART CERT RECITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -241811,7 +241811,7 @@ export const REAL_COURSES = {
   },
   "MUGC 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -242070,7 +242070,7 @@ export const REAL_COURSES = {
   },
   "MUGC 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -242665,7 +242665,7 @@ export const REAL_COURSES = {
   },
   "MUGC 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -242840,7 +242840,7 @@ export const REAL_COURSES = {
   },
   "MUGC 6941": {
     "name": "GRAD ART CERT RECITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -243099,7 +243099,7 @@ export const REAL_COURSES = {
   },
   "MUGC 6942": {
     "name": "GRAD ART CERT RECITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -243232,7 +243232,7 @@ export const REAL_COURSES = {
   },
   "MUGC 6943": {
     "name": "GRAD ART CERT RECITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -243407,7 +243407,7 @@ export const REAL_COURSES = {
   },
   "MUGC 6944": {
     "name": "GRAD ART CERT RECITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -243498,7 +243498,7 @@ export const REAL_COURSES = {
   },
   "MUGC 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -244051,7 +244051,7 @@ export const REAL_COURSES = {
   },
   "MUGC 6951": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -244478,7 +244478,7 @@ export const REAL_COURSES = {
   },
   "MUGC 6952": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -245579,7 +245579,7 @@ export const REAL_COURSES = {
   },
   "MUGC 6953": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -246133,7 +246133,7 @@ export const REAL_COURSES = {
   },
   "MUGC 6954": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247127,7 +247127,7 @@ export const REAL_COURSES = {
   },
   "MUJS 1013": {
     "name": "KEYBOARD III JAZZ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247176,7 +247176,7 @@ export const REAL_COURSES = {
   },
   "MUJS 1014": {
     "name": "KEYBOARD SKILL IV JAZZ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247204,7 +247204,7 @@ export const REAL_COURSES = {
   },
   "MUJS 1131": {
     "name": "JAZZ PERF FUND I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247358,7 +247358,7 @@ export const REAL_COURSES = {
   },
   "MUJS 2360": {
     "name": "JAZZ IMPROV I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247407,7 +247407,7 @@ export const REAL_COURSES = {
   },
   "MUJS 2400": {
     "name": "THEORY III (JAZZ)",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247435,7 +247435,7 @@ export const REAL_COURSES = {
   },
   "MUJS 2410": {
     "name": "AURAL SKILLS III JAZZ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247484,7 +247484,7 @@ export const REAL_COURSES = {
   },
   "MUJS 2900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247554,7 +247554,7 @@ export const REAL_COURSES = {
   },
   "MUJS 3070": {
     "name": "HISTORY OF JAZZ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247582,7 +247582,7 @@ export const REAL_COURSES = {
   },
   "MUJS 3120": {
     "name": "VOCAL JAZZ TECHNQ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247610,7 +247610,7 @@ export const REAL_COURSES = {
   },
   "MUJS 3360": {
     "name": "ADV JAZZ IMPROV I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247659,7 +247659,7 @@ export const REAL_COURSES = {
   },
   "MUJS 3400": {
     "name": "UNDERSTANDING JAZZ",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247707,7 +247707,7 @@ export const REAL_COURSES = {
   },
   "MUJS 3470": {
     "name": "JAZZ LECTURE SER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247756,7 +247756,7 @@ export const REAL_COURSES = {
   },
   "MUJS 3610": {
     "name": "JAZZ ARRANGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247805,7 +247805,7 @@ export const REAL_COURSES = {
   },
   "MUJS 3920": {
     "name": "SONGWRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247833,7 +247833,7 @@ export const REAL_COURSES = {
   },
   "MUJS 4120": {
     "name": "VOCAL JAZZ STYLES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247861,7 +247861,7 @@ export const REAL_COURSES = {
   },
   "MUJS 4610": {
     "name": "ADV JAZZ ARRANGNG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -247889,7 +247889,7 @@ export const REAL_COURSES = {
   },
   "MUJS 4720": {
     "name": "JAZZ SENIOR RECITAL CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -248190,7 +248190,7 @@ export const REAL_COURSES = {
   },
   "MUJS 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -248386,7 +248386,7 @@ export const REAL_COURSES = {
   },
   "MUJS 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -248456,7 +248456,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5120": {
     "name": "GRAD REV VOC JAZZ TECH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -248484,7 +248484,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5130": {
     "name": "GRAD REV VOC JAZZ STYL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -248512,7 +248512,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5360": {
     "name": "GRAD REV JAZZ FUND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -248603,7 +248603,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5361": {
     "name": "GRAD REV JAZ AUR SKIL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -248652,7 +248652,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5363": {
     "name": "GRAD REV JAZZ KEYBOARD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -248722,7 +248722,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5370": {
     "name": "GRAD REV JAZZ IMPROV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -248771,7 +248771,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5430": {
     "name": "GRAD REV JAZZ HIST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -248799,7 +248799,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5470": {
     "name": "COND COL JAZZ ENS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -248827,7 +248827,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5490": {
     "name": "ADV JAZZ IMPROV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -248876,7 +248876,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5504": {
     "name": "MUJS JAZZ STRINGS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -248904,7 +248904,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5530": {
     "name": "JAZZ GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249016,7 +249016,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5531": {
     "name": "JAZZ PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249086,7 +249086,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5532": {
     "name": "JAZZ SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249114,7 +249114,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5533": {
     "name": "JAZZ VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249163,7 +249163,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5534": {
     "name": "JAZZ COMPOSITION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249212,7 +249212,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5535": {
     "name": "JAZZ RECITAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249346,7 +249346,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5536": {
     "name": "JAZZ TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249437,7 +249437,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5537": {
     "name": "JAZZ TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249486,7 +249486,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5538": {
     "name": "JAZZ DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249514,7 +249514,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5539": {
     "name": "JAZZ DRUMSET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249563,7 +249563,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5610": {
     "name": "GRAD REV JAZZ ARR I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249612,7 +249612,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5630": {
     "name": "GRAD REV JAZZ ARR III",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249661,7 +249661,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5760": {
     "name": "JAZZ ARRANGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249689,7 +249689,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5780": {
     "name": "JAZZ STYLE ANALYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249717,7 +249717,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -249997,7 +249997,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250151,7 +250151,7 @@ export const REAL_COURSES = {
   },
   "MUJS 5920": {
     "name": "SONGWRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250179,7 +250179,7 @@ export const REAL_COURSES = {
   },
   "MUJS 6010": {
     "name": "SEM JAZZ HIST ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250207,7 +250207,7 @@ export const REAL_COURSES = {
   },
   "MUJS 6504": {
     "name": "MUJS JAZZ STRINGS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250235,7 +250235,7 @@ export const REAL_COURSES = {
   },
   "MUJS 6530": {
     "name": "JAZZ GUITAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250263,7 +250263,7 @@ export const REAL_COURSES = {
   },
   "MUJS 6531": {
     "name": "JAZZ PIANO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250291,7 +250291,7 @@ export const REAL_COURSES = {
   },
   "MUJS 6532": {
     "name": "JAZZ SAXOPHONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250319,7 +250319,7 @@ export const REAL_COURSES = {
   },
   "MUJS 6533": {
     "name": "JAZZ VOICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250368,7 +250368,7 @@ export const REAL_COURSES = {
   },
   "MUJS 6534": {
     "name": "JAZZ COMPOSITION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250396,7 +250396,7 @@ export const REAL_COURSES = {
   },
   "MUJS 6536": {
     "name": "JAZZ TRUMPET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250445,7 +250445,7 @@ export const REAL_COURSES = {
   },
   "MUJS 6537": {
     "name": "JAZZ TROMBONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250494,7 +250494,7 @@ export const REAL_COURSES = {
   },
   "MUJS 6538": {
     "name": "JAZZ DOUBLE BASS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250522,7 +250522,7 @@ export const REAL_COURSES = {
   },
   "MUJS 6539": {
     "name": "JAZZ DRUMSET",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250550,7 +250550,7 @@ export const REAL_COURSES = {
   },
   "MULB 1801": {
     "name": "A CAPPELLA CHOIR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250578,7 +250578,7 @@ export const REAL_COURSES = {
   },
   "MULB 1802": {
     "name": "CONCERT CHOIR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250606,7 +250606,7 @@ export const REAL_COURSES = {
   },
   "MULB 1803": {
     "name": "CAMERATA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250634,7 +250634,7 @@ export const REAL_COURSES = {
   },
   "MULB 1805": {
     "name": "ORCHESTRA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250746,7 +250746,7 @@ export const REAL_COURSES = {
   },
   "MULB 1806": {
     "name": "WIND SYMPHONY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250838,7 +250838,7 @@ export const REAL_COURSES = {
   },
   "MULB 1807": {
     "name": "WIND ORCHESTRA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -250866,7 +250866,7 @@ export const REAL_COURSES = {
   },
   "MULB 1808": {
     "name": "JAZZ LAB BAND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251062,7 +251062,7 @@ export const REAL_COURSES = {
   },
   "MULB 1809": {
     "name": "WIND ENSEMBLE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251090,7 +251090,7 @@ export const REAL_COURSES = {
   },
   "MULB 1810": {
     "name": "BRASS BAND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251118,7 +251118,7 @@ export const REAL_COURSES = {
   },
   "MULB 1811": {
     "name": "ACCOMPANYING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251188,7 +251188,7 @@ export const REAL_COURSES = {
   },
   "MULB 1812": {
     "name": "MARCHING BAND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251280,7 +251280,7 @@ export const REAL_COURSES = {
   },
   "MULB 1813": {
     "name": "CONCERT BAND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251414,7 +251414,7 @@ export const REAL_COURSES = {
   },
   "MULB 1815": {
     "name": "CHORALE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251442,7 +251442,7 @@ export const REAL_COURSES = {
   },
   "MULB 1816": {
     "name": "UNIVERSITY SINGERS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251470,7 +251470,7 @@ export const REAL_COURSES = {
   },
   "MULB 1817": {
     "name": "JAZZ GUITAR LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251540,7 +251540,7 @@ export const REAL_COURSES = {
   },
   "MULB 1819": {
     "name": "COMMERCIAL MUSIC LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251568,7 +251568,7 @@ export const REAL_COURSES = {
   },
   "MULB 1820": {
     "name": "JAZZ SINGERS LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251701,7 +251701,7 @@ export const REAL_COURSES = {
   },
   "MULB 1821": {
     "name": "LATIN JAZZ LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251750,7 +251750,7 @@ export const REAL_COURSES = {
   },
   "MULB 1822": {
     "name": "ELECTRONICS ENSEMBLE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251778,7 +251778,7 @@ export const REAL_COURSES = {
   },
   "MULB 1824": {
     "name": "JAZZ STRING LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251806,7 +251806,7 @@ export const REAL_COURSES = {
   },
   "MULB 1825": {
     "name": "CLASSICAL GUITAR LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251834,7 +251834,7 @@ export const REAL_COURSES = {
   },
   "MULB 5171": {
     "name": "LG ENS CHOIR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -251946,7 +251946,7 @@ export const REAL_COURSES = {
   },
   "MULB 5171Z": {
     "name": "LG ENS CHOIR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -252058,7 +252058,7 @@ export const REAL_COURSES = {
   },
   "MULB 5172": {
     "name": "LG ENS ORCHESTRA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -252170,7 +252170,7 @@ export const REAL_COURSES = {
   },
   "MULB 5172Z": {
     "name": "LG ENS ORCHESTRA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -252240,7 +252240,7 @@ export const REAL_COURSES = {
   },
   "MULB 5173": {
     "name": "LG ENS BAND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -252479,7 +252479,7 @@ export const REAL_COURSES = {
   },
   "MULB 5173Z": {
     "name": "LG ENS BAND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -252675,7 +252675,7 @@ export const REAL_COURSES = {
   },
   "MULB 5174": {
     "name": "LG ENS JZZ LB BND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -253144,7 +253144,7 @@ export const REAL_COURSES = {
   },
   "MULB 5174Z": {
     "name": "LG ENS JZZ LB BND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -253550,7 +253550,7 @@ export const REAL_COURSES = {
   },
   "MULB 5175": {
     "name": "LG ENS ACCOMPNYNG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -253620,7 +253620,7 @@ export const REAL_COURSES = {
   },
   "MULB 5175Z": {
     "name": "LG ENS ACCOMPNYNG",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -253669,7 +253669,7 @@ export const REAL_COURSES = {
   },
   "MUMH 1610": {
     "name": "MUSIC AS COMMUNICATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -253717,7 +253717,7 @@ export const REAL_COURSES = {
   },
   "MUMH 2040": {
     "name": "MUSIC APPRECIATN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -253745,7 +253745,7 @@ export const REAL_COURSES = {
   },
   "MUMH 2050": {
     "name": "SOUNDS AND CINEMA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -253813,7 +253813,7 @@ export const REAL_COURSES = {
   },
   "MUMH 2060": {
     "name": "HISTORY OF ROCK",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -253862,7 +253862,7 @@ export const REAL_COURSES = {
   },
   "MUMH 3010": {
     "name": "20TH CENT MUSIC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -253890,7 +253890,7 @@ export const REAL_COURSES = {
   },
   "MUMH 3500": {
     "name": "MUS HIST TO 1750",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254002,7 +254002,7 @@ export const REAL_COURSES = {
   },
   "MUMH 3510": {
     "name": "MU HIST 1750-PRES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254176,7 +254176,7 @@ export const REAL_COURSES = {
   },
   "MUMH 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254246,7 +254246,7 @@ export const REAL_COURSES = {
   },
   "MUMH 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254316,7 +254316,7 @@ export const REAL_COURSES = {
   },
   "MUMH 4920": {
     "name": "SENIOR THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254449,7 +254449,7 @@ export const REAL_COURSES = {
   },
   "MUMH 5010": {
     "name": "INTRO RESEARCH MU",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254519,7 +254519,7 @@ export const REAL_COURSES = {
   },
   "MUMH 5030": {
     "name": "ADV MUS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254547,7 +254547,7 @@ export const REAL_COURSES = {
   },
   "MUMH 5040": {
     "name": "INTRO MUSIC HIST PED",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254575,7 +254575,7 @@ export const REAL_COURSES = {
   },
   "MUMH 5332": {
     "name": "MUS HIST 1400-1600",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254603,7 +254603,7 @@ export const REAL_COURSES = {
   },
   "MUMH 5500": {
     "name": "MUS HIST TO 1750",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254630,7 +254630,7 @@ export const REAL_COURSES = {
   },
   "MUMH 5711": {
     "name": "PROSEM MUSICOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254658,7 +254658,7 @@ export const REAL_COURSES = {
   },
   "MUMH 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254833,7 +254833,7 @@ export const REAL_COURSES = {
   },
   "MUMH 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254966,7 +254966,7 @@ export const REAL_COURSES = {
   },
   "MUMH 6000": {
     "name": "SEM MUSICOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -254994,7 +254994,7 @@ export const REAL_COURSES = {
   },
   "MUMH 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -255169,7 +255169,7 @@ export const REAL_COURSES = {
   },
   "MUMH 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -255302,7 +255302,7 @@ export const REAL_COURSES = {
   },
   "MUSM 5284": {
     "name": "FOUNDATIONS SACRED MUS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -255330,7 +255330,7 @@ export const REAL_COURSES = {
   },
   "MUTH 1300": {
     "name": "EXPLOR IN MUSIC I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -255358,7 +255358,7 @@ export const REAL_COURSES = {
   },
   "MUTH 1400": {
     "name": "THEORY I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -255407,7 +255407,7 @@ export const REAL_COURSES = {
   },
   "MUTH 1410": {
     "name": "AURAL SKILLS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -255687,7 +255687,7 @@ export const REAL_COURSES = {
   },
   "MUTH 1500": {
     "name": "THEORY II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -255714,7 +255714,7 @@ export const REAL_COURSES = {
   },
   "MUTH 1510": {
     "name": "AURAL SKILLS II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -255763,7 +255763,7 @@ export const REAL_COURSES = {
   },
   "MUTH 2400": {
     "name": "THEORY III",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -255811,7 +255811,7 @@ export const REAL_COURSES = {
   },
   "MUTH 2410": {
     "name": "AURAL SKILLS III",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -255986,7 +255986,7 @@ export const REAL_COURSES = {
   },
   "MUTH 2500": {
     "name": "THEORY IV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256013,7 +256013,7 @@ export const REAL_COURSES = {
   },
   "MUTH 2510": {
     "name": "AURAL SKILLS IV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256062,7 +256062,7 @@ export const REAL_COURSES = {
   },
   "MUTH 3410": {
     "name": "16TH C COUNTERPNT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256090,7 +256090,7 @@ export const REAL_COURSES = {
   },
   "MUTH 3420": {
     "name": "18TH C COUNTERPNT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256139,7 +256139,7 @@ export const REAL_COURSES = {
   },
   "MUTH 3510": {
     "name": "FORM ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256166,7 +256166,7 @@ export const REAL_COURSES = {
   },
   "MUTH 4370": {
     "name": "SCHNKRIAN ANLYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256194,7 +256194,7 @@ export const REAL_COURSES = {
   },
   "MUTH 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256327,7 +256327,7 @@ export const REAL_COURSES = {
   },
   "MUTH 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256397,7 +256397,7 @@ export const REAL_COURSES = {
   },
   "MUTH 4920": {
     "name": "ADV COLLOQ MU TH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256530,7 +256530,7 @@ export const REAL_COURSES = {
   },
   "MUTH 5010": {
     "name": "GRADUATE THEORY REVIEW",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256558,7 +256558,7 @@ export const REAL_COURSES = {
   },
   "MUTH 5020": {
     "name": "THEORY READING-WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256586,7 +256586,7 @@ export const REAL_COURSES = {
   },
   "MUTH 5080": {
     "name": "PEDAGOGY OF THEOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256614,7 +256614,7 @@ export const REAL_COURSES = {
   },
   "MUTH 5350": {
     "name": "ANALYSIS / PERFORMANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256642,7 +256642,7 @@ export const REAL_COURSES = {
   },
   "MUTH 5355": {
     "name": "ANLYTICL TECH I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256670,7 +256670,7 @@ export const REAL_COURSES = {
   },
   "MUTH 5370": {
     "name": "ANLYTICL TECH III",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256697,7 +256697,7 @@ export const REAL_COURSES = {
   },
   "MUTH 5380": {
     "name": "SCHENKERIAN ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256725,7 +256725,7 @@ export const REAL_COURSES = {
   },
   "MUTH 5410": {
     "name": "16TH C COUNTERPOINT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256753,7 +256753,7 @@ export const REAL_COURSES = {
   },
   "MUTH 5420": {
     "name": "18TH C COUNTERPOINT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256802,7 +256802,7 @@ export const REAL_COURSES = {
   },
   "MUTH 5510": {
     "name": "FORM ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256829,7 +256829,7 @@ export const REAL_COURSES = {
   },
   "MUTH 5680": {
     "name": "PRO-SEM MUS THEOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -256857,7 +256857,7 @@ export const REAL_COURSES = {
   },
   "MUTH 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -257032,7 +257032,7 @@ export const REAL_COURSES = {
   },
   "MUTH 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -257207,7 +257207,7 @@ export const REAL_COURSES = {
   },
   "MUTH 6660": {
     "name": "HIST OF MUS THEOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -257235,7 +257235,7 @@ export const REAL_COURSES = {
   },
   "MUTH 6680": {
     "name": "PRO-SEM MUS THEOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -257263,7 +257263,7 @@ export const REAL_COURSES = {
   },
   "MUTH 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -257438,7 +257438,7 @@ export const REAL_COURSES = {
   },
   "MUTH 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -257571,7 +257571,7 @@ export const REAL_COURSES = {
   },
   "OPSM 3830": {
     "name": "OPERATIONS MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -257724,7 +257724,7 @@ export const REAL_COURSES = {
   },
   "OPSM 4800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -257774,7 +257774,7 @@ export const REAL_COURSES = {
   },
   "OPSM 4820": {
     "name": "MFG PLAN & CNTL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -257823,7 +257823,7 @@ export const REAL_COURSES = {
   },
   "OPSM 4830": {
     "name": "PRODUCTIVITY & QUALITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -257851,7 +257851,7 @@ export const REAL_COURSES = {
   },
   "OPSM 4850": {
     "name": "LEAN/SIX SIGMA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -257900,7 +257900,7 @@ export const REAL_COURSES = {
   },
   "OPSM 4880": {
     "name": "MANAGEMENT OF PROJECTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -257949,7 +257949,7 @@ export const REAL_COURSES = {
   },
   "OPSM 5840": {
     "name": "STRATEGIC SUPPLY MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -257977,7 +257977,7 @@ export const REAL_COURSES = {
   },
   "OPSM 5850": {
     "name": "SUPPLY CHAIN OPS MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258005,7 +258005,7 @@ export const REAL_COURSES = {
   },
   "PADM 2100": {
     "name": "CULTURAL COMPETENCY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258032,7 +258032,7 @@ export const REAL_COURSES = {
   },
   "PADM 2120": {
     "name": "INTRO URBAN REG PLAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258060,7 +258060,7 @@ export const REAL_COURSES = {
   },
   "PADM 3010": {
     "name": "FOUNDATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258087,7 +258087,7 @@ export const REAL_COURSES = {
   },
   "PADM 3020": {
     "name": "PUBLIC MANAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258114,7 +258114,7 @@ export const REAL_COURSES = {
   },
   "PADM 3100": {
     "name": "WORKPLACE CONFLICT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258162,7 +258162,7 @@ export const REAL_COURSES = {
   },
   "PADM 3210": {
     "name": "POP DEMOGRAPH & PLAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258190,7 +258190,7 @@ export const REAL_COURSES = {
   },
   "PADM 3230": {
     "name": "VISUALIZATION METHOD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258218,7 +258218,7 @@ export const REAL_COURSES = {
   },
   "PADM 3410": {
     "name": "FINAN ASP OF GOVT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258246,7 +258246,7 @@ export const REAL_COURSES = {
   },
   "PADM 4000": {
     "name": "MEDIATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258273,7 +258273,7 @@ export const REAL_COURSES = {
   },
   "PADM 4050": {
     "name": "NEGOTIATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258301,7 +258301,7 @@ export const REAL_COURSES = {
   },
   "PADM 4130": {
     "name": "AM INTERGOV REL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258328,7 +258328,7 @@ export const REAL_COURSES = {
   },
   "PADM 4170": {
     "name": "URB PLANNING METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258356,7 +258356,7 @@ export const REAL_COURSES = {
   },
   "PADM 4200": {
     "name": "LEADERSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258383,7 +258383,7 @@ export const REAL_COURSES = {
   },
   "PADM 4210": {
     "name": "INTRO TO FUNDRAISING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258410,7 +258410,7 @@ export const REAL_COURSES = {
   },
   "PADM 4220": {
     "name": "PROPOSAL WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258437,7 +258437,7 @@ export const REAL_COURSES = {
   },
   "PADM 4240": {
     "name": "VOL MGT CONCEPTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258464,7 +258464,7 @@ export const REAL_COURSES = {
   },
   "PADM 4250": {
     "name": "COMM DEV & COLL PLAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258491,7 +258491,7 @@ export const REAL_COURSES = {
   },
   "PADM 4260": {
     "name": "VOL PROG PLAN & EVAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258518,7 +258518,7 @@ export const REAL_COURSES = {
   },
   "PADM 4450": {
     "name": "PUBLIC POL ANALY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258545,7 +258545,7 @@ export const REAL_COURSES = {
   },
   "PADM 5010": {
     "name": "PUB ADMIN AND SOCIETY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258573,7 +258573,7 @@ export const REAL_COURSES = {
   },
   "PADM 5020": {
     "name": "MANAGE PUBLIC ORGS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258601,7 +258601,7 @@ export const REAL_COURSES = {
   },
   "PADM 5035": {
     "name": "PROF PRACTICE MANAGERS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258629,7 +258629,7 @@ export const REAL_COURSES = {
   },
   "PADM 5043": {
     "name": "FUND DEVELOPMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258658,7 +258658,7 @@ export const REAL_COURSES = {
   },
   "PADM 5200": {
     "name": "PUB PERS MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258686,7 +258686,7 @@ export const REAL_COURSES = {
   },
   "PADM 5300": {
     "name": "INTRO TO URBAN PLAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258714,7 +258714,7 @@ export const REAL_COURSES = {
   },
   "PADM 5400": {
     "name": "MANAGING FIN RESOURCES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258742,7 +258742,7 @@ export const REAL_COURSES = {
   },
   "PADM 5410": {
     "name": "CAPITAL BUDGETING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258770,7 +258770,7 @@ export const REAL_COURSES = {
   },
   "PADM 5500": {
     "name": "RESEARCH METH I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258798,7 +258798,7 @@ export const REAL_COURSES = {
   },
   "PADM 5510": {
     "name": "RESEARCH METH II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258826,7 +258826,7 @@ export const REAL_COURSES = {
   },
   "PADM 5800": {
     "name": "PUB MGMT INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258854,7 +258854,7 @@ export const REAL_COURSES = {
   },
   "PADM 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258882,7 +258882,7 @@ export const REAL_COURSES = {
   },
   "PADM 6010": {
     "name": "PUBLIC ADMIN SEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258910,7 +258910,7 @@ export const REAL_COURSES = {
   },
   "PADM 6035": {
     "name": "SOCIAL SCI INQUIRY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -258938,7 +258938,7 @@ export const REAL_COURSES = {
   },
   "PADM 6710": {
     "name": "SEMINAR IN PUBLIC ADM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -259071,7 +259071,7 @@ export const REAL_COURSES = {
   },
   "PADM 6940": {
     "name": "DIRECTED RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -259183,7 +259183,7 @@ export const REAL_COURSES = {
   },
   "PADM 6950": {
     "name": "DOCTORAL DISSERATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -259295,7 +259295,7 @@ export const REAL_COURSES = {
   },
   "PHED 1000": {
     "name": "HLTH RLTD FITNESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -259477,7 +259477,7 @@ export const REAL_COURSES = {
   },
   "PHIL 1050": {
     "name": "INTRO TO PHILOSOP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -259690,7 +259690,7 @@ export const REAL_COURSES = {
   },
   "PHIL 1400": {
     "name": "ETHICS AND SOCIETY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -259781,7 +259781,7 @@ export const REAL_COURSES = {
   },
   "PHIL 1900": {
     "name": "PHILOSOPHY OF ART",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -259851,7 +259851,7 @@ export const REAL_COURSES = {
   },
   "PHIL 2050": {
     "name": "LOGIC & CRIT THINKING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -259900,7 +259900,7 @@ export const REAL_COURSES = {
   },
   "PHIL 2500": {
     "name": "ENVIRONMENT & SOCIETY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -259949,7 +259949,7 @@ export const REAL_COURSES = {
   },
   "PHIL 2600": {
     "name": "ETHICS IN SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -259998,7 +259998,7 @@ export const REAL_COURSES = {
   },
   "PHIL 3100": {
     "name": "AESTHETICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260026,7 +260026,7 @@ export const REAL_COURSES = {
   },
   "PHIL 3120": {
     "name": "SOC & POL PHIL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260055,7 +260055,7 @@ export const REAL_COURSES = {
   },
   "PHIL 3150": {
     "name": "LOVE, SEX, SEXUALITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260083,7 +260083,7 @@ export const REAL_COURSES = {
   },
   "PHIL 3160": {
     "name": "DEATH AND DYING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260111,7 +260111,7 @@ export const REAL_COURSES = {
   },
   "PHIL 3225": {
     "name": "PHILOSOPHY AND FILM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260139,7 +260139,7 @@ export const REAL_COURSES = {
   },
   "PHIL 3310": {
     "name": "ANCIENT GREEK PHIL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260166,7 +260166,7 @@ export const REAL_COURSES = {
   },
   "PHIL 3375": {
     "name": "LATIN AMERICAN PHIL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260194,7 +260194,7 @@ export const REAL_COURSES = {
   },
   "PHIL 3510": {
     "name": "HEBREW BIBLE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260222,7 +260222,7 @@ export const REAL_COURSES = {
   },
   "PHIL 3520": {
     "name": "EARLY CHRISTIAN THGHT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260250,7 +260250,7 @@ export const REAL_COURSES = {
   },
   "PHIL 3560": {
     "name": "JUDAISM RELI DIVERSITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260278,7 +260278,7 @@ export const REAL_COURSES = {
   },
   "PHIL 3650": {
     "name": "RELIGION AND SCIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260306,7 +260306,7 @@ export const REAL_COURSES = {
   },
   "PHIL 3670": {
     "name": "CHINESE PHILOSOPHY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260334,7 +260334,7 @@ export const REAL_COURSES = {
   },
   "PHIL 4400": {
     "name": "METAPHYSICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260362,7 +260362,7 @@ export const REAL_COURSES = {
   },
   "PHIL 4450": {
     "name": "PHILOSOPHY OF ECOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260390,7 +260390,7 @@ export const REAL_COURSES = {
   },
   "PHIL 4800": {
     "name": "POSTMODERNISM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260418,7 +260418,7 @@ export const REAL_COURSES = {
   },
   "PHIL 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260509,7 +260509,7 @@ export const REAL_COURSES = {
   },
   "PHIL 5010": {
     "name": "SEM IN PHIL OF ECOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260537,7 +260537,7 @@ export const REAL_COURSES = {
   },
   "PHIL 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260670,7 +260670,7 @@ export const REAL_COURSES = {
   },
   "PHIL 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260719,7 +260719,7 @@ export const REAL_COURSES = {
   },
   "PHIL 5950": {
     "name": "MASTER'S THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260768,7 +260768,7 @@ export const REAL_COURSES = {
   },
   "PHIL 5960": {
     "name": "PROBLEMS OF PHIL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260796,7 +260796,7 @@ export const REAL_COURSES = {
   },
   "PHIL 6275": {
     "name": "HERMENEUTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260824,7 +260824,7 @@ export const REAL_COURSES = {
   },
   "PHIL 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -260978,7 +260978,7 @@ export const REAL_COURSES = {
   },
   "PHIL 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -261027,7 +261027,7 @@ export const REAL_COURSES = {
   },
   "PHIL 6950": {
     "name": "DOCTORAL DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -261202,7 +261202,7 @@ export const REAL_COURSES = {
   },
   "PHYS 1052": {
     "name": "SOLAR SYSTEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -261354,7 +261354,7 @@ export const REAL_COURSES = {
   },
   "PHYS 1062": {
     "name": "STARS & THE UNIV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -261485,7 +261485,7 @@ export const REAL_COURSES = {
   },
   "PHYS 1270": {
     "name": "SCI MUSICAL SOUND",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -261723,7 +261723,7 @@ export const REAL_COURSES = {
   },
   "PHYS 1410": {
     "name": "GEN PHYSICS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -261939,7 +261939,7 @@ export const REAL_COURSES = {
   },
   "PHYS 1420": {
     "name": "GEN PHYSICS II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -262135,7 +262135,7 @@ export const REAL_COURSES = {
   },
   "PHYS 1430": {
     "name": "GEN PHYSIC LAB I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -262436,7 +262436,7 @@ export const REAL_COURSES = {
   },
   "PHYS 1440": {
     "name": "GEN PHYSIC LAB II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -262611,7 +262611,7 @@ export const REAL_COURSES = {
   },
   "PHYS 1510": {
     "name": "GEN PHYS I W/ CALC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -262702,7 +262702,7 @@ export const REAL_COURSES = {
   },
   "PHYS 1520": {
     "name": "GEN PHYS II W/ CALC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -262793,7 +262793,7 @@ export const REAL_COURSES = {
   },
   "PHYS 1530": {
     "name": "LAB GEN PHYS W/ CALC I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -262905,7 +262905,7 @@ export const REAL_COURSES = {
   },
   "PHYS 1540": {
     "name": "LAB GEN PHYS W/ CALC II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -263889,7 +263889,7 @@ export const REAL_COURSES = {
   },
   "PHYS 1730": {
     "name": "MECHANICS LAB",
-    "credits": 3,
+    "credits": 1,
     "verified": true,
     "sections": [
       {
@@ -264139,7 +264139,7 @@ export const REAL_COURSES = {
   },
   "PHYS 2220": {
     "name": "ELECTR & MAGNET",
-    "credits": 3,
+    "credits": 4,
     "verified": true,
     "sections": [
       {
@@ -264489,7 +264489,7 @@ export const REAL_COURSES = {
   },
   "PHYS 2240": {
     "name": "ELEC & MAGNET LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -264643,7 +264643,7 @@ export const REAL_COURSES = {
   },
   "PHYS 2900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -264776,7 +264776,7 @@ export const REAL_COURSES = {
   },
   "PHYS 3010": {
     "name": "MODERN PHYSICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -264825,7 +264825,7 @@ export const REAL_COURSES = {
   },
   "PHYS 3030": {
     "name": "MODRN PHYSICS LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -264916,7 +264916,7 @@ export const REAL_COURSES = {
   },
   "PHYS 3210": {
     "name": "MECHANICS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -264965,7 +264965,7 @@ export const REAL_COURSES = {
   },
   "PHYS 3220": {
     "name": "MECHANICS II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265014,7 +265014,7 @@ export const REAL_COURSES = {
   },
   "PHYS 3310": {
     "name": "MATH METH IN PHYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265063,7 +265063,7 @@ export const REAL_COURSES = {
   },
   "PHYS 3510": {
     "name": "PHYS COMPUT SOFTW APP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265091,7 +265091,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4150": {
     "name": "EXPERMNTL PHYS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265140,7 +265140,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4210": {
     "name": "ELEC & MAGNETISM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265189,7 +265189,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4250": {
     "name": "PHOTONICS APPLICATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265217,7 +265217,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4350": {
     "name": "ADV MOD PHYS I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265245,7 +265245,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4360": {
     "name": "ADV MOD PHYSICS II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265273,7 +265273,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4600": {
     "name": "COMP BASED PHYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265301,7 +265301,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4650": {
     "name": "INTRO MODERN ASTROPHYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265350,7 +265350,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4750": {
     "name": "GALAXIES AND COSMOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265378,7 +265378,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265469,7 +265469,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265497,7 +265497,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4950": {
     "name": "SENIOR THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265735,7 +265735,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4951": {
     "name": "HONORS COLLEGE THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265763,7 +265763,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4955": {
     "name": "SENIOR THESIS CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265959,7 +265959,7 @@ export const REAL_COURSES = {
   },
   "PHYS 4980": {
     "name": "EXPERIMENT COURSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -265987,7 +265987,7 @@ export const REAL_COURSES = {
   },
   "PHYS 5500": {
     "name": "QUANTUM MECHAN 1",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -266015,7 +266015,7 @@ export const REAL_COURSES = {
   },
   "PHYS 5610": {
     "name": "MODERN PHYSICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -266106,7 +266106,7 @@ export const REAL_COURSES = {
   },
   "PHYS 5700": {
     "name": "COMPUTATIONAL PHYSICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -266134,7 +266134,7 @@ export const REAL_COURSES = {
   },
   "PHYS 5710": {
     "name": "ADV CLSSCL MECH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -266162,7 +266162,7 @@ export const REAL_COURSES = {
   },
   "PHYS 5720": {
     "name": "ELECTROMAG THEORY I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -266190,7 +266190,7 @@ export const REAL_COURSES = {
   },
   "PHYS 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -266428,7 +266428,7 @@ export const REAL_COURSES = {
   },
   "PHYS 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -266750,7 +266750,7 @@ export const REAL_COURSES = {
   },
   "PHYS 5920": {
     "name": "PROB LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -266799,7 +266799,7 @@ export const REAL_COURSES = {
   },
   "PHYS 5930": {
     "name": "PROB LIEU THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -266848,7 +266848,7 @@ export const REAL_COURSES = {
   },
   "PHYS 5941": {
     "name": "COLLOQUIUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -266876,7 +266876,7 @@ export const REAL_COURSES = {
   },
   "PHYS 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -266925,7 +266925,7 @@ export const REAL_COURSES = {
   },
   "PHYS 6110": {
     "name": "STATISTICAL MECH I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -266953,7 +266953,7 @@ export const REAL_COURSES = {
   },
   "PHYS 6510": {
     "name": "ADV QUANTUM THRY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -266981,7 +266981,7 @@ export const REAL_COURSES = {
   },
   "PHYS 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -267051,7 +267051,7 @@ export const REAL_COURSES = {
   },
   "PHYS 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -267121,7 +267121,7 @@ export const REAL_COURSES = {
   },
   "PHYS 6940": {
     "name": "INDV RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -267548,7 +267548,7 @@ export const REAL_COURSES = {
   },
   "PHYS 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -267891,7 +267891,7 @@ export const REAL_COURSES = {
   },
   "PRCH 4810": {
     "name": "PURCH & MAT MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -267940,7 +267940,7 @@ export const REAL_COURSES = {
   },
   "PRCH 4825": {
     "name": "SOURCE & SUPPLIER MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269102,7 +269102,7 @@ export const REAL_COURSES = {
   },
   "PSCI 2315": {
     "name": "HNRS US POL BEHAVIOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269151,7 +269151,7 @@ export const REAL_COURSES = {
   },
   "PSCI 2316": {
     "name": "HNRS US AND TEXAS GOVT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269221,7 +269221,7 @@ export const REAL_COURSES = {
   },
   "PSCI 2980": {
     "name": "EXPERIMENT COURSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269249,7 +269249,7 @@ export const REAL_COURSES = {
   },
   "PSCI 3165": {
     "name": "POLITICS & POP CULTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269277,7 +269277,7 @@ export const REAL_COURSES = {
   },
   "PSCI 3200": {
     "name": "AM LEGAL SYSTEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269305,7 +269305,7 @@ export const REAL_COURSES = {
   },
   "PSCI 3210": {
     "name": "U.S. SUPREME COURT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269333,7 +269333,7 @@ export const REAL_COURSES = {
   },
   "PSCI 3300": {
     "name": "POLITICAL RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269424,7 +269424,7 @@ export const REAL_COURSES = {
   },
   "PSCI 3310": {
     "name": "QUEST FOR JUSTICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269452,7 +269452,7 @@ export const REAL_COURSES = {
   },
   "PSCI 3320": {
     "name": "STATE AND CRITICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269480,7 +269480,7 @@ export const REAL_COURSES = {
   },
   "PSCI 3500": {
     "name": "HUMAN SECURITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269508,7 +269508,7 @@ export const REAL_COURSES = {
   },
   "PSCI 3600": {
     "name": "GOVT & POL AROUND WORLD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269557,7 +269557,7 @@ export const REAL_COURSES = {
   },
   "PSCI 3641": {
     "name": "POLITICS OF JAPAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269585,7 +269585,7 @@ export const REAL_COURSES = {
   },
   "PSCI 3700": {
     "name": "AREA POLITICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269613,7 +269613,7 @@ export const REAL_COURSES = {
   },
   "PSCI 3702": {
     "name": "LATIN AMERICAN POLITICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269641,7 +269641,7 @@ export const REAL_COURSES = {
   },
   "PSCI 3810": {
     "name": "INTERN RELATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269710,7 +269710,7 @@ export const REAL_COURSES = {
   },
   "PSCI 3933": {
     "name": "LEGAL INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269738,7 +269738,7 @@ export const REAL_COURSES = {
   },
   "PSCI 4200": {
     "name": "CON LAW DISCRIM&PWRS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269766,7 +269766,7 @@ export const REAL_COURSES = {
   },
   "PSCI 4330": {
     "name": "TOPICS POL THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269794,7 +269794,7 @@ export const REAL_COURSES = {
   },
   "PSCI 4490": {
     "name": "TOPICS PUB POLICY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269822,7 +269822,7 @@ export const REAL_COURSES = {
   },
   "PSCI 4820": {
     "name": "INTERNTL PROBLS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269871,7 +269871,7 @@ export const REAL_COURSES = {
   },
   "PSCI 4827": {
     "name": "NEGOTIATION & DIPLOMAC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269899,7 +269899,7 @@ export const REAL_COURSES = {
   },
   "PSCI 4830": {
     "name": "AMER FOREIGN POL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269927,7 +269927,7 @@ export const REAL_COURSES = {
   },
   "PSCI 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -269976,7 +269976,7 @@ export const REAL_COURSES = {
   },
   "PSCI 4933": {
     "name": "PSCI INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270004,7 +270004,7 @@ export const REAL_COURSES = {
   },
   "PSCI 4952": {
     "name": "PSCI CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270032,7 +270032,7 @@ export const REAL_COURSES = {
   },
   "PSCI 4953": {
     "name": "CAPSTONE INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270060,7 +270060,7 @@ export const REAL_COURSES = {
   },
   "PSCI 4954": {
     "name": "RESEARCH CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270130,7 +270130,7 @@ export const REAL_COURSES = {
   },
   "PSCI 5040": {
     "name": "PROSEM AM POL BEHAV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270179,7 +270179,7 @@ export const REAL_COURSES = {
   },
   "PSCI 5320": {
     "name": "QUANT RSCH METHOD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270249,7 +270249,7 @@ export const REAL_COURSES = {
   },
   "PSCI 5330": {
     "name": "TOPICS POL THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270277,7 +270277,7 @@ export const REAL_COURSES = {
   },
   "PSCI 5340": {
     "name": "SCOPE AND METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270326,7 +270326,7 @@ export const REAL_COURSES = {
   },
   "PSCI 5351": {
     "name": "FOUNDATIONS OF POL SCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270354,7 +270354,7 @@ export const REAL_COURSES = {
   },
   "PSCI 5390": {
     "name": "LAW & POLICY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270382,7 +270382,7 @@ export const REAL_COURSES = {
   },
   "PSCI 5615": {
     "name": "TOPICS COMP POLITICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270410,7 +270410,7 @@ export const REAL_COURSES = {
   },
   "PSCI 5810": {
     "name": "PROSEM INTERN REL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270438,7 +270438,7 @@ export const REAL_COURSES = {
   },
   "PSCI 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270466,7 +270466,7 @@ export const REAL_COURSES = {
   },
   "PSCI 5940": {
     "name": "GRADUATE INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270494,7 +270494,7 @@ export const REAL_COURSES = {
   },
   "PSCI 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270544,7 +270544,7 @@ export const REAL_COURSES = {
   },
   "PSCI 6000": {
     "name": "RESEARCH SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270572,7 +270572,7 @@ export const REAL_COURSES = {
   },
   "PSCI 6150": {
     "name": "AMERICAN PRESIDENCY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270600,7 +270600,7 @@ export const REAL_COURSES = {
   },
   "PSCI 6850": {
     "name": "HUMAN RIGHTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270628,7 +270628,7 @@ export const REAL_COURSES = {
   },
   "PSCI 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270698,7 +270698,7 @@ export const REAL_COURSES = {
   },
   "PSCI 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -270968,7 +270968,7 @@ export const REAL_COURSES = {
   },
   "PSYC 1630": {
     "name": "GEN PSY I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -271414,7 +271414,7 @@ export const REAL_COURSES = {
   },
   "PSYC 1650": {
     "name": "BIOLOGICAL PSYCHOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -271484,7 +271484,7 @@ export const REAL_COURSES = {
   },
   "PSYC 2317": {
     "name": "QUANTITATIVE METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -271533,7 +271533,7 @@ export const REAL_COURSES = {
   },
   "PSYC 2580": {
     "name": "HEALTH PSYCHOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -271561,7 +271561,7 @@ export const REAL_COURSES = {
   },
   "PSYC 2600": {
     "name": "INTERPERSONAL BEHAVIOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -271588,7 +271588,7 @@ export const REAL_COURSES = {
   },
   "PSYC 3000": {
     "name": "POSITIVE PSYCHOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -271616,7 +271616,7 @@ export const REAL_COURSES = {
   },
   "PSYC 3100": {
     "name": "SOCIAL PSYCHOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -271685,7 +271685,7 @@ export const REAL_COURSES = {
   },
   "PSYC 3300": {
     "name": "ADDICTIVE BEHAVIOR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -271734,7 +271734,7 @@ export const REAL_COURSES = {
   },
   "PSYC 3317": {
     "name": "QUANT METHOD LAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -271930,7 +271930,7 @@ export const REAL_COURSES = {
   },
   "PSYC 3490": {
     "name": "PSYC WOMEN GEN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -271979,7 +271979,7 @@ export const REAL_COURSES = {
   },
   "PSYC 3520": {
     "name": "INTRO IND ORG PSYC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272006,7 +272006,7 @@ export const REAL_COURSES = {
   },
   "PSYC 3530": {
     "name": "FORENSIC PSY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272054,7 +272054,7 @@ export const REAL_COURSES = {
   },
   "PSYC 3620": {
     "name": "DEVELOPMENTAL PSYCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272145,7 +272145,7 @@ export const REAL_COURSES = {
   },
   "PSYC 3640": {
     "name": "INTIMATE PARTNER CARE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272173,7 +272173,7 @@ export const REAL_COURSES = {
   },
   "PSYC 3650": {
     "name": "EXPERIMENTAL METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272453,7 +272453,7 @@ export const REAL_COURSES = {
   },
   "PSYC 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272544,7 +272544,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4020": {
     "name": "PSY DEATH & DYING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272572,7 +272572,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4030": {
     "name": "MULTICULTURAL PSYC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272621,7 +272621,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4040": {
     "name": "RACE IN THE U.S.",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272649,7 +272649,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4110": {
     "name": "INTERVIEWING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272677,7 +272677,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4510": {
     "name": "PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272705,7 +272705,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4520": {
     "name": "PERSONALITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272733,7 +272733,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4600": {
     "name": "HISTORY AND SYSTEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272803,7 +272803,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4610": {
     "name": "PSYCHOPATHOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272852,7 +272852,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4640": {
     "name": "PSYCHOPHYSIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272880,7 +272880,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4690": {
     "name": "INTRO LEARN & MEM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272908,7 +272908,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4820": {
     "name": "SENSATION PERCEPTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272936,7 +272936,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4830": {
     "name": "COGNITIVE PSYCHOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -272963,7 +272963,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4850": {
     "name": "RESRCH PSYC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -273033,7 +273033,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -273124,7 +273124,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -273152,7 +273152,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4950": {
     "name": "HONORS THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -273201,7 +273201,7 @@ export const REAL_COURSES = {
   },
   "PSYC 4951": {
     "name": "HONORS COLLEGE THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -273250,7 +273250,7 @@ export const REAL_COURSES = {
   },
   "PSYC 5100": {
     "name": "PSYCHOPTHLGY CHLD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -273278,7 +273278,7 @@ export const REAL_COURSES = {
   },
   "PSYC 5420": {
     "name": "ASSESSMENT I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -273348,7 +273348,7 @@ export const REAL_COURSES = {
   },
   "PSYC 5470": {
     "name": "VOCATIONAL PSYC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -273376,7 +273376,7 @@ export const REAL_COURSES = {
   },
   "PSYC 5640": {
     "name": "COGNITION & AFFECT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -273404,7 +273404,7 @@ export const REAL_COURSES = {
   },
   "PSYC 5680": {
     "name": "FOUND COUNSELING PSYCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -273453,7 +273453,7 @@ export const REAL_COURSES = {
   },
   "PSYC 5690": {
     "name": "LEGAL/ETHICAL PROF PRAC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -273481,7 +273481,7 @@ export const REAL_COURSES = {
   },
   "PSYC 5700": {
     "name": "QUAN METH I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -273530,7 +273530,7 @@ export const REAL_COURSES = {
   },
   "PSYC 5850": {
     "name": "SPORT/EXER PSYC PRACT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -273579,7 +273579,7 @@ export const REAL_COURSES = {
   },
   "PSYC 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -274046,7 +274046,7 @@ export const REAL_COURSES = {
   },
   "PSYC 5910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -274179,7 +274179,7 @@ export const REAL_COURSES = {
   },
   "PSYC 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -274711,7 +274711,7 @@ export const REAL_COURSES = {
   },
   "PSYC 6000": {
     "name": "PSYCHOTHERAPY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -274739,7 +274739,7 @@ export const REAL_COURSES = {
   },
   "PSYC 6030": {
     "name": "BIOLOGICAL BASES BEHAV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -274767,7 +274767,7 @@ export const REAL_COURSES = {
   },
   "PSYC 6060": {
     "name": "GROUP PSYCHOTHERAPY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -274795,7 +274795,7 @@ export const REAL_COURSES = {
   },
   "PSYC 6130": {
     "name": "ADDICTIVE BEHAVIORS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -274823,7 +274823,7 @@ export const REAL_COURSES = {
   },
   "PSYC 6460": {
     "name": "DIAGNOSTIC INTERVIEWS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -274872,7 +274872,7 @@ export const REAL_COURSES = {
   },
   "PSYC 6610": {
     "name": "INDEPENDENT RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -275216,7 +275216,7 @@ export const REAL_COURSES = {
   },
   "PSYC 6820": {
     "name": "PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -275391,7 +275391,7 @@ export const REAL_COURSES = {
   },
   "PSYC 6830": {
     "name": "PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -275503,7 +275503,7 @@ export const REAL_COURSES = {
   },
   "PSYC 6835": {
     "name": "RESEARCH PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -275594,7 +275594,7 @@ export const REAL_COURSES = {
   },
   "PSYC 6840": {
     "name": "PREDOC INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -275687,7 +275687,7 @@ export const REAL_COURSES = {
   },
   "PSYC 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -275904,7 +275904,7 @@ export const REAL_COURSES = {
   },
   "PSYC 6910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -275953,7 +275953,7 @@ export const REAL_COURSES = {
   },
   "PSYC 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -276443,7 +276443,7 @@ export const REAL_COURSES = {
   },
   "PUBH 1010": {
     "name": "INTRO PUBLIC HEALTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -276614,7 +276614,7 @@ export const REAL_COURSES = {
   },
   "PUBH 2015": {
     "name": "RESEARCH METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -276663,7 +276663,7 @@ export const REAL_COURSES = {
   },
   "PUBH 3010": {
     "name": "SOCIAL JUSTICE IN PH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -276690,7 +276690,7 @@ export const REAL_COURSES = {
   },
   "PUBH 3025": {
     "name": "ENVIRONMENTAL HEALTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -276717,7 +276717,7 @@ export const REAL_COURSES = {
   },
   "PUBH 3030": {
     "name": "GLOBAL PUBLIC HEALTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -276765,7 +276765,7 @@ export const REAL_COURSES = {
   },
   "PUBH 3040": {
     "name": "EPIDEMIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -276792,7 +276792,7 @@ export const REAL_COURSES = {
   },
   "PUBH 4020": {
     "name": "BIOSTATISTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -276903,7 +276903,7 @@ export const REAL_COURSES = {
   },
   "PUBH 4050": {
     "name": "PUBLIC HEALTH POLICY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -276952,7 +276952,7 @@ export const REAL_COURSES = {
   },
   "PUBH 4080": {
     "name": "PUBLIC HEALTH CAPS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -276979,7 +276979,7 @@ export const REAL_COURSES = {
   },
   "REAL 2100": {
     "name": "PRIN OF REAL EST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277069,7 +277069,7 @@ export const REAL_COURSES = {
   },
   "REAL 3100": {
     "name": "REAL EST AGENCY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277097,7 +277097,7 @@ export const REAL_COURSES = {
   },
   "REAL 4000": {
     "name": "REAL EST FINANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277146,7 +277146,7 @@ export const REAL_COURSES = {
   },
   "REAL 4200": {
     "name": "PROPERTY MANAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277174,7 +277174,7 @@ export const REAL_COURSES = {
   },
   "REAL 4300": {
     "name": "RE INVESTMENTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277202,7 +277202,7 @@ export const REAL_COURSES = {
   },
   "REAL 4400": {
     "name": "REAL VALUATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277230,7 +277230,7 @@ export const REAL_COURSES = {
   },
   "REAL 4800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277258,7 +277258,7 @@ export const REAL_COURSES = {
   },
   "REAL 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277286,7 +277286,7 @@ export const REAL_COURSES = {
   },
   "REAL 5400": {
     "name": "ADV REAL EST VALUATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277314,7 +277314,7 @@ export const REAL_COURSES = {
   },
   "REAL 5440": {
     "name": "ADV RE FIN & ANA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277342,7 +277342,7 @@ export const REAL_COURSES = {
   },
   "REAL 5760": {
     "name": "ADV RE INV ANA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277370,7 +277370,7 @@ export const REAL_COURSES = {
   },
   "REAL 5800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277398,7 +277398,7 @@ export const REAL_COURSES = {
   },
   "RESM 1950": {
     "name": "FOUNDATIONS OF RESM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277425,7 +277425,7 @@ export const REAL_COURSES = {
   },
   "RESM 2150": {
     "name": "LEADERSHIP IN RESM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277453,7 +277453,7 @@ export const REAL_COURSES = {
   },
   "RESM 3050": {
     "name": "OPER & LOG IN RESM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277480,7 +277480,7 @@ export const REAL_COURSES = {
   },
   "RESM 3450": {
     "name": "SOCIAL ISSUES IN RESM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277507,7 +277507,7 @@ export const REAL_COURSES = {
   },
   "RESM 4050": {
     "name": "MANAGEMENT IN RESM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277534,7 +277534,7 @@ export const REAL_COURSES = {
   },
   "RESM 4080": {
     "name": "LEGAL DIMENSIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277562,7 +277562,7 @@ export const REAL_COURSES = {
   },
   "RESM 4100": {
     "name": "INTERNSHIP IN RESM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277653,7 +277653,7 @@ export const REAL_COURSES = {
   },
   "RESM 4150": {
     "name": "CAPSTONE IN RESM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277681,7 +277681,7 @@ export const REAL_COURSES = {
   },
   "RESM 4180": {
     "name": "FACILITIES IN RESM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277709,7 +277709,7 @@ export const REAL_COURSES = {
   },
   "RESM 4190": {
     "name": "ECON & FINANCE IN RESM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277736,7 +277736,7 @@ export const REAL_COURSES = {
   },
   "RESM 4250": {
     "name": "MARKETING & SPORT REC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277763,7 +277763,7 @@ export const REAL_COURSES = {
   },
   "RESM 4900": {
     "name": "SPEC PROB RESM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277791,7 +277791,7 @@ export const REAL_COURSES = {
   },
   "RHAB 3000": {
     "name": "ACTIV LISTEN HELP PROF",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277860,7 +277860,7 @@ export const REAL_COURSES = {
   },
   "RHAB 3100": {
     "name": "DISABILITY & SOCIETY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277887,7 +277887,7 @@ export const REAL_COURSES = {
   },
   "RHAB 3900": {
     "name": "REHAB CASE MANAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277914,7 +277914,7 @@ export const REAL_COURSES = {
   },
   "RHAB 4100": {
     "name": "RHAB SRVCE DELVRY SYS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277941,7 +277941,7 @@ export const REAL_COURSES = {
   },
   "RHAB 4200": {
     "name": "ASPECTS OF DISAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277968,7 +277968,7 @@ export const REAL_COURSES = {
   },
   "RHAB 4300": {
     "name": "PSYCH REHAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -277995,7 +277995,7 @@ export const REAL_COURSES = {
   },
   "RHAB 4500": {
     "name": "ASSESSMENT IN RHAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278022,7 +278022,7 @@ export const REAL_COURSES = {
   },
   "RHAB 4700": {
     "name": "EMPLOYMENT SERVICES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278049,7 +278049,7 @@ export const REAL_COURSES = {
   },
   "RHAB 4880": {
     "name": "RHAB PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278076,7 +278076,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5700": {
     "name": "REHAB FOUNDATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278144,7 +278144,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5710": {
     "name": "MULTICULTURAL REHAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278171,7 +278171,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5719": {
     "name": "TRAUMA AND CRISIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278198,7 +278198,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5720": {
     "name": "COUNSELING THEORIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278226,7 +278226,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5721": {
     "name": "COUNSELING APPLICATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278253,7 +278253,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5722": {
     "name": "ADV RHAB COUN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278280,7 +278280,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5723": {
     "name": "GROUP WORK AND REHAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278307,7 +278307,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5732": {
     "name": "PRINCIPLES PSYCH REHAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278334,7 +278334,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5734": {
     "name": "PSYCHOPATHOLOGY REHAB",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278361,7 +278361,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5740": {
     "name": "REHAB ASSESSMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278389,7 +278389,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5770": {
     "name": "RESEARCH/PROGRAM EVAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278416,7 +278416,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5811": {
     "name": "RHAB PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278443,7 +278443,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5812": {
     "name": "RHAB INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278510,7 +278510,7 @@ export const REAL_COURSES = {
   },
   "RHAB 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278538,7 +278538,7 @@ export const REAL_COURSES = {
   },
   "RMIN 2500": {
     "name": "PERSONAL RISK MGNT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278629,7 +278629,7 @@ export const REAL_COURSES = {
   },
   "RMIN 3100": {
     "name": "INTRO TO RISK MGNT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278677,7 +278677,7 @@ export const REAL_COURSES = {
   },
   "RMIN 4300": {
     "name": "PROP LIAB RISK MGMT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278705,7 +278705,7 @@ export const REAL_COURSES = {
   },
   "RMIN 4600": {
     "name": "CORPORATE RISK MGNT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278733,7 +278733,7 @@ export const REAL_COURSES = {
   },
   "RMIN 4800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278761,7 +278761,7 @@ export const REAL_COURSES = {
   },
   "RMIN 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278831,7 +278831,7 @@ export const REAL_COURSES = {
   },
   "SENM 3500": {
     "name": "SPT GLOB MARKET PLACE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278859,7 +278859,7 @@ export const REAL_COURSES = {
   },
   "SENM 4240": {
     "name": "CORPORATE PARTNERSHIPS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278887,7 +278887,7 @@ export const REAL_COURSES = {
   },
   "SENM 4325": {
     "name": "FAN ENGAGEMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278915,7 +278915,7 @@ export const REAL_COURSES = {
   },
   "SENM 4870": {
     "name": "BUS PLANNING IN SEI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278943,7 +278943,7 @@ export const REAL_COURSES = {
   },
   "SENM 5001Z": {
     "name": "CAREER PREP FOR SENM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -278971,7 +278971,7 @@ export const REAL_COURSES = {
   },
   "SENM 5150": {
     "name": "MKTG PRAC SEI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279020,7 +279020,7 @@ export const REAL_COURSES = {
   },
   "SENM 5262": {
     "name": "INT'L BRAND STRAT SPTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279048,7 +279048,7 @@ export const REAL_COURSES = {
   },
   "SENM 5401": {
     "name": "TALENT MANAGEMENT-SEI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279097,7 +279097,7 @@ export const REAL_COURSES = {
   },
   "SENM 5490": {
     "name": "CONSULTING-SEI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279146,7 +279146,7 @@ export const REAL_COURSES = {
   },
   "SENM 5495": {
     "name": "BUSINESS PLANNING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279174,7 +279174,7 @@ export const REAL_COURSES = {
   },
   "SGNL 1010": {
     "name": "AMER SIGN LANG I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279349,7 +279349,7 @@ export const REAL_COURSES = {
   },
   "SGNL 2040": {
     "name": "AM SIGN LANG III",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279440,7 +279440,7 @@ export const REAL_COURSES = {
   },
   "SOCI 1510": {
     "name": "INTRO SOCIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279509,7 +279509,7 @@ export const REAL_COURSES = {
   },
   "SOCI 1520": {
     "name": "SOCIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279557,7 +279557,7 @@ export const REAL_COURSES = {
   },
   "SOCI 2050": {
     "name": "SOCIOLOGY OF SPRT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279585,7 +279585,7 @@ export const REAL_COURSES = {
   },
   "SOCI 3000": {
     "name": "MARRIAGE & FAMILY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279654,7 +279654,7 @@ export const REAL_COURSES = {
   },
   "SOCI 3110": {
     "name": "SOC MENTAL HEALTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279681,7 +279681,7 @@ export const REAL_COURSES = {
   },
   "SOCI 3120": {
     "name": "HEALTH AND ILLNESS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279730,7 +279730,7 @@ export const REAL_COURSES = {
   },
   "SOCI 3200": {
     "name": "SOCIOLGCL THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279757,7 +279757,7 @@ export const REAL_COURSES = {
   },
   "SOCI 3220": {
     "name": "QUAN DATA COLLECT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279785,7 +279785,7 @@ export const REAL_COURSES = {
   },
   "SOCI 3240": {
     "name": "QUAL RES METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279812,7 +279812,7 @@ export const REAL_COURSES = {
   },
   "SOCI 3280": {
     "name": "QUAN MTH SOC RSCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279839,7 +279839,7 @@ export const REAL_COURSES = {
   },
   "SOCI 3300": {
     "name": "URBAN SOCIOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279867,7 +279867,7 @@ export const REAL_COURSES = {
   },
   "SOCI 3330": {
     "name": "SOC INEQ & SOC STRAT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279914,7 +279914,7 @@ export const REAL_COURSES = {
   },
   "SOCI 3630": {
     "name": "DRUGS CRIME SOCTY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279942,7 +279942,7 @@ export const REAL_COURSES = {
   },
   "SOCI 3700": {
     "name": "SOCI OF RELIGION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -279969,7 +279969,7 @@ export const REAL_COURSES = {
   },
   "SOCI 3996": {
     "name": "HONORS RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -280018,7 +280018,7 @@ export const REAL_COURSES = {
   },
   "SOCI 4240": {
     "name": "SOC OF SEX",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -280045,7 +280045,7 @@ export const REAL_COURSES = {
   },
   "SOCI 4250": {
     "name": "GENDER AND SOCIETY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -280072,7 +280072,7 @@ export const REAL_COURSES = {
   },
   "SOCI 4260": {
     "name": "TOPICS IN SOCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -280163,7 +280163,7 @@ export const REAL_COURSES = {
   },
   "SOCI 4550": {
     "name": "SOC OF AGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -280212,7 +280212,7 @@ export const REAL_COURSES = {
   },
   "SOCI 4750": {
     "name": "WORLD POPULATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -280239,7 +280239,7 @@ export const REAL_COURSES = {
   },
   "SOCI 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -280541,7 +280541,7 @@ export const REAL_COURSES = {
   },
   "SOCI 4950": {
     "name": "SOCI INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -280569,7 +280569,7 @@ export const REAL_COURSES = {
   },
   "SOCI 5050": {
     "name": "SOCIOLOGICAL THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -280618,7 +280618,7 @@ export const REAL_COURSES = {
   },
   "SOCI 5210": {
     "name": "INTRO SOCIAL STAT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -280667,7 +280667,7 @@ export const REAL_COURSES = {
   },
   "SOCI 5260": {
     "name": "TOPICS IN SOCI",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -280695,7 +280695,7 @@ export const REAL_COURSES = {
   },
   "SOCI 5300": {
     "name": "SOCIAL INEQUALITIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -280744,7 +280744,7 @@ export const REAL_COURSES = {
   },
   "SOCI 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -281044,7 +281044,7 @@ export const REAL_COURSES = {
   },
   "SOCI 5940": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -281072,7 +281072,7 @@ export const REAL_COURSES = {
   },
   "SOCI 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -281205,7 +281205,7 @@ export const REAL_COURSES = {
   },
   "SOCI 6101": {
     "name": "CLASSICAL SOCI THEORY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -281233,7 +281233,7 @@ export const REAL_COURSES = {
   },
   "SOCI 6201": {
     "name": "QUANT RESEARCH METHODS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -281261,7 +281261,7 @@ export const REAL_COURSES = {
   },
   "SOCI 6501": {
     "name": "SOCIAL INEQUALITIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -281289,7 +281289,7 @@ export const REAL_COURSES = {
   },
   "SOCI 6900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -281610,7 +281610,7 @@ export const REAL_COURSES = {
   },
   "SOCI 6950": {
     "name": "DISSERTATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -281848,7 +281848,7 @@ export const REAL_COURSES = {
   },
   "SOWK 1450": {
     "name": "INTRO SOCIAL WORK",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -281896,7 +281896,7 @@ export const REAL_COURSES = {
   },
   "SOWK 2430": {
     "name": "SOCIAL WELFARE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -281945,7 +281945,7 @@ export const REAL_COURSES = {
   },
   "SOWK 3000": {
     "name": "FOUNDATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -281994,7 +281994,7 @@ export const REAL_COURSES = {
   },
   "SOWK 3500": {
     "name": "HBSE I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282022,7 +282022,7 @@ export const REAL_COURSES = {
   },
   "SOWK 3525": {
     "name": "VIOLENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282070,7 +282070,7 @@ export const REAL_COURSES = {
   },
   "SOWK 3610": {
     "name": "SOWK PRACTICE I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282098,7 +282098,7 @@ export const REAL_COURSES = {
   },
   "SOWK 3870": {
     "name": "SW RESEARCH & PRAC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282126,7 +282126,7 @@ export const REAL_COURSES = {
   },
   "SOWK 4000": {
     "name": "ETHICS IN PRACTICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282154,7 +282154,7 @@ export const REAL_COURSES = {
   },
   "SOWK 4325": {
     "name": "TRAUMA & SUBSTANCE USE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282181,7 +282181,7 @@ export const REAL_COURSES = {
   },
   "SOWK 4400": {
     "name": "PRACTICE II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282209,7 +282209,7 @@ export const REAL_COURSES = {
   },
   "SOWK 4430": {
     "name": "POLICY II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282237,7 +282237,7 @@ export const REAL_COURSES = {
   },
   "SOWK 4500": {
     "name": "HBSE II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282265,7 +282265,7 @@ export const REAL_COURSES = {
   },
   "SOWK 4540": {
     "name": "DIV IN HUMAN SERVICES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282292,7 +282292,7 @@ export const REAL_COURSES = {
   },
   "SOWK 4610": {
     "name": "SOWK PRACTICE III",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282320,7 +282320,7 @@ export const REAL_COURSES = {
   },
   "SOWK 4700": {
     "name": "CHILD WELFARE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282347,7 +282347,7 @@ export const REAL_COURSES = {
   },
   "SOWK 4725": {
     "name": "MENTAL HEALTH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282374,7 +282374,7 @@ export const REAL_COURSES = {
   },
   "SOWK 4870": {
     "name": "SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282423,7 +282423,7 @@ export const REAL_COURSES = {
   },
   "SOWK 4875": {
     "name": "PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282472,7 +282472,7 @@ export const REAL_COURSES = {
   },
   "SOWK 4880": {
     "name": "QUAN MTH SOC RSCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282500,7 +282500,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5110": {
     "name": "HBSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282527,7 +282527,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5200": {
     "name": "INDIVIDUALS & GROUPS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282555,7 +282555,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5210": {
     "name": "ORGS & COMMUNITIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282583,7 +282583,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5230": {
     "name": "ASSESSMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282611,7 +282611,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5240": {
     "name": "DIVERSITY PRACTICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282638,7 +282638,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5250": {
     "name": "INTERVENTIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282666,7 +282666,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5300": {
     "name": "ETHICS & POLICY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282693,7 +282693,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5330": {
     "name": "POLICY PRACTICE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282720,7 +282720,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5400": {
     "name": "RESEARCH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282748,7 +282748,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5410": {
     "name": "PROG ADMIN & EVAL",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282776,7 +282776,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5540": {
     "name": "CHILD MALTREATMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282803,7 +282803,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5570": {
     "name": "POLICY & AGING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282830,7 +282830,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5870": {
     "name": "FOUNDATION SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282858,7 +282858,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5875": {
     "name": "FOUNDATION PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282886,7 +282886,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5880": {
     "name": "ADVANCED SEMINAR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282935,7 +282935,7 @@ export const REAL_COURSES = {
   },
   "SOWK 5885": {
     "name": "ADVANCED PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -282984,7 +282984,7 @@ export const REAL_COURSES = {
   },
   "SPAN 1010": {
     "name": "ELEM SPANISH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -283366,7 +283366,7 @@ export const REAL_COURSES = {
   },
   "SPAN 1020": {
     "name": "ELEM SPANISH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -283540,7 +283540,7 @@ export const REAL_COURSES = {
   },
   "SPAN 1030": {
     "name": "REVIEW ELEMENTARY SPAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -283568,7 +283568,7 @@ export const REAL_COURSES = {
   },
   "SPAN 2040": {
     "name": "INTERM SPANISH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -283784,7 +283784,7 @@ export const REAL_COURSES = {
   },
   "SPAN 2050": {
     "name": "INTERM SPANISH",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -283937,7 +283937,7 @@ export const REAL_COURSES = {
   },
   "SPAN 3001": {
     "name": "ADV CONV NON NAT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -283986,7 +283986,7 @@ export const REAL_COURSES = {
   },
   "SPAN 3002": {
     "name": "ADV CONV NAT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284014,7 +284014,7 @@ export const REAL_COURSES = {
   },
   "SPAN 3003": {
     "name": "ADV GRAM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284062,7 +284062,7 @@ export const REAL_COURSES = {
   },
   "SPAN 3004": {
     "name": "ADV COMP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284089,7 +284089,7 @@ export const REAL_COURSES = {
   },
   "SPAN 3020": {
     "name": "INTRO SPAN TRANS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284117,7 +284117,7 @@ export const REAL_COURSES = {
   },
   "SPAN 3030": {
     "name": "SPAN AM SHORT STO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284145,7 +284145,7 @@ export const REAL_COURSES = {
   },
   "SPAN 3080": {
     "name": "SPAN LANG PROFIC EDUC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284173,7 +284173,7 @@ export const REAL_COURSES = {
   },
   "SPAN 3160": {
     "name": "LAT AM CULT/CIV",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284201,7 +284201,7 @@ export const REAL_COURSES = {
   },
   "SPAN 3510": {
     "name": "SPAN LAW ENFORCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284228,7 +284228,7 @@ export const REAL_COURSES = {
   },
   "SPAN 3540": {
     "name": "SPAN FOR TRAVEL & TOUR",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284256,7 +284256,7 @@ export const REAL_COURSES = {
   },
   "SPAN 3550": {
     "name": "SPAN MED PROF I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284284,7 +284284,7 @@ export const REAL_COURSES = {
   },
   "SPAN 4010": {
     "name": "MEXICAN CULTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284312,7 +284312,7 @@ export const REAL_COURSES = {
   },
   "SPAN 4080": {
     "name": "BUSINESS SPAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284340,7 +284340,7 @@ export const REAL_COURSES = {
   },
   "SPAN 4210": {
     "name": "SPAN PHON & PRON",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284368,7 +284368,7 @@ export const REAL_COURSES = {
   },
   "SPAN 4361": {
     "name": "LAT AM MEM MODERNITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284396,7 +284396,7 @@ export const REAL_COURSES = {
   },
   "SPAN 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284424,7 +284424,7 @@ export const REAL_COURSES = {
   },
   "SPDA 2012": {
     "name": "INTERNSHIP I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284472,7 +284472,7 @@ export const REAL_COURSES = {
   },
   "SPDA 3012": {
     "name": "INTERNSHIP II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284541,7 +284541,7 @@ export const REAL_COURSES = {
   },
   "SPDA 4012": {
     "name": "INTERNSHIP III",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284589,7 +284589,7 @@ export const REAL_COURSES = {
   },
   "STAT 3680": {
     "name": "APPLIED STATISTICS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284708,7 +284708,7 @@ export const REAL_COURSES = {
   },
   "TECM 1500": {
     "name": "NEW MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284735,7 +284735,7 @@ export const REAL_COURSES = {
   },
   "TECM 1600": {
     "name": "AI AT WORK",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -284762,7 +284762,7 @@ export const REAL_COURSES = {
   },
   "TECM 1700": {
     "name": "INTRO TO SCI & TECH WRIT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -285021,7 +285021,7 @@ export const REAL_COURSES = {
   },
   "TECM 2700": {
     "name": "TECHNICAL WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -286360,7 +286360,7 @@ export const REAL_COURSES = {
   },
   "TECM 3010": {
     "name": "PROFESSION TECH COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -286409,7 +286409,7 @@ export const REAL_COURSES = {
   },
   "TECM 3200": {
     "name": "INFO DESIGN ELEC MEDIA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -286437,7 +286437,7 @@ export const REAL_COURSES = {
   },
   "TECM 3550": {
     "name": "CONTENT STRATEGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -286465,7 +286465,7 @@ export const REAL_COURSES = {
   },
   "TECM 4010": {
     "name": "AI TECHCOMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -286493,7 +286493,7 @@ export const REAL_COURSES = {
   },
   "TECM 4100": {
     "name": "PROPOSAL WRITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -286521,7 +286521,7 @@ export const REAL_COURSES = {
   },
   "TECM 4180": {
     "name": "ADV TECH COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -286649,7 +286649,7 @@ export const REAL_COURSES = {
   },
   "TECM 4190": {
     "name": "TECHNICAL EDITING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -286738,7 +286738,7 @@ export const REAL_COURSES = {
   },
   "TECM 4250": {
     "name": "TECH PROCED & MAN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -286766,7 +286766,7 @@ export const REAL_COURSES = {
   },
   "TECM 4300": {
     "name": "USABILITY AND UX",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -286794,7 +286794,7 @@ export const REAL_COURSES = {
   },
   "TECM 4500": {
     "name": "CONTENT ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -286822,7 +286822,7 @@ export const REAL_COURSES = {
   },
   "TECM 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -286913,7 +286913,7 @@ export const REAL_COURSES = {
   },
   "TECM 4920": {
     "name": "COOP ED IN TECH COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -286941,7 +286941,7 @@ export const REAL_COURSES = {
   },
   "TECM 5170": {
     "name": "GRANTS AND PROPOSALS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287011,7 +287011,7 @@ export const REAL_COURSES = {
   },
   "TECM 5185": {
     "name": "PRINC TECH COMM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287060,7 +287060,7 @@ export const REAL_COURSES = {
   },
   "TECM 5195": {
     "name": "EDIT TECH DOC",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287109,7 +287109,7 @@ export const REAL_COURSES = {
   },
   "TECM 5640": {
     "name": "TECH COMM PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287137,7 +287137,7 @@ export const REAL_COURSES = {
   },
   "TECM 5740": {
     "name": "CONTENT ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287186,7 +287186,7 @@ export const REAL_COURSES = {
   },
   "TECM 5750": {
     "name": "USABILITY AND UX",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287235,7 +287235,7 @@ export const REAL_COURSES = {
   },
   "TECM 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287263,7 +287263,7 @@ export const REAL_COURSES = {
   },
   "THEA 1030": {
     "name": "LIGHTING AND SOUND I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287312,7 +287312,7 @@ export const REAL_COURSES = {
   },
   "THEA 1043": {
     "name": "COSTUME I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287361,7 +287361,7 @@ export const REAL_COURSES = {
   },
   "THEA 1046": {
     "name": "STAGECRAFT I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287410,7 +287410,7 @@ export const REAL_COURSES = {
   },
   "THEA 1050": {
     "name": "ACTING FUNDAMENTALS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287585,7 +287585,7 @@ export const REAL_COURSES = {
   },
   "THEA 1280": {
     "name": "STAGE MANAGEMENT I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287634,7 +287634,7 @@ export const REAL_COURSES = {
   },
   "THEA 1340": {
     "name": "AESTHETICS WORLD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287662,7 +287662,7 @@ export const REAL_COURSES = {
   },
   "THEA 1440": {
     "name": "PLAY ANALYSIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287689,7 +287689,7 @@ export const REAL_COURSES = {
   },
   "THEA 1700": {
     "name": "THEATRICAL DESIGN I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287759,7 +287759,7 @@ export const REAL_COURSES = {
   },
   "THEA 2051": {
     "name": "THEATRE VOICE I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287892,7 +287892,7 @@ export const REAL_COURSES = {
   },
   "THEA 2095": {
     "name": "STAGE PRODUCTION I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287941,7 +287941,7 @@ export const REAL_COURSES = {
   },
   "THEA 2340": {
     "name": "THEATRE APPRECIAT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -287968,7 +287968,7 @@ export const REAL_COURSES = {
   },
   "THEA 2351": {
     "name": "THEATRE MOVEMENT I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288101,7 +288101,7 @@ export const REAL_COURSES = {
   },
   "THEA 2380": {
     "name": "THEATRCL MAKEUP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288150,7 +288150,7 @@ export const REAL_COURSES = {
   },
   "THEA 3000": {
     "name": "ACTING FOR NON MAJORS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288178,7 +288178,7 @@ export const REAL_COURSES = {
   },
   "THEA 3030": {
     "name": "WORLD THTR TO 1700",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288205,7 +288205,7 @@ export const REAL_COURSES = {
   },
   "THEA 3043": {
     "name": "COSTUME CRAFTS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288254,7 +288254,7 @@ export const REAL_COURSES = {
   },
   "THEA 3050": {
     "name": "ACTING : REALISM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288387,7 +288387,7 @@ export const REAL_COURSES = {
   },
   "THEA 3095": {
     "name": "STAGE PRODUCTION II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288436,7 +288436,7 @@ export const REAL_COURSES = {
   },
   "THEA 3100": {
     "name": "DIRECTING I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288485,7 +288485,7 @@ export const REAL_COURSES = {
   },
   "THEA 3130": {
     "name": "LIGHTING II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288534,7 +288534,7 @@ export const REAL_COURSES = {
   },
   "THEA 3351": {
     "name": "THEATRE MOVEMENT II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288583,7 +288583,7 @@ export const REAL_COURSES = {
   },
   "THEA 3400": {
     "name": "THEA YNG AUDIENCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288632,7 +288632,7 @@ export const REAL_COURSES = {
   },
   "THEA 3700": {
     "name": "AUDITION FOR THE STAGE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288660,7 +288660,7 @@ export const REAL_COURSES = {
   },
   "THEA 3701": {
     "name": "SCENIC DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288709,7 +288709,7 @@ export const REAL_COURSES = {
   },
   "THEA 3910": {
     "name": "ACTORS ENSEMBLE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288758,7 +288758,7 @@ export const REAL_COURSES = {
   },
   "THEA 4000": {
     "name": "MUSICAL THEATRE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288807,7 +288807,7 @@ export const REAL_COURSES = {
   },
   "THEA 4046": {
     "name": "TECHNICAL DIRECTION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288856,7 +288856,7 @@ export const REAL_COURSES = {
   },
   "THEA 4051": {
     "name": "VOICE OVER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288883,7 +288883,7 @@ export const REAL_COURSES = {
   },
   "THEA 4095": {
     "name": "STAGE PRODUCTION III",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288932,7 +288932,7 @@ export const REAL_COURSES = {
   },
   "THEA 4110": {
     "name": "SCENE PAINTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -288981,7 +288981,7 @@ export const REAL_COURSES = {
   },
   "THEA 4112": {
     "name": "ADVANCE SCENE PAINTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289030,7 +289030,7 @@ export const REAL_COURSES = {
   },
   "THEA 4130": {
     "name": "LIGHTING III : DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289079,7 +289079,7 @@ export const REAL_COURSES = {
   },
   "THEA 4140": {
     "name": "ACTING : SHAKESPEARE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289128,7 +289128,7 @@ export const REAL_COURSES = {
   },
   "THEA 4143": {
     "name": "COSTUME DESIGN",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289177,7 +289177,7 @@ export const REAL_COURSES = {
   },
   "THEA 4260": {
     "name": "BROADWAY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289205,7 +289205,7 @@ export const REAL_COURSES = {
   },
   "THEA 4310": {
     "name": "ACTING CAMERA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289254,7 +289254,7 @@ export const REAL_COURSES = {
   },
   "THEA 4346": {
     "name": "DESIGN / TECH CAPSTONE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289282,7 +289282,7 @@ export const REAL_COURSES = {
   },
   "THEA 4370": {
     "name": "LATINX THEA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289310,7 +289310,7 @@ export const REAL_COURSES = {
   },
   "THEA 4395": {
     "name": "THEA & HOLOCAUST",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289338,7 +289338,7 @@ export const REAL_COURSES = {
   },
   "THEA 4600": {
     "name": "STAGE PERFORMANCE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289471,7 +289471,7 @@ export const REAL_COURSES = {
   },
   "THEA 4700": {
     "name": "BUSINESS OF ACTING",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289499,7 +289499,7 @@ export const REAL_COURSES = {
   },
   "THEA 4910": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289695,7 +289695,7 @@ export const REAL_COURSES = {
   },
   "THEA 4920": {
     "name": "THEATRE PRACTICUM",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289912,7 +289912,7 @@ export const REAL_COURSES = {
   },
   "THEA 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -289960,7 +289960,7 @@ export const REAL_COURSES = {
   },
   "TNTX 1100": {
     "name": "SECOND TEACH ED PREP I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -290030,7 +290030,7 @@ export const REAL_COURSES = {
   },
   "TNTX 1200": {
     "name": "SECOND TEACH ED PREP 2",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -290058,7 +290058,7 @@ export const REAL_COURSES = {
   },
   "TNTX 1300": {
     "name": "SECOND TEACH ED PREP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -290086,7 +290086,7 @@ export const REAL_COURSES = {
   },
   "TSIW 1300Z": {
     "name": "IRW NCBO",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -290660,7 +290660,7 @@ export const REAL_COURSES = {
   },
   "UCAR 1000Z": {
     "name": "CAREER READINESS SEMINAR I",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -291313,7 +291313,7 @@ export const REAL_COURSES = {
   },
   "UCAR 2000Z": {
     "name": "CAREER READINESS SEMINAR II",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -292120,7 +292120,7 @@ export const REAL_COURSES = {
   },
   "UCRS 1100": {
     "name": "LEARNING FOUNDATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -292149,7 +292149,7 @@ export const REAL_COURSES = {
   },
   "UCRS 1300": {
     "name": "EXPLORE MAJOR / CAREER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -292197,7 +292197,7 @@ export const REAL_COURSES = {
   },
   "UCRS 2100": {
     "name": "CAREER DEVELOPMENT",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -292288,7 +292288,7 @@ export const REAL_COURSES = {
   },
   "UCRS 2980": {
     "name": "EXPERIMENT COURSE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -292316,7 +292316,7 @@ export const REAL_COURSES = {
   },
   "UCRS 4600": {
     "name": "PRACTICUM LEADERSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -292344,7 +292344,7 @@ export const REAL_COURSES = {
   },
   "UCRS 4700": {
     "name": "SOC STUDIES TEACH MTHD",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -292372,7 +292372,7 @@ export const REAL_COURSES = {
   },
   "UCRS 4800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -292443,7 +292443,7 @@ export const REAL_COURSES = {
   },
   "UCRS 5800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -292470,7 +292470,7 @@ export const REAL_COURSES = {
   },
   "UGMT 1300": {
     "name": "DEV MATH TUTORIALS C",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293086,7 +293086,7 @@ export const REAL_COURSES = {
   },
   "WGST 2100": {
     "name": "INTRO WMS GNDR STUDIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293134,7 +293134,7 @@ export const REAL_COURSES = {
   },
   "WGST 2900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293162,7 +293162,7 @@ export const REAL_COURSES = {
   },
   "WGST 3100": {
     "name": "LGBTQ STUDIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293190,7 +293190,7 @@ export const REAL_COURSES = {
   },
   "WGST 3500": {
     "name": "FEMINIST FOUNDATIONS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293218,7 +293218,7 @@ export const REAL_COURSES = {
   },
   "WGST 3720": {
     "name": "WOMEN'S LITERATURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293246,7 +293246,7 @@ export const REAL_COURSES = {
   },
   "WGST 4350": {
     "name": "GENDER & GLOBALIZATION",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293274,7 +293274,7 @@ export const REAL_COURSES = {
   },
   "WGST 4800": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293344,7 +293344,7 @@ export const REAL_COURSES = {
   },
   "WGST 4900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293435,7 +293435,7 @@ export const REAL_COURSES = {
   },
   "WGST 5100": {
     "name": "FEM & WOM THEORIES",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293463,7 +293463,7 @@ export const REAL_COURSES = {
   },
   "WGST 5350": {
     "name": "GLOBALIZATION & GENDER",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293491,7 +293491,7 @@ export const REAL_COURSES = {
   },
   "WGST 5850": {
     "name": "INTERNSHIP",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293561,7 +293561,7 @@ export const REAL_COURSES = {
   },
   "WGST 5900": {
     "name": "SPECIAL PROBLEMS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293651,7 +293651,7 @@ export const REAL_COURSES = {
   },
   "WGST 5950": {
     "name": "THESIS",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293742,7 +293742,7 @@ export const REAL_COURSES = {
   },
   "WLLC 3010": {
     "name": "GLOBAL DIVERSITY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293769,7 +293769,7 @@ export const REAL_COURSES = {
   },
   "WLLC 3020": {
     "name": "LING LANDSCAPES IN USA",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293796,7 +293796,7 @@ export const REAL_COURSES = {
   },
   "WLLC 3600": {
     "name": "JAPANESE POP CULTURE",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293824,7 +293824,7 @@ export const REAL_COURSES = {
   },
   "WLLC 3700": {
     "name": "CLASSICAL MYTHOLOGY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {
@@ -293852,7 +293852,7 @@ export const REAL_COURSES = {
   },
   "XPTH 1001": {
     "name": "COLLIN PATHWAY",
-    "credits": 3,
+    "credits": null,
     "verified": true,
     "sections": [
       {

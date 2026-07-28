@@ -197,7 +197,7 @@ export function CourseGroup({ group, color, eliminated, selected, typeFilter, se
             {unverified && <span className="tag tag-accent-2">Verify in myUNT</span>}
           </div>
           <div className="text-muted" style={{fontSize:12,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>
-            {isAlt ? `${group.courses.length} options` : course?.name}{course?.credits?` · ${course.credits} hrs`:''} · {visible.length} section{visible.length===1?'':'s'}
+            {isAlt ? `${group.courses.length} options` : course?.name}{course?.credits!=null?` · ${course.credits} hrs`:' · credits unknown'} · {visible.length} section{visible.length===1?'':'s'}
           </div>
         </div>
         <button className="btn btn-secondary btn-sm" title="Compare professors side by side"
@@ -887,6 +887,7 @@ export default function App() {
               </h3>
               <span className="text-muted" style={{fontSize:13}}>
                 {sched.totalCredits} credit hour{sched.totalCredits===1?'':'s'} · {chosen.length} class{chosen.length===1?'':'es'}
+                {sched.unknownCredits>0 && <span style={{color:'var(--color-accent-2)'}}> · {sched.unknownCredits} with unknown credit hours</span>}
                 {sched.totalCredits>19 && <span style={{color:'var(--color-danger)'}}> · over the 19-hour max</span>}
                 {tamsMode && sched.totalCredits>0 && sched.totalCredits<12 && <span style={{color:'var(--color-accent-2)'}}> · under the TAMS 12-hour minimum</span>}
               </span>
