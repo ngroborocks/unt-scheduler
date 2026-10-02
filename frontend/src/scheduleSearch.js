@@ -44,7 +44,25 @@ export const DEFAULT_PREFS = {
   enforceTAMS:  false,  // hard-drop schedules that break TAMS rules
   campus:       'all',  // 'all' | 'denton' | 'frisco' — set by the header switch, not the modal
   noOnline:     false,  // drop every fully online section (TAMS mode), no exceptions
+  shuffleSeed:  null,   // per-visitor seed; null = no shuffle (deterministic, for tests)
 };
+
+// ─── SHUFFLE ─────────────────────────────────────────────────────────────────
+// If every student got the same #1 schedule, the same sections would fill
+// first. Each visitor gets a random seed (kept in their browser), and every
+// schedule gets a small, stable nudge from it — the same schedule always gets
+// the same nudge for the same visitor, so options don't reshuffle on each
+// click, but two students with near-equal options see them in different orders.
+export const SHUFFLE_POINTS = 3; // nudge is within ±3 points: reorders near-ties only
+
+// Deterministic 0..1 from (seed, key) — FNV-1a, then a final avalanche.
+export function seededRandom(seed, key) {
+  let h = 2166136261 ^ (seed >>> 0);
+  const str = String(key);
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  h ^= h >>> 16; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
 
 // Campus switch. Sections are Frisco when any meeting is there (import-term.js);
 // everything else in person is Denton. Fully online sections aren't on either
@@ -333,7 +351,14 @@ export function generateSchedules(groups, eliminated = {}, prefs = {}, rmpScores
     stats.feasible++;
     const picked = assigned.map(i => options[i]);
     const metrics = measure(picked, rmpScores);
-    const { total, parts } = scoreOf(metrics, P);
+    const { total: base, parts } = scoreOf(metrics, P);
+    let total = base;
+    if (P.shuffleSeed != null) {
+      const key = picked.map(o => o.section.id).sort().join('|');
+      const nudge = (seededRandom(P.shuffleSeed, key) * 2 - 1) * SHUFFLE_POINTS;
+      total += nudge;
+      parts.push({ label: 'Shuffle (so not everyone gets the same pick)', points: nudge, detail: `±${SHUFFLE_POINTS} max` });
+    }
     if (pool.length >= KEEP && total <= worstKept) return; // can't make the cut
     pool.push({ indices: assigned.slice(), picked, metrics, score: total, parts });
     if (pool.length >= KEEP * 2) prune();

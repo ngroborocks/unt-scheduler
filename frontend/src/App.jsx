@@ -5,7 +5,7 @@ import { ensureCatalog, prefetchSubject, catalogMeta } from './catalog.js';
 import { useScheduler } from './useScheduler.js';
 import { useTheme } from './useTheme.js';
 import { validateTAMS } from './tamsRules.js';
-import { DEFAULT_PREFS, campusAllows } from './scheduleSearch.js';
+import { DEFAULT_PREFS, campusAllows, seededRandom } from './scheduleSearch.js';
 import { CookieModal } from './CookieModal.jsx';
 
 const DAY_LABELS = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
@@ -35,6 +35,18 @@ const CAL_H = 46, HDR_H = 26;
 
 // Course block fills. Deep, desaturated hues that hold white text in both
 // themes and sit alongside the green without fighting it.
+// This visitor's shuffle seed — random once, then kept, so their section lists
+// and schedule options stay in a stable order for them but differ from other
+// students' (see SHUFFLE in scheduleSearch.js).
+const SHUFFLE_SEED = (() => {
+  const fresh = () => Math.floor(Math.random() * 2 ** 31);
+  try {
+    let v = Number(localStorage.getItem('unt_shuffle_seed'));
+    if (!Number.isInteger(v) || v <= 0) { v = fresh() || 1; localStorage.setItem('unt_shuffle_seed', String(v)); }
+    return v;
+  } catch { return fresh(); }
+})();
+
 const COLORS = ['#1B6B3A','#1A5C7A','#6B3A1B','#5C1A6B','#1B4A6B','#6B5C1A','#1A6B5C','#6B1A3A','#3A6B1B','#6B1A5C'];
 
 // Schedule options are numbered from 1: index 0 -> "1", 39 -> "40".
@@ -219,7 +231,10 @@ export function CourseGroup({ group, color, eliminated, selected, typeFilter, se
   const [rmpMap, setRmpMap] = useState({});
 
   const allSections = useMemo(
-    () => group.courses.flatMap(c => (c.sections||[]).map(s => ({...s, courseKey:c.key}))),
+    // Shuffled per visitor so students don't all scroll to — and grab — the same
+    // first few sections. Alternate courses ("HIST 2610, HIST 2620") stay grouped.
+    () => group.courses.flatMap(c => (c.sections||[]).map(s => ({...s, courseKey:c.key}))
+      .sort((a, b) => seededRandom(SHUFFLE_SEED, a.id) - seededRandom(SHUFFLE_SEED, b.id))),
     [group],
   );
 
@@ -1176,7 +1191,7 @@ export default function App() {
   },[sched,showToast]);
 
   const handleRmpLoaded = useCallback((name,rmp)=>{ setRmpScores(p=>({...p,[name]:rmp})); },[]);
-  const handleGenerate  = useCallback(prefs=>sched.runSearch({...prefs, campus, noOnline:tamsMode},rmpScores),[sched,rmpScores,campus,tamsMode]);
+  const handleGenerate  = useCallback(prefs=>sched.runSearch({...prefs, campus, noOnline:tamsMode, shuffleSeed:SHUFFLE_SEED},rmpScores),[sched,rmpScores,campus,tamsMode]);
 
   // Everything currently on the calendar, for the header line and rail.
   const chosen = useMemo(()=>{
