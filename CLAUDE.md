@@ -2,7 +2,7 @@
 
 Unofficial schedule builder for UNT students (built for TAMS). Live at
 https://unt-schedualer.onrender.com — a **Render Static Site** deployed from `main`
-of github.com/ngroborocks/unt-schedualer. Every push to `main` redeploys.
+of github.com/ngroborocks/unt-scheduler (renamed from unt-schedualer; the Render URL kept the old spelling). Every push to `main` redeploys.
 
 ## Layout
 
@@ -60,6 +60,7 @@ unt-schedualer/
 - Conflicts: sections in non-overlapping date windows (8-week halves, winter session) don't clash; Denton↔Frisco same-day needs 60 min (`CAMPUS_TRAVEL_MIN`).
 - Schedule options are numbered 1, 2, 3… via `optionLabel()` in `App.jsx`; use it rather than formatting the number inline.
 - Campus switch (All / Denton / Frisco) and TAMS mode filter both the course list and the solver through `campusAllows()` / `noOnline` in `scheduleSearch.js`. TAMS mode = Denton only, no fully online sections.
+- Calendar export: `calendarEvents()` / `buildICS()` in `App.jsx` (RFC 5545: UID, DTSTAMP, VTIMEZONE, escaping, folding; UNTIL in UTC). The calendar grid stretches past 7 AM–9 PM and adds Sat/Sun only when a picked class needs it.
 - Print: `@media print` in `index.css` forces the light palette; course blocks use class `cal-block`; `.print-only` content is hidden on screen.
 - Line endings: Windows checkout with autocrlf; don't make whitespace-only commits.
 - Before pushing UI changes: `npm run build`, then open `npm run preview` and check light + dark, phone width, and print preview.

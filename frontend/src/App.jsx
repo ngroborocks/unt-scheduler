@@ -27,7 +27,10 @@ function sessionLabel(sec) {
              : sec.session;
   return name + range;
 }
-const HOURS = Array.from({ length: 14 }, (_, i) => i + 7);
+// Default grid: 7 AM–9 PM, Mon–Fri. The calendar stretches past that when a
+// picked class needs it (evening classes run to 9:50 PM; a few meet on weekends).
+const CAL_FIRST_H = 7, CAL_LAST_H = 21;
+const WEEKEND = ['Saturday','Sunday'];
 const CAL_H = 46, HDR_H = 26;
 
 // Course block fills. Deep, desaturated hues that hold white text in both
@@ -340,14 +343,16 @@ export function Calendar({ groups, selected, colorMap, tamsMode }) {
     for (const m of sec.meetings||[]) {
       if(!m.days?.length) continue;
       for (const day of m.days) {
-        const ci = DAY_LABELS.indexOf(day);
-        if(ci<0) continue;
-        blocks.push({ci,startH:m.startH,startM:m.startM,endH:m.endH,endM:m.endM,
-          courseKey:ck,instructor:sec.instructor,room:m.room,component:m.component,color,
+        blocks.push({day,startH:m.startH,startM:m.startM,endH:m.endH,endM:m.endM,
+          courseKey:ck,num:sec.num,crn:sec.crn,instructor:m.instructor||sec.instructor,room:m.room,component:m.component,color,
           isRec:m.component&&m.component!=='Lecture'&&m.component!=='Online'});
       }
     }
   }
+  const days   = [...DAY_LABELS, ...WEEKEND.filter(d => blocks.some(b => b.day === d))];
+  const firstH = Math.min(CAL_FIRST_H, ...blocks.map(b => b.startH));
+  const lastH  = Math.max(CAL_LAST_H, ...blocks.map(b => b.endH + (b.endM > 0 ? 1 : 0)));
+  const HOURS  = Array.from({ length: lastH - firstH }, (_, i) => i + firstH);
 
   return (
     <div className="card blueprint print-cal" style={{padding:'var(--space-4)',overflow:'auto'}}>
@@ -358,26 +363,26 @@ export function Calendar({ groups, selected, colorMap, tamsMode }) {
             <div key={h} className="mono text-muted" style={{height:CAL_H,fontSize:10,textAlign:'right',paddingRight:8,transform:'translateY(-6px)'}}>{fmtHour(h)}</div>
           ))}
         </div>
-        {DAY_LABELS.map((day,di)=>(
+        {days.map((day,di)=>(
           <div key={day} style={{flex:1,borderLeft:'1px solid var(--color-divider)',position:'relative',minWidth:0}}>
             <div className="text-muted" style={{height:HDR_H,display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight:600,textTransform:'uppercase',letterSpacing:'.08em',borderBottom:'1px solid var(--color-divider)'}}>{day.slice(0,3)}</div>
             <div style={{height:HOURS.length*CAL_H,background:`repeating-linear-gradient(to bottom, var(--grid-line) 0 1px, transparent 1px ${CAL_H}px)`}}/>
             {di===0 && tamsMode && (
-              <div style={{position:'absolute',top:HDR_H+(17-7)*CAL_H+1,height:CAL_H-2,left:3,right:3,
+              <div style={{position:'absolute',top:HDR_H+(17-firstH)*CAL_H+1,height:CAL_H-2,left:3,right:3,
                 background:'var(--color-violet-soft)',borderRadius:'var(--radius-sm)',border:'1px dashed var(--color-violet-line)',padding:'3px 5px',zIndex:1,pointerEvents:'none'}}>
                 <div style={{fontSize:9,fontWeight:700,color:'var(--color-violet)'}}>TAMS Seminar</div>
               </div>
             )}
-            {blocks.filter(b=>b.ci===di).map((b,i)=>{
-              const top = HDR_H+(b.startH-7)*CAL_H+(b.startM/60)*CAL_H;
-              const h = Math.max((HDR_H+(b.endH-7)*CAL_H+(b.endM/60)*CAL_H)-top, 20);
+            {blocks.filter(b=>b.day===day).map((b,i)=>{
+              const top = HDR_H+(b.startH-firstH)*CAL_H+(b.startM/60)*CAL_H;
+              const h = Math.max((HDR_H+(b.endH-firstH)*CAL_H+(b.endM/60)*CAL_H)-top, 20);
               return (
-                <div key={i} className="cal-block" title={`${b.courseKey}${b.isRec?` (${b.component})`:''}\n${b.instructor}\n${b.room}\n${fmtTime(b.startH,b.startM)}–${fmtTime(b.endH,b.endM)}`}
+                <div key={i} className="cal-block" title={`${b.courseKey} · Section ${b.num}${b.isRec?` (${b.component})`:''}\nClass # ${(b.crn||'').split('+').join(', ')}\n${b.instructor}\n${b.room}\n${fmtTime(b.startH,b.startM)}–${fmtTime(b.endH,b.endM)}`}
                   style={{position:'absolute',top:top+1,height:h-2,left:3,right:3,background:b.color,
                     opacity:b.isRec?.8:1,borderRadius:'var(--radius-sm)',padding:'3px 6px',overflow:'hidden',zIndex:2,
                     border:b.isRec?'1.5px dashed rgba(255,255,255,.45)':'none'}}>
                   <div style={{fontSize:10,fontWeight:700,color:'#fff',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>
-                    {b.courseKey}{b.isRec?' ·Rec':''}
+                    {b.courseKey} <span style={{fontWeight:500,opacity:.85}}>§{b.num}</span>{b.isRec?' ·Rec':''}
                   </div>
                   {h>34 && <div style={{fontSize:9,color:'rgba(255,255,255,.78)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{b.instructor.split(' ').pop()}</div>}
                   {h>50 && <div style={{fontSize:9,color:'rgba(255,255,255,.66)'}}>{b.room}</div>}
@@ -659,7 +664,7 @@ const INTRO_STEPS = [
     body: <>Click <b>Build my schedule</b>. It checks every combination, skips anything that clashes (including Denton ↔ Frisco travel), and ranks the rest by your preferences — no early mornings, fewer days, better professors…</>,
     tip: <>Flip through options with <b>‹ ›</b> or the arrow keys, or compare them in the <b>Schedule options</b> table. You can also click <b>Add</b> on sections yourself.</> },
   { title: 'Save it and register',
-    body: <><b>Export .ics</b> adds your classes to Google, Apple or Outlook calendar with the real semester dates. <b>Print</b> gives you the calendar plus a list of class numbers to enter in myUNT.</>,
+    body: <><b>Add to calendar</b> downloads a file for Google, Apple or Outlook Calendar with the real semester dates, plus step-by-step import help. <b>Print</b> gives you the calendar plus a list of class numbers to enter in myUNT.</>,
     tip: <>This is an unofficial student tool — seats change, so always confirm in myUNT before you register.</> },
 ];
 
@@ -709,15 +714,20 @@ function IntroGuide({ onClose }) {
   );
 }
 
-// ─── PRINT-ONLY SECTION LIST ─────────────────────────────────────────────────
-// Hidden on screen. On paper it sits under the calendar so the printout has the
-// class numbers you type into myUNT, plus times, rooms and instructors.
-function PrintSections({ chosen, term }) {
+// ─── SECTION LIST ────────────────────────────────────────────────────────────
+// Under the calendar on screen and on paper: the class numbers you type into
+// myUNT, plus times, rooms and instructors — and online classes, which have no
+// block on the calendar.
+function SectionsList({ chosen, term }) {
   const rows = [...chosen].sort((a,b)=>a.courseKey.localeCompare(b.courseKey));
   return (
-    <div className="print-only print-sections" style={{marginTop:14}}>
-      <div style={{fontWeight:700,fontSize:13,marginBottom:6}}>Sections{term?` · ${term}`:''}</div>
-      <table className="table" style={{width:'100%',fontSize:11}}>
+    <div className="card elev-sm print-sections" style={{marginTop:'var(--space-3)',gap:6}}>
+      <div style={{display:'flex',alignItems:'baseline',justifyContent:'space-between',gap:8,flexWrap:'wrap'}}>
+        <div className="card-title" style={{margin:0}}>Your sections{term?` · ${term}`:''}</div>
+        <span className="text-muted" style={{fontSize:11}}>Enter the <b>Class #</b> in myUNT to register</span>
+      </div>
+      <div style={{overflowX:'auto'}}>
+      <table className="table" style={{width:'100%',fontSize:11.5}}>
         <thead><tr><th>Course</th><th>Section</th><th>Class #</th><th>Instructor</th><th>Meets</th><th>Room</th></tr></thead>
         <tbody>
           {rows.map(({ sec, courseKey }) => {
@@ -731,23 +741,24 @@ function PrintSections({ chosen, term }) {
             const when = sessionLabel(sec);
             return (
               <tr key={sec.id}>
-                <td><b>{courseKey}</b></td>
-                <td className="mono">{sec.num}</td>
+                <td style={{whiteSpace:'nowrap'}}><b>{courseKey}</b></td>
+                <td className="mono" style={{whiteSpace:'nowrap'}}>{sec.num}</td>
                 <td className="mono">{(sec.crn||'').split('+').join(', ')}</td>
                 <td>{sec.instructor}{sec.coInstructors?.length?` (+${sec.coInstructors.join(', ')})`:''}</td>
                 <td>{meets}{when?` · ${when}`:''}</td>
-                <td>{rooms}</td>
+                <td>{rooms}{sec.campus==='Frisco' && <b> · Frisco</b>}</td>
               </tr>
             );
           })}
         </tbody>
       </table>
-      <div style={{fontSize:9.5,color:'#666',marginTop:6}}>Unofficial — confirm sections and seats in myUNT before registering.</div>
+      </div>
+      <div className="text-muted" style={{fontSize:10}}>Unofficial — confirm sections and seats in myUNT before registering.</div>
     </div>
   );
 }
 
-// ─── ICS EXPORT ──────────────────────────────────────────────────────────────
+// ─── CALENDAR EXPORT (.ics) ──────────────────────────────────────────────────
 // First date on/after `startIso` that falls on one of `days`. DTSTART must be a
 // real class day, or calendar apps add a phantom extra class on the start date.
 function firstClassDay(startIso, days) {
@@ -758,34 +769,198 @@ function firstClassDay(startIso, days) {
   return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
 }
 
-function doExportICS(groups, selected, meta) {
-  const byday = {Monday:'MO',Tuesday:'TU',Wednesday:'WE',Thursday:'TH',Friday:'FR',Saturday:'SA',Sunday:'SU'};
-  const pad = n => String(n).padStart(2,'0');
-  // Term window from the catalog; a section's own dates (8-week, winter) win.
+// "ELECTR & MAGNET" -> "Electr & Magnet" (the feed's titles are all caps)
+const titleCase = s => String(s||'').toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase())
+  .replace(/\b(Ii|Iii|Iv)\b/g, r => r.toUpperCase());
+
+// RFC 5545 text escaping and 75-octet line folding — without these, commas or
+// semicolons in a room or name break the import in Outlook and Apple Calendar.
+const icsText = s => String(s ?? '').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function icsFold(line) {
+  const bytes = new TextEncoder().encode(line);
+  if (bytes.length <= 75) return line;
+  const out = []; let cur = '', curLen = 0;
+  for (const ch of line) {
+    const n = new TextEncoder().encode(ch).length;
+    if (curLen + n > (out.length ? 74 : 75)) { out.push(cur); cur = ''; curLen = 0; }
+    cur += ch; curLen += n;
+  }
+  out.push(cur);
+  return out.join('\r\n ');
+}
+
+// Central time, with US daylight-saving rules, so every calendar app places the
+// classes at the right local time (Outlook and Apple need this block spelled out).
+const VTIMEZONE_CHICAGO = [
+  'BEGIN:VTIMEZONE','TZID:America/Chicago',
+  'BEGIN:DAYLIGHT','TZOFFSETFROM:-0600','TZOFFSETTO:-0500','TZNAME:CDT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT',
+  'BEGIN:STANDARD','TZOFFSETFROM:-0500','TZOFFSETTO:-0600','TZNAME:CST','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD',
+  'END:VTIMEZONE',
+];
+
+// Everything on the calendar, as weekly events + the classes that can't be
+// events (online/asynchronous or time TBA). Shared by the preview and the file.
+function calendarEvents(groups, selected, meta) {
   const termStart = meta?.termStart || '2027-01-11', termEnd = meta?.termEnd || '2027-05-07';
-  let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//UNT Schedule Builder//EN\r\n';
+  const events = [], skipped = [];
   for (const [gid,sid] of Object.entries(selected)) {
     const g = groups.find(x=>x.groupId===gid); if(!g) continue;
-    let sec=null, ck=null;
-    for (const c of g.courses) { sec=c.sections?.find(s=>s.id===sid); if(sec){ck=c.key;break;} }
+    let sec=null, course=null;
+    for (const c of g.courses) { sec=c.sections?.find(s=>s.id===sid); if(sec){course=c;break;} }
     if(!sec) continue;
-    for (const m of sec.meetings||[]) {
-      if(!m.days?.length) continue;
-      const days = m.days.map(d=>byday[d]).filter(Boolean).join(',');
-      ics += `BEGIN:VEVENT\r\nSUMMARY:${ck}${m.component&&m.component!=='Lecture'?` (${m.component})`:''}\r\n`;
-      const start = sec.dates?.start || termStart, end = sec.dates?.end || termEnd;
-      const first = firstClassDay(start, m.days);
-      ics += `DTSTART;TZID=America/Chicago:${first}T${pad(m.startH)}${pad(m.startM)}00\r\n`;
-      ics += `DTEND;TZID=America/Chicago:${first}T${pad(m.endH)}${pad(m.endM)}00\r\n`;
-      ics += `RRULE:FREQ=WEEKLY;BYDAY=${days};UNTIL=${end.replace(/-/g,'')}T235959Z\r\n`;
-      ics += `LOCATION:${m.room}\r\nDESCRIPTION:${ck} – ${m.instructor||sec.instructor} | CRN ${sec.crn}\r\nEND:VEVENT\r\n`;
+    const timed = (sec.meetings||[]).filter(m=>m.days?.length);
+    if (!timed.length) {
+      skipped.push({ courseKey:course.key, num:sec.num, why: sec.type==='online' ? 'online, no set meeting time' : 'meeting time not posted yet' });
+      continue;
     }
+    // A section's own dates (8-week halves, winter session) win over the term's.
+    const start = sec.dates?.start || termStart, end = sec.dates?.end || termEnd;
+    timed.forEach((m, i) => {
+      const part = m.component && m.component!=='Lecture' ? m.component : null;
+      const room = m.room && m.room!=='TBA' ? m.room : 'Room TBA';
+      events.push({
+        uid: `${sec.id}-${i}@unt-schedule-builder`,
+        courseKey: course.key, name: titleCase(course.name), part, num: sec.num, crn: sec.crn,
+        instructor: m.instructor || sec.instructor, room, campus: m.campus || sec.campus || null,
+        days: m.days, startH:m.startH, startM:m.startM, endH:m.endH, endM:m.endM, start, end,
+      });
+    });
   }
-  ics += 'END:VCALENDAR';
+  events.sort((a,b)=>a.courseKey.localeCompare(b.courseKey) || (a.part?1:0)-(b.part?1:0));
+  return { events, skipped };
+}
+
+function buildICS(events, meta) {
+  const byday = {Monday:'MO',Tuesday:'TU',Wednesday:'WE',Thursday:'TH',Friday:'FR',Saturday:'SA',Sunday:'SU'};
+  const pad = n => String(n).padStart(2,'0');
+  const stamp = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UNT Schedule Builder//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    `X-WR-CALNAME:${icsText(`UNT ${meta?.term || 'Classes'}`)}`,'X-WR-TIMEZONE:America/Chicago', ...VTIMEZONE_CHICAGO];
+  for (const e of events) {
+    const first = firstClassDay(e.start, e.days);
+    // UNTIL must be UTC when DTSTART has a TZID. 04:59:59Z the next day is
+    // 11:59 PM CDT / 10:59 PM CST on the last day, so a late class still counts.
+    const until = new Date(e.end+'T12:00:00Z'); until.setUTCDate(until.getUTCDate()+1);
+    const untilStr = until.toISOString().slice(0,10).replace(/-/g,'') + 'T045959Z';
+    const where = e.campus==='Frisco' ? `${e.room}, UNT Frisco` : `${e.room}, UNT Denton`;
+    L.push('BEGIN:VEVENT', `UID:${e.uid}`, `DTSTAMP:${stamp}`,
+      `SUMMARY:${icsText(`${e.courseKey}${e.part?` ${e.part}`:''} · ${e.name}`)}`,
+      `DTSTART;TZID=America/Chicago:${first}T${pad(e.startH)}${pad(e.startM)}00`,
+      `DTEND;TZID=America/Chicago:${first}T${pad(e.endH)}${pad(e.endM)}00`,
+      `RRULE:FREQ=WEEKLY;BYDAY=${e.days.map(d=>byday[d]).filter(Boolean).join(',')};UNTIL=${untilStr}`,
+      `LOCATION:${icsText(where)}`,
+      `DESCRIPTION:${icsText(`${e.courseKey} ${e.name}${e.part?` (${e.part})`:''}\nSection ${e.num} · Class # ${(e.crn||'').split('+').join(', ')}\nInstructor: ${e.instructor||'TBA'}\nRoom: ${where}\n\nFrom UNT Schedule Builder (unofficial). Confirm in myUNT.`)}`,
+      'TRANSP:OPAQUE','END:VEVENT');
+  }
+  L.push('END:VCALENDAR');
+  return L.map(icsFold).join('\r\n') + '\r\n';
+}
+
+function downloadICS(ics, meta) {
+  const url = URL.createObjectURL(new Blob([ics], { type:'text/calendar;charset=utf-8' }));
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
-  a.download = `UNT_${(meta?.term||'Schedule').replace(/\s+/g,'')}.ics`;
+  a.href = url;
+  a.download = `UNT-${(meta?.term||'Schedule').replace(/\s+/g,'-')}.ics`;
+  document.body.appendChild(a); // Firefox ignores click() on a detached link
   a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+function ExportModal({ groups, selected, meta, onClose, showToast }) {
+  const { events, skipped } = useMemo(() => calendarEvents(groups, selected, meta), [groups, selected, meta]);
+  const [tab, setTab] = useState('google');
+  useEffect(() => {
+    const esc = e => { if (e.key === 'Escape') { e.stopImmediatePropagation(); onClose(); } };
+    window.addEventListener('keydown', esc, true);
+    return () => window.removeEventListener('keydown', esc, true);
+  }, [onClose]);
+
+  const fmtDays = days => days.map(d=>DAY_TO_LETTER[d]||d[0]).join('');
+  const download = () => { downloadICS(buildICS(events, meta), meta); showToast('Calendar file downloaded'); };
+  const step = (n, body) => (
+    <li style={{display:'flex',gap:10,alignItems:'flex-start'}}>
+      <span aria-hidden="true" style={{flex:'none',width:20,height:20,borderRadius:'50%',display:'grid',placeItems:'center',
+        background:'var(--color-accent)',color:'#fff',fontSize:11,fontWeight:700}}>{n}</span>
+      <span style={{lineHeight:1.55}}>{body}</span>
+    </li>
+  );
+
+  return (
+    <div onClick={onClose} className="no-print" style={{position:'fixed',inset:0,background:'var(--scrim)',zIndex:300,display:'flex',alignItems:'center',justifyContent:'center',padding:16}}>
+      <div onClick={e=>e.stopPropagation()} role="dialog" aria-label="Add your classes to a calendar"
+        className="card blueprint" style={{width:560,maxWidth:'100%',maxHeight:'88vh',overflow:'auto',boxShadow:'var(--shadow-lg)'}}>
+        <i className="corner tl"/><i className="corner tr"/><i className="corner bl"/><i className="corner br"/>
+        <div style={{display:'flex',alignItems:'baseline',justifyContent:'space-between',gap:8}}>
+          <h3 style={{margin:0}}>Add to your calendar</h3>
+          <button className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Close">✕</button>
+        </div>
+        <p className="card-body" style={{margin:0}}>
+          One file with every class as a weekly repeating event, from the first day of class to the last
+          {meta?.termStart && meta?.termEnd ? ` (${fmtShortDate(meta.termStart)} – ${fmtShortDate(meta.termEnd)})` : ''}.
+        </p>
+
+        {/* What's going in, in plain words */}
+        <div style={{border:'1px solid var(--color-divider)',borderRadius:'var(--radius-sm)',overflow:'hidden'}}>
+          {events.map(e => (
+            <div key={e.uid} style={{display:'flex',justifyContent:'space-between',gap:12,padding:'8px 12px',borderBottom:'1px solid var(--color-divider)',fontSize:12.5}}>
+              <span style={{minWidth:0}}>
+                <b>{e.courseKey}</b>{e.part && <span className="text-muted"> · {e.part}</span>}
+                <span className="text-muted"> · §{e.num}</span>
+                <div className="text-muted" style={{fontSize:11.5,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{e.room}{e.campus==='Frisco'?' · Frisco':''}</div>
+              </span>
+              <span style={{textAlign:'right',flex:'none'}}>
+                <span className="mono">{fmtDays(e.days)} {fmtTime(e.startH,e.startM)}–{fmtTime(e.endH,e.endM)}</span>
+                <div className="text-muted" style={{fontSize:11.5}}>{fmtShortDate(e.start)} – {fmtShortDate(e.end)}</div>
+              </span>
+            </div>
+          ))}
+          {skipped.map(s => (
+            <div key={s.courseKey} className="text-muted" style={{padding:'8px 12px',borderBottom:'1px solid var(--color-divider)',fontSize:12}}>
+              <b>{s.courseKey}</b> §{s.num} — not added ({s.why})
+            </div>
+          ))}
+        </div>
+
+        <button className="btn btn-primary" style={{alignSelf:'flex-start'}} onClick={download} disabled={!events.length}>
+          ↓ Download calendar file (.ics)
+        </button>
+
+        <div>
+          <div className="seg" style={{marginBottom:10}}>
+            {[['google','Google Calendar'],['apple','Apple'],['outlook','Outlook']].map(([id,label])=>(
+              <label key={id} className="seg-opt"><input type="radio" name="calapp" checked={tab===id} onChange={()=>setTab(id)}/>{label}</label>
+            ))}
+          </div>
+          <ol style={{listStyle:'none',margin:0,padding:0,display:'flex',flexDirection:'column',gap:9,fontSize:13}}>
+            {tab==='google' && <>
+              {step(1, <>Download the file with the button above.</>)}
+              {step(2, <>On a <b>computer</b>, open <b>calendar.google.com</b>. (The Google Calendar phone app can't import files — the classes will sync to your phone afterwards.)</>)}
+              {step(3, <><b>Recommended:</b> make a calendar just for classes, so you can remove them all at once later. Click the <b>⚙ gear</b> → <b>Settings</b> → <b>Add calendar</b> → <b>Create new calendar</b>, name it “UNT {meta?.term || 'classes'}”, and click <b>Create calendar</b>.</>)}
+              {step(4, <>In Settings, click <b>Import &amp; export</b> on the left. Under <b>Import</b>, click <b>Select file from your computer</b> and choose the <span className="mono">.ics</span> file you downloaded.</>)}
+              {step(5, <>In <b>Add to calendar</b>, pick the calendar from step 3, then click <b>Import</b>. Your classes now repeat every week until the last class day.</>)}
+            </>}
+            {tab==='apple' && <>
+              {step(1, <>Download the file with the button above.</>)}
+              {step(2, <><b>iPhone/iPad:</b> open the file from the Files app or the download banner, tap <b>Add All</b>, and pick a calendar.</>)}
+              {step(3, <><b>Mac:</b> double-click the file. Calendar opens — choose which calendar to add it to and click <b>OK</b>.</>)}
+            </>}
+            {tab==='outlook' && <>
+              {step(1, <>Download the file with the button above.</>)}
+              {step(2, <><b>Outlook on the web:</b> go to the Calendar, click <b>Add calendar</b> → <b>Upload from file</b>, choose the file, pick a calendar, and click <b>Import</b>.</>)}
+              {step(3, <><b>Outlook desktop:</b> <b>File</b> → <b>Open &amp; Export</b> → <b>Import/Export</b> → <b>Import an iCalendar (.ics)</b>, then choose the file.</>)}
+            </>}
+          </ol>
+        </div>
+
+        <div style={{fontSize:12,lineHeight:1.5,padding:'9px 12px',borderRadius:'var(--radius-sm)',
+          background:'var(--color-accent-2-soft)',border:'1px solid var(--color-accent-2-line)',color:'var(--color-text-2)'}}>
+          Holidays and spring break aren't taken out — classes show those weeks too. Importing again after a change can leave
+          duplicates, so if you change your schedule, delete the old classes (or the class calendar) before importing again.
+        </div>
+      </div>
+    </div>
+  );
 }
 
 // ─── SEARCH ──────────────────────────────────────────────────────────────────
@@ -938,6 +1113,7 @@ export default function App() {
   const sched = useScheduler();
   const [toast, setToast]           = useState({msg:'',type:'success'});
   const [showAuto, setShowAuto]     = useState(false);
+  const [showExport, setShowExport] = useState(false);
   // First visit: open the how-to intro once. The header button reopens it.
   const [showIntro, setShowIntro]   = useState(() => { try { return localStorage.getItem(INTRO_KEY) !== '1'; } catch { return false; } });
   const closeIntro = useCallback(() => { setShowIntro(false); try { localStorage.setItem(INTRO_KEY, '1'); } catch {} }, []);
@@ -1153,7 +1329,7 @@ export default function App() {
             )}
 
             <div style={{display:'flex',gap:6}} className="no-print">
-              <button className="btn btn-secondary" onClick={()=>doExportICS(sched.groups,sched.selected,catalogInfo)} disabled={!chosen.length}>Export .ics</button>
+              <button className="btn btn-secondary" onClick={()=>setShowExport(true)} disabled={!chosen.length}>Add to calendar</button>
               <button className="btn btn-secondary" onClick={()=>{showToast('Opening print dialog…');setTimeout(()=>window.print(),300);}} disabled={!chosen.length}>Print</button>
               <button className="btn btn-primary blueprint" onClick={()=>sched.groups.length?setShowAuto(true):showToast('Add some courses first','error')}>
                 <i className="corner tl"/><i className="corner tr"/><i className="corner bl"/><i className="corner br"/>
@@ -1187,7 +1363,7 @@ export default function App() {
 
           <Calendar groups={sched.groups} selected={sched.selected} colorMap={sched.colorMap} tamsMode={tamsMode}/>
 
-          {chosen.length>0 && <PrintSections chosen={chosen} term={catalogInfo?.term}/>}
+          {chosen.length>0 && <SectionsList chosen={chosen} term={catalogInfo?.term}/>}
 
           {chosen.length>0 && (
             <div style={{display:'flex',gap:6,flexWrap:'wrap',marginTop:'var(--space-3)'}} className="no-print">
@@ -1232,6 +1408,8 @@ export default function App() {
           onClose={()=>setCompareGroup(null)}/>
       )}
       {showIntro && <IntroGuide onClose={closeIntro}/>}
+      {showExport && <ExportModal groups={sched.groups} selected={sched.selected} meta={catalogInfo}
+        onClose={()=>setShowExport(false)} showToast={showToast}/>}
       {showAuto && <AutoModal onClose={()=>setShowAuto(false)} onGenerate={handleGenerate} tamsMode={tamsMode}/>}
       {showCookie && !STATIC_SITE && <CookieModal onClose={()=>setShowCookie(false)} onSaved={()=>{setIsLive(true);showToast('Live seat counts enabled');}}/>}
       {toast.msg && <Toast msg={toast.msg} type={toast.type}/>}

@@ -110,6 +110,10 @@ export function validateTAMS(groups, selected) {
     if (sec.type === 'online' && !hasInPerson) {
       violations.push({ severity:'error', rule:'No Online', message:`${courseKey} is 100% online — prohibited for TAMS students unless required and not offered in another format.` });
     }
+    // TAMS mode only offers Denton sections; this catches one picked before it was turned on.
+    if (sec.campus === 'Frisco') {
+      violations.push({ severity:'error', rule:'Main Campus', message:`${courseKey} §${sec.num} meets at UNT Frisco — TAMS classes are on the Denton campus.` });
+    }
   }
 
   // ── 7. NO MARATHON CLASSES (once/week for multiple hours) ────────────────
