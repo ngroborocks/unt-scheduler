@@ -1,0 +1,70 @@
+# UNT Schedule Builder — notes for Claude
+
+Unofficial schedule builder for UNT students (built for TAMS). Live at
+https://unt-schedualer.onrender.com — a **Render Static Site** deployed from `main`
+of github.com/ngroborocks/unt-schedualer. Every push to `main` redeploys.
+
+## Layout
+
+```
+unt-schedualer/
+├── package.json            root scripts: `npm run build` (what Render runs), `npm run data`
+├── render.yaml             Render static-site config (build: npm run build, publish: frontend/dist)
+├── .github/workflows/
+│   └── refresh-data.yml    "Update course data" action: downloads the feed, commits catalog if changed
+├── frontend/               the site (Vite + React, no router)
+│   ├── .env.production     VITE_STATIC=1 → public build: no /api calls, no myUNT cookie login
+│   ├── public/
+│   │   ├── catalog/        GENERATED course data: index.json, meta.json, instructors.json, subjects/*.json
+│   │   └── rmp.json        GENERATED Rate My Professor ratings, baked
+│   └── src/
+│       ├── App.jsx         all UI: section cards, course groups, calendar, modals, How-it-works tour, print, ICS export
+│       ├── scheduleSearch.js  CSP solver: conflicts (date windows + Denton↔Frisco travel), ranking
+│       ├── useScheduler.js    app state, manual-pick clash check, localStorage (key unt_sched_v5)
+│       ├── tamsRules.js       TAMS rule validation
+│       ├── catalog.js         loads index + per-subject chunks
+│       ├── api.js             catalog/RMP access; STATIC_SITE skips the backend
+│       ├── courseSearch.js    typeahead
+│       ├── useTheme.js        System / Light (Industry) / Dark (Nocturne)
+│       └── index.css          design tokens for both themes + @media print
+└── backend/                local-only tools (nothing here runs on Render)
+    ├── import-term.js      term feed → frontend/public/catalog (the real data pipeline)
+    ├── build-catalog.js    writes the chunked catalog (used by import-term.js)
+    ├── course-info.json    course titles + known credit hours (feed has neither)
+    ├── prebake-rmp.js      `npm run ratings` → frontend/public/rmp.json
+    ├── server.js, rmp.js   optional local API (live RMP lookups, myUNT cookie) — never deploy publicly
+    └── convert.js, unt-fetch.js, courseData.js*   old Fall 2026 pipeline, kept for reference
+```
+(*`frontend/src/courseData.js` is the huge legacy Fall catalog; the site does not import it.)
+
+## Commands
+
+| Task | Command (from repo root unless noted) |
+|---|---|
+| Run the site locally | `cd frontend && npm install && npm run dev` → http://localhost:3000 |
+| Production build (same as Render) | `npm run build` → `frontend/dist` |
+| Refresh course data | `npm run data` (downloads https://vsb.untgrades.app/data/spring-2027.json, rebuilds catalog only if it changed), then commit `frontend/public/catalog` |
+| Build from a local copy | `node backend/import-term.js --file path/to/spring-2027.json` (`--force` to rebuild anyway) |
+| Bake ratings for new professors | `cd backend && npm install && npm run ratings`, then commit `frontend/public/rmp.json` |
+
+## How the data works
+- The site builds **only** from the catalog committed in `frontend/public/catalog`. Render never touches the feed.
+- Each feed "enrollment option" becomes one section with several meetings, so lecture/recitation/lab pairings are always valid. Section ids look like `phys-2220-6085-6220`; `crn` is `6085+6220`.
+- Section fields beyond the basics: `dates {start,end}`, `session` (non-regular only), `campus: 'Frisco'`, `status` ('Closed' / 'Wait List'), `timeTBA`, `coInstructors`; meetings can carry `online`, `tba`, `campus`, `instructor`.
+- Section `type`: `inperson`, `flipped` (online lecture + in-person part), `online`. The In-person filter is an exact match — many survey courses (e.g. HIST 2620) have no `inperson` sections.
+- Credit hours are mostly unknown (null). The UI says "credits unknown"; the solver and TAMS rules assume 3. Fix by adding entries to `backend/course-info.json`, then `npm run data`.
+
+## Rules that matter
+- **Never** put a myUNT cookie, `.env`, or the backend on a public host. The cookie is a full login session.
+- Public build must stay static: anything new must work without `/api` (check `STATIC_SITE` in `api.js`).
+- Conflicts: sections in non-overlapping date windows (8-week halves, winter session) don't clash; Denton↔Frisco same-day needs 60 min (`CAMPUS_TRAVEL_MIN`).
+- Option labels use `optionLabel()` (A…Z, AA…), not `String.fromCharCode`.
+- Print: `@media print` in `index.css` forces the light palette; course blocks use class `cal-block`; `.print-only` content is hidden on screen.
+- Line endings: Windows checkout with autocrlf; don't make whitespace-only commits.
+- Before pushing UI changes: `npm run build`, then open `npm run preview` and check light + dark, phone width, and print preview.
+
+## Open items
+- Decide whether "Special Dual Credit Session" sections (e.g. HIST 2620 §450) should be hidden or de-ranked by default.
+- Credit hours for common courses (PHYS 2240 is 1, not 3).
+- Run `npm run ratings` for professors new this spring (~1,125 of the instructors are rated today).
+- Phone layout is one long column; could collapse course cards by default on narrow screens.
