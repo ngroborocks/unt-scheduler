@@ -5,7 +5,7 @@ import { ensureCatalog, prefetchSubject, catalogMeta } from './catalog.js';
 import { useScheduler } from './useScheduler.js';
 import { useTheme } from './useTheme.js';
 import { validateTAMS } from './tamsRules.js';
-import { DEFAULT_PREFS } from './scheduleSearch.js';
+import { DEFAULT_PREFS, campusAllows } from './scheduleSearch.js';
 import { CookieModal } from './CookieModal.jsx';
 
 const DAY_LABELS = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
@@ -34,11 +34,9 @@ const CAL_H = 46, HDR_H = 26;
 // themes and sit alongside the green without fighting it.
 const COLORS = ['#1B6B3A','#1A5C7A','#6B3A1B','#5C1A6B','#1B4A6B','#6B5C1A','#1A6B5C','#6B1A3A','#3A6B1B','#6B1A5C'];
 
-// 0 -> A … 25 -> Z, 26 -> AA, 27 -> AB … (spreadsheet-style, so option 40 is "AN", not "h")
+// Schedule options are numbered from 1: index 0 -> "1", 39 -> "40".
 export function optionLabel(i) {
-  let s = '', n = i + 1;
-  while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); }
-  return s;
+  return String(i + 1);
 }
 
 function fmtHour(h) { return `${h>12?h-12:h}${h>=12?'PM':'AM'}`; }
@@ -212,7 +210,7 @@ const TYPE_FILTERS = [
 ];
 const typeMatcher = id => (TYPE_FILTERS.find(f => f.id === id) || TYPE_FILTERS[0]).match;
 
-export function CourseGroup({ group, color, eliminated, selected, typeFilter, seatsFilter, tamsMode,
+export function CourseGroup({ group, color, eliminated, selected, typeFilter, seatsFilter, tamsMode, campus,
                        onRemoveGroup, onSelect, onDeselect, onElim, onRestore, onRmpLoaded, onCompare, onClearFilters }) {
   const [open, setOpen] = useState(true);
   const [rmpMap, setRmpMap] = useState({});
@@ -232,10 +230,15 @@ export function CourseGroup({ group, color, eliminated, selected, typeFilter, se
     });
   }, [group.groupId]);
 
-  const visible = allSections
-    .filter(s => tamsMode || !s.tamsOnly)
-    .filter(typeMatcher(typeFilter))
-    .filter(s => seatsFilter==='all' || s.seats==null || s.seats > 0);
+  // The section on your calendar always stays listed, even if a filter would hide
+  // it, so you can still see and remove it (TAMS rules flag it if it's not allowed).
+  const picked = selected[group.groupId];
+  const visible = allSections.filter(s => s.id === picked || (
+    (tamsMode || !s.tamsOnly) &&
+    (!tamsMode || s.type !== 'online') &&
+    campusAllows(s, campus) &&
+    typeMatcher(typeFilter)(s) &&
+    (seatsFilter==='all' || s.seats==null || s.seats > 0)));
 
   // When filters hide everything, say exactly why instead of implying the course
   // is empty — e.g. HIST 2620 has no fully in-person sections, only flipped
@@ -251,6 +254,10 @@ export function CourseGroup({ group, color, eliminated, selected, typeFilter, se
       const want = TYPE_FILTERS.find(f => f.id === typeFilter)?.name || typeFilter;
       return `This course has no ${want} sections — its ${total} sections are ${have}.`;
     }
+    if (tamsMode && allSections.every(s => s.type === 'online'))
+      return `This course is only offered online, and TAMS mode hides online sections.`;
+    if (!allSections.some(s => campusAllows(s, campus)))
+      return `This course has no sections ${campus === 'denton' ? 'in Denton' : 'at Frisco'}${tamsMode ? ' (TAMS mode is Denton only)' : ''}.`;
     if (seatsFilter === 'open') return `All ${total} sections are full.`;
     return `The current filters hide all ${total} sections.`;
   })();
@@ -646,8 +653,8 @@ const INTRO_STEPS = [
     body: <>Each course lists every section with its times, room, instructor, open seats and Rate My Professor score. Lecture + recitation pairs are already matched up, so anything you see is a real combination.</>,
     tip: <>Tags tell you what's special: <b>Flipped</b> (online lecture + in-person recitation), <b>Frisco</b>, <b>1st/2nd 8 weeks</b>, <b>Waitlist</b>, <b>time TBA</b>. Use the arrow on a course to collapse it.</> },
   { title: 'Filter and rule things out',
-    body: <>The <b>All / In-person + Flipped / In-person / Flipped / Online</b> and <b>Open seats</b> switches above the list narrow every course at once. <b>Rule out</b> hides a section you'd never take.</>,
-    tip: <>Turn on <b>TAMS rules</b> in the header if you're a TAMS student — it checks credit hours, the Monday 5–6 PM seminar, online limits and more.</> },
+    body: <>The <b>All / In-person + Flipped / In-person / Flipped / Online</b> and <b>Open seats</b> switches above the list narrow every course at once, and the <b>All campuses / Denton / Frisco</b> switch in the header picks a campus. <b>Rule out</b> hides a section you'd never take.</>,
+    tip: <>Turn on <b>TAMS rules</b> in the header if you're a TAMS student — it shows only Denton, non-online sections and checks credit hours, the Monday 5–6 PM seminar and more.</> },
   { title: 'Let it build your schedule',
     body: <>Click <b>Build my schedule</b>. It checks every combination, skips anything that clashes (including Denton ↔ Frisco travel), and ranks the rest by your preferences — no early mornings, fewer days, better professors…</>,
     tip: <>Flip through options with <b>‹ ›</b> or the arrow keys, or compare them in the <b>Schedule options</b> table. You can also click <b>Add</b> on sections yourself.</> },
@@ -866,7 +873,7 @@ export function ScheduleOptions({ schedules, idx, stats, onPick }) {
       <div className="card-kicker">Compare</div>
       <div className="card-title">Schedule options</div>
       <table className="table">
-        <thead><tr><th>Opt</th><th>Hrs</th><th>Days</th><th>Gaps</th><th>Starts</th></tr></thead>
+        <thead><tr><th>#</th><th>Hrs</th><th>Days</th><th>Gaps</th><th>Starts</th></tr></thead>
         <tbody>
           {shown.map((s,i)=>{
             const m = s.metrics;
@@ -948,6 +955,16 @@ export default function App() {
     try { return localStorage.getItem('unt_tams_mode') === '1'; } catch { return false; }
   });
   useEffect(() => { try { localStorage.setItem('unt_tams_mode', tamsMode?'1':'0'); } catch {} }, [tamsMode]);
+
+  // Campus switch: All / Denton / Frisco, remembered. TAMS students take classes
+  // on the main (Denton) campus only, so TAMS mode pins it to Denton.
+  const [campusPick, setCampusPick] = useState(() => {
+    try { const v = localStorage.getItem('unt_campus'); return ['all','denton','frisco'].includes(v) ? v : 'all'; } catch { return 'all'; }
+  });
+  useEffect(() => { try { localStorage.setItem('unt_campus', campusPick); } catch {} }, [campusPick]);
+  const campus = tamsMode ? 'denton' : campusPick;
+  // TAMS mode hides online sections entirely, so the Online filter can't stay selected.
+  useEffect(() => { if (tamsMode && typeFilter === 'online') setTypeFilter('all'); }, [tamsMode, typeFilter]);
   useEffect(() => { ensureCatalog().then(() => setCatalogInfo(catalogMeta())); }, []);
 
   const tamsViolations = tamsMode ? validateTAMS(sched.groups, sched.selected) : [];
@@ -983,7 +1000,7 @@ export default function App() {
   },[sched,showToast]);
 
   const handleRmpLoaded = useCallback((name,rmp)=>{ setRmpScores(p=>({...p,[name]:rmp})); },[]);
-  const handleGenerate  = useCallback(prefs=>sched.runSearch(prefs,rmpScores),[sched,rmpScores]);
+  const handleGenerate  = useCallback(prefs=>sched.runSearch({...prefs, campus, noOnline:tamsMode},rmpScores),[sched,rmpScores,campus,tamsMode]);
 
   // Everything currently on the calendar, for the header line and rail.
   const chosen = useMemo(()=>{
@@ -1028,8 +1045,20 @@ export default function App() {
         <span className="tag tag-outline" title="Student-built tool, not affiliated with UNT. Always confirm sections and seats in myUNT before registering.">unofficial</span>
 
         <div style={{marginLeft:'auto',display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
+          {tamsMode ? (
+            <span className="tag tag-accent" title="TAMS classes are on the main campus, so TAMS mode only shows Denton sections (no Frisco, no fully online)">Denton campus</span>
+          ) : (
+            <div className="seg" role="radiogroup" aria-label="Campus"
+              title="Denton hides Frisco sections; Frisco hides Denton in-person sections (online stays)">
+              {[['all','All campuses'],['denton','Denton'],['frisco','Frisco']].map(([id,label])=>(
+                <label key={id} className="seg-opt">
+                  <input type="radio" name="campus" checked={campusPick===id} onChange={()=>setCampusPick(id)}/>{label}
+                </label>
+              ))}
+            </div>
+          )}
           <label className={`toggle${tamsMode?' is-on':''}`}
-            title={tamsMode ? 'TAMS rules are on — checking credit hours, the Monday seminar, online limits and more' : 'Turn on if you are a TAMS student'}>
+            title={tamsMode ? 'TAMS rules are on — Denton sections only, no fully online sections, and checks for credit hours, the Monday seminar and more' : 'Turn on if you are a TAMS student'}>
             <input type="checkbox" role="switch" checked={tamsMode} onChange={()=>setTamsMode(t=>!t)}/>
             <span className="toggle-track" aria-hidden="true"><span className="toggle-knob"/></span>
             TAMS rules
@@ -1064,7 +1093,7 @@ export default function App() {
           </div>
 
           <div className="seg" style={{flexWrap:'wrap'}}>
-            {TYPE_FILTERS.map(({id,label})=>(
+            {TYPE_FILTERS.filter(f => !(tamsMode && f.id==='online')).map(({id,label})=>(
               <label key={id} className="seg-opt">
                 <input type="radio" name="ctype" checked={typeFilter===id} onChange={()=>setTypeFilter(id)}/>{label}
               </label>
@@ -1088,8 +1117,8 @@ export default function App() {
             <CourseGroup key={g.groupId} group={g}
               color={sched.colorMap[g.groupId]||COLORS[gi%COLORS.length]}
               eliminated={sched.eliminated} selected={sched.selected}
-              typeFilter={typeFilter} seatsFilter={seatsFilter} tamsMode={tamsMode}
-              onClearFilters={()=>{ setTypeFilter('all'); setSeatsFilter('all'); }}
+              typeFilter={typeFilter} seatsFilter={seatsFilter} tamsMode={tamsMode} campus={campus}
+              onClearFilters={()=>{ setTypeFilter('all'); setSeatsFilter('all'); if(!tamsMode) setCampusPick('all'); }}
               onRemoveGroup={sched.removeGroup}
               onSelect={handleSelect}
               onDeselect={sched.deselectSection}

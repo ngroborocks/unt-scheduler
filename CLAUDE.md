@@ -58,7 +58,8 @@ unt-schedualer/
 - **Never** put a myUNT cookie, `.env`, or the backend on a public host. The cookie is a full login session.
 - Public build must stay static: anything new must work without `/api` (check `STATIC_SITE` in `api.js`).
 - Conflicts: sections in non-overlapping date windows (8-week halves, winter session) don't clash; Denton↔Frisco same-day needs 60 min (`CAMPUS_TRAVEL_MIN`).
-- Option labels use `optionLabel()` (A…Z, AA…), not `String.fromCharCode`.
+- Schedule options are numbered 1, 2, 3… via `optionLabel()` in `App.jsx`; use it rather than formatting the number inline.
+- Campus switch (All / Denton / Frisco) and TAMS mode filter both the course list and the solver through `campusAllows()` / `noOnline` in `scheduleSearch.js`. TAMS mode = Denton only, no fully online sections.
 - Print: `@media print` in `index.css` forces the light palette; course blocks use class `cal-block`; `.print-only` content is hidden on screen.
 - Line endings: Windows checkout with autocrlf; don't make whitespace-only commits.
 - Before pushing UI changes: `npm run build`, then open `npm run preview` and check light + dark, phone width, and print preview.

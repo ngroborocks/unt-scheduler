@@ -42,7 +42,19 @@ export const DEFAULT_PREFS = {
   compact:      false,  // fewer idle hours between classes
   protectLunch: false,  // keep a break between 11:00 and 2:00
   enforceTAMS:  false,  // hard-drop schedules that break TAMS rules
+  campus:       'all',  // 'all' | 'denton' | 'frisco' — set by the header switch, not the modal
+  noOnline:     false,  // drop every fully online section (TAMS mode), no exceptions
 };
+
+// Campus switch. Sections are Frisco when any meeting is there (import-term.js);
+// everything else in person is Denton. Fully online sections aren't on either
+// campus, so the Frisco view keeps them — the type filter handles online.
+export function campusAllows(section, campus) {
+  if (!campus || campus === 'all') return true;
+  const frisco = section.campus === 'Frisco';
+  if (campus === 'denton') return !frisco;
+  return frisco || section.type === 'online';
+}
 
 const LIMITS = {
   nodes:     4_000_000, // search steps before we give up exploring
@@ -118,6 +130,8 @@ function rejectReason(section, prefs) {
   // look conflict-free and aren't — the single worst thing this tool could do.
   // Online/async sections genuinely occupy no time, so they still pass.
   if (section.timesUnknown) return 'meeting times are missing from the current data';
+  if (!campusAllows(section, prefs.campus)) return prefs.campus === 'denton' ? 'at the Frisco campus' : 'at the Denton campus';
+  if (prefs.noOnline && section.type === 'online') return 'fully online (TAMS)';
 
   const timed = (section.meetings || []).filter(m => m.days?.length);
   if (!timed.length) return null; // async sections dodge every time filter
