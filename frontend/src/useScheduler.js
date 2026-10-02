@@ -38,7 +38,8 @@ export function useScheduler() {
       const gid = 'g'+Date.now();
       setColorMap(cm => ({ ...cm, [gid]: COLORS[prev.length%COLORS.length] }));
       added = true;
-      return [...prev, { groupId:gid, courses:courseObjects }];
+      // Newest course first, right under the search box where you just typed it.
+      return [{ groupId:gid, courses:courseObjects }, ...prev];
     });
     if (added) dropResults();
     return added;

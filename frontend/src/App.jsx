@@ -34,6 +34,13 @@ const CAL_H = 46, HDR_H = 26;
 // themes and sit alongside the green without fighting it.
 const COLORS = ['#1B6B3A','#1A5C7A','#6B3A1B','#5C1A6B','#1B4A6B','#6B5C1A','#1A6B5C','#6B1A3A','#3A6B1B','#6B1A5C'];
 
+// 0 -> A … 25 -> Z, 26 -> AA, 27 -> AB … (spreadsheet-style, so option 40 is "AN", not "h")
+export function optionLabel(i) {
+  let s = '', n = i + 1;
+  while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+
 function fmtHour(h) { return `${h>12?h-12:h}${h>=12?'PM':'AM'}`; }
 function parseCourseCode(raw) {
   const c = raw.trim().toUpperCase().replace(/\s+/,' ');
@@ -69,7 +76,7 @@ function Toast({ msg, type }) {
   if (!msg) return null;
   const err = type==='error';
   return (
-    <div role="status" style={{position:'fixed',bottom:24,left:'50%',transform:'translateX(-50%)',
+    <div role="status" className="no-print" style={{position:'fixed',bottom:24,left:'50%',transform:'translateX(-50%)',
       background:err?'var(--color-danger-soft)':'var(--color-accent-soft)',
       border:`1px solid ${err?'var(--color-danger-line)':'var(--color-accent-line)'}`,
       color:err?'var(--color-danger)':'var(--color-accent-text)',
@@ -253,7 +260,7 @@ export function CourseGroup({ group, color, eliminated, selected, typeFilter, se
             {isAlt && <span className="tag tag-accent">Alternates</span>}
             {unverified && <span className="tag tag-accent-2">Verify in myUNT</span>}
           </div>
-          <div className="text-muted" style={{fontSize:12,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>
+          <div className="text-muted" style={{fontSize:12,lineHeight:1.4}}>
             {isAlt ? `${group.courses.length} options` : course?.name}{course?.credits!=null?` · ${course.credits} hrs`:' · credits unknown'} · {visible.length===total ? `${total} section${total===1?'':'s'}` : `${visible.length}/${total} sections`}
           </div>
         </div>
@@ -261,7 +268,18 @@ export function CourseGroup({ group, color, eliminated, selected, typeFilter, se
           onClick={e=>{e.stopPropagation();onCompare(group);}}>Profs</button>
         <button className="btn btn-ghost btn-sm" title="Remove course"
           onClick={e=>{e.stopPropagation();onRemoveGroup(group.groupId);}}>✕</button>
-        <span className="text-muted" style={{fontSize:11,transform:open?'rotate(180deg)':'none',transition:'transform .2s'}}>▾</span>
+        {/* Big, obvious collapse control — the whole header still toggles too */}
+        <button type="button" aria-label={open?'Collapse sections':'Expand sections'} aria-expanded={open}
+          title={open?'Hide sections':'Show sections'}
+          onClick={e=>{e.stopPropagation();setOpen(o=>!o);}}
+          className="btn btn-ghost"
+          style={{width:40,height:40,minWidth:40,padding:0,display:'grid',placeItems:'center',flexShrink:0,
+            border:'1px solid var(--color-divider)',borderRadius:'var(--radius-sm)'}}>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"
+            style={{transform:open?'rotate(180deg)':'none',transition:'transform .2s'}}>
+            <path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
       </div>
 
       {course?.notes && open && (
@@ -313,7 +331,7 @@ export function Calendar({ groups, selected, colorMap, tamsMode }) {
   }
 
   return (
-    <div className="card blueprint" style={{padding:'var(--space-4)',overflow:'auto'}}>
+    <div className="card blueprint print-cal" style={{padding:'var(--space-4)',overflow:'auto'}}>
       <i className="corner tl"/><i className="corner tr"/><i className="corner bl"/><i className="corner br"/>
       <div style={{display:'flex',minWidth:620}}>
         <div style={{width:44,flexShrink:0,paddingTop:HDR_H}}>
@@ -335,7 +353,7 @@ export function Calendar({ groups, selected, colorMap, tamsMode }) {
               const top = HDR_H+(b.startH-7)*CAL_H+(b.startM/60)*CAL_H;
               const h = Math.max((HDR_H+(b.endH-7)*CAL_H+(b.endM/60)*CAL_H)-top, 20);
               return (
-                <div key={i} title={`${b.courseKey}${b.isRec?` (${b.component})`:''}\n${b.instructor}\n${b.room}\n${fmtTime(b.startH,b.startM)}–${fmtTime(b.endH,b.endM)}`}
+                <div key={i} className="cal-block" title={`${b.courseKey}${b.isRec?` (${b.component})`:''}\n${b.instructor}\n${b.room}\n${fmtTime(b.startH,b.startM)}–${fmtTime(b.endH,b.endM)}`}
                   style={{position:'absolute',top:top+1,height:h-2,left:3,right:3,background:b.color,
                     opacity:b.isRec?.8:1,borderRadius:'var(--radius-sm)',padding:'3px 6px',overflow:'hidden',zIndex:2,
                     border:b.isRec?'1.5px dashed rgba(255,255,255,.45)':'none'}}>
@@ -604,6 +622,112 @@ function ThemeToggle() {
   );
 }
 
+// ─── HOW-TO INTRO ────────────────────────────────────────────────────────────
+// Shown automatically on a first visit, and any time from the "How it works"
+// button in the header.
+const INTRO_KEY = 'unt_intro_seen_v1';
+const INTRO_STEPS = [
+  { title: 'Add your classes',
+    body: <>Type a course code like <span className="mono">PHYS 2220</span>, a title, or a professor's name, then press <b>Add</b>. Newest classes appear at the top of the list.</>,
+    tip: <>Either one of two courses is fine? Separate them with a comma — <span className="mono">HIST 2610, HIST 2620</span> — and the builder will pick whichever fits better.</> },
+  { title: 'Look through the sections',
+    body: <>Each course lists every section with its times, room, instructor, open seats and Rate My Professor score. Lecture + recitation pairs are already matched up, so anything you see is a real combination.</>,
+    tip: <>Tags tell you what's special: <b>Flipped</b> (online lecture + in-person recitation), <b>Frisco</b>, <b>1st/2nd 8 weeks</b>, <b>Waitlist</b>, <b>time TBA</b>. Use the arrow on a course to collapse it.</> },
+  { title: 'Filter and rule things out',
+    body: <>The <b>All / In-person / Flipped / Online</b> and <b>Open seats</b> switches above the list narrow every course at once. <b>Rule out</b> hides a section you'd never take.</>,
+    tip: <>Turn on <b>TAMS rules</b> in the header if you're a TAMS student — it checks credit hours, the Monday 5–6 PM seminar, online limits and more.</> },
+  { title: 'Let it build your schedule',
+    body: <>Click <b>Build my schedule</b>. It checks every combination, skips anything that clashes (including Denton ↔ Frisco travel), and ranks the rest by your preferences — no early mornings, fewer days, better professors…</>,
+    tip: <>Flip through options with <b>‹ ›</b> or the arrow keys, or compare them in the <b>Schedule options</b> table. You can also click <b>Add</b> on sections yourself.</> },
+  { title: 'Save it and register',
+    body: <><b>Export .ics</b> adds your classes to Google, Apple or Outlook calendar with the real semester dates. <b>Print</b> gives you the calendar plus a list of class numbers to enter in myUNT.</>,
+    tip: <>This is an unofficial student tool — seats change, so always confirm in myUNT before you register.</> },
+];
+
+function IntroGuide({ onClose }) {
+  const [i, setI] = useState(0);
+  const step = INTRO_STEPS[i], last = i === INTRO_STEPS.length - 1;
+  useEffect(() => {
+    // Capture phase + stopImmediatePropagation: while the tour is open, arrow
+    // keys page the tour and don't also flip through schedule options behind it.
+    const onKey = e => {
+      if (e.key === 'Escape') { e.stopImmediatePropagation(); onClose(); }
+      if (e.key === 'ArrowRight') { e.stopImmediatePropagation(); setI(n => Math.min(n + 1, INTRO_STEPS.length - 1)); }
+      if (e.key === 'ArrowLeft')  { e.stopImmediatePropagation(); setI(n => Math.max(n - 1, 0)); }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [onClose]);
+  return (
+    <div onClick={onClose} className="no-print" style={{position:'fixed',inset:0,background:'var(--scrim)',zIndex:300,display:'flex',alignItems:'center',justifyContent:'center',padding:16}}>
+      <div onClick={e=>e.stopPropagation()} role="dialog" aria-label="How to use the scheduler"
+        className="card blueprint" style={{width:500,maxWidth:'100%',maxHeight:'88vh',overflow:'auto',boxShadow:'var(--shadow-lg)'}}>
+        <i className="corner tl"/><i className="corner tr"/><i className="corner bl"/><i className="corner br"/>
+        <div style={{display:'flex',alignItems:'baseline',justifyContent:'space-between',gap:8}}>
+          <div className="card-kicker">How it works · {i + 1} of {INTRO_STEPS.length}</div>
+          <button className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Close">Skip ✕</button>
+        </div>
+        <h3 style={{margin:'2px 0 0'}}>{step.title}</h3>
+        <p style={{margin:0,fontSize:14,lineHeight:1.6}}>{step.body}</p>
+        <div style={{fontSize:13,lineHeight:1.55,padding:'10px 12px',borderRadius:'var(--radius-sm)',
+          background:'var(--color-accent-soft)',border:'1px solid var(--color-accent-line)',color:'var(--color-text-2)'}}>{step.tip}</div>
+        <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8,marginTop:4}}>
+          <div style={{display:'flex',gap:6}} aria-hidden="true">
+            {INTRO_STEPS.map((_, n) => (
+              <span key={n} onClick={() => setI(n)} style={{width:n===i?18:8,height:8,borderRadius:4,cursor:'pointer',
+                background:n===i?'var(--color-accent)':'var(--color-neutral-300)',transition:'width .2s'}}/>
+            ))}
+          </div>
+          <div style={{display:'flex',gap:6}}>
+            {i > 0 && <button className="btn btn-secondary" onClick={() => setI(i - 1)}>Back</button>}
+            {last
+              ? <button className="btn btn-primary" onClick={onClose}>Start planning</button>
+              : <button className="btn btn-primary" onClick={() => setI(i + 1)}>Next</button>}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── PRINT-ONLY SECTION LIST ─────────────────────────────────────────────────
+// Hidden on screen. On paper it sits under the calendar so the printout has the
+// class numbers you type into myUNT, plus times, rooms and instructors.
+function PrintSections({ chosen, term }) {
+  const rows = [...chosen].sort((a,b)=>a.courseKey.localeCompare(b.courseKey));
+  return (
+    <div className="print-only print-sections" style={{marginTop:14}}>
+      <div style={{fontWeight:700,fontSize:13,marginBottom:6}}>Sections{term?` · ${term}`:''}</div>
+      <table className="table" style={{width:'100%',fontSize:11}}>
+        <thead><tr><th>Course</th><th>Section</th><th>Class #</th><th>Instructor</th><th>Meets</th><th>Room</th></tr></thead>
+        <tbody>
+          {rows.map(({ sec, courseKey }) => {
+            const timed = (sec.meetings||[]).filter(m=>m.days?.length);
+            const meets = [
+              ...((sec.meetings||[]).some(m=>m.online) ? ['Online'] : []),
+              ...timed.map(m=>`${m.days.map(d=>DAY_TO_LETTER[d]||d[0]).join('')} ${fmtTime(m.startH,m.startM)}–${fmtTime(m.endH,m.endM)}${m.component&&m.component!=='Lecture'?` (${m.component})`:''}`),
+              ...((sec.meetings||[]).some(m=>m.tba) ? ['Time TBA'] : []),
+            ].join('; ') || 'Asynchronous';
+            const rooms = [...new Set(timed.map(m=>m.room).filter(r=>r&&r!=='TBA'))].join(', ') || '—';
+            const when = sessionLabel(sec);
+            return (
+              <tr key={sec.id}>
+                <td><b>{courseKey}</b></td>
+                <td className="mono">{sec.num}</td>
+                <td className="mono">{(sec.crn||'').split('+').join(', ')}</td>
+                <td>{sec.instructor}{sec.coInstructors?.length?` (+${sec.coInstructors.join(', ')})`:''}</td>
+                <td>{meets}{when?` · ${when}`:''}</td>
+                <td>{rooms}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <div style={{fontSize:9.5,color:'#666',marginTop:6}}>Unofficial — confirm sections and seats in myUNT before registering.</div>
+    </div>
+  );
+}
+
 // ─── ICS EXPORT ──────────────────────────────────────────────────────────────
 // First date on/after `startIso` that falls on one of `days`. DTSTART must be a
 // real class day, or calendar apps add a phantom extra class on the start date.
@@ -738,7 +862,7 @@ export function ScheduleOptions({ schedules, idx, stats, onPick }) {
             return (
               <tr key={i} onClick={()=>onPick(i)} className={i===idx?'is-active':''}
                 title={s.breakdown.map(b=>`${b.label}: ${b.points>0?'+':''}${b.points.toFixed(1)}`).join('\n')}>
-                <td><b>{String.fromCharCode(65+i)}</b></td>
+                <td><b>{optionLabel(i)}</b></td>
                 <td>{s.credits}</td>
                 <td>{m.daysOnCampus}</td>
                 <td>{Math.round(m.gapMinutes/60*10)/10}h</td>
@@ -795,6 +919,9 @@ export default function App() {
   const sched = useScheduler();
   const [toast, setToast]           = useState({msg:'',type:'success'});
   const [showAuto, setShowAuto]     = useState(false);
+  // First visit: open the how-to intro once. The header button reopens it.
+  const [showIntro, setShowIntro]   = useState(() => { try { return localStorage.getItem(INTRO_KEY) !== '1'; } catch { return false; } });
+  const closeIntro = useCallback(() => { setShowIntro(false); try { localStorage.setItem(INTRO_KEY, '1'); } catch {} }, []);
   const [typeFilter, setTypeFilter] = useState('all');
   const [seatsFilter, setSeatsFilter] = useState('all');
   const [rmpScores, setRmpScores]   = useState({});
@@ -897,6 +1024,7 @@ export default function App() {
             {tamsMode && errorCount===0 && warnCount>0 && <span className="tag tag-accent-2">{warnCount}</span>}
             {tamsMode && errorCount===0 && warnCount===0 && sched.totalCredits>0 && <span className="tag tag-accent">ok</span>}
           </label>
+          <button className="btn btn-ghost btn-sm" onClick={()=>setShowIntro(true)} title="Quick tour of how to use the scheduler">? How it works</button>
           <ThemeToggle/>
           {/* The cookie login is a full myUNT session — only ever offered when you run it on your own machine */}
           {!STATIC_SITE && <button className="btn btn-ghost btn-sm" onClick={()=>setShowCookie(true)}>
@@ -964,7 +1092,7 @@ export default function App() {
           <div style={{display:'flex',alignItems:'center',gap:'var(--space-3)',marginBottom:'var(--space-3)',flexWrap:'wrap'}}>
             <div style={{marginRight:'auto'}}>
               <h3 style={{margin:'0 0 2px'}}>
-                {sched.schedules.length ? `Option ${String.fromCharCode(65+sched.scheduleIdx)}` : 'Your schedule'}
+                {sched.schedules.length ? `Option ${optionLabel(sched.scheduleIdx)}` : 'Your schedule'}
               </h3>
               <span className="text-muted" style={{fontSize:13}}>
                 {sched.totalCredits} credit hour{sched.totalCredits===1?'':'s'} · {chosen.length} class{chosen.length===1?'':'es'}
@@ -1017,6 +1145,8 @@ export default function App() {
 
           <Calendar groups={sched.groups} selected={sched.selected} colorMap={sched.colorMap} tamsMode={tamsMode}/>
 
+          {chosen.length>0 && <PrintSections chosen={chosen} term={catalogInfo?.term}/>}
+
           {chosen.length>0 && (
             <div style={{display:'flex',gap:6,flexWrap:'wrap',marginTop:'var(--space-3)'}} className="no-print">
               <button className="btn btn-ghost btn-sm" onClick={()=>{sched.clearSchedule();showToast('Schedule cleared');}}>Clear schedule</button>
@@ -1059,6 +1189,7 @@ export default function App() {
           onPick={sid=>{handleSelect(compareGroup.groupId,sid);setCompareGroup(null);}}
           onClose={()=>setCompareGroup(null)}/>
       )}
+      {showIntro && <IntroGuide onClose={closeIntro}/>}
       {showAuto && <AutoModal onClose={()=>setShowAuto(false)} onGenerate={handleGenerate} tamsMode={tamsMode}/>}
       {showCookie && !STATIC_SITE && <CookieModal onClose={()=>setShowCookie(false)} onSaved={()=>{setIsLive(true);showToast('Live seat counts enabled');}}/>}
       {toast.msg && <Toast msg={toast.msg} type={toast.type}/>}

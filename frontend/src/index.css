@@ -393,8 +393,55 @@ input::placeholder, textarea::placeholder { color: var(--color-text-faint); }
 
 /* ─── PRINT ─────────────────────────────────────────────────────────────── */
 @media print {
-  :root { color-scheme: light; }
+  /* Always print the light palette. Without this, a dark-theme screen printed
+     its light-gray text onto white paper and the schedule nearly vanished. */
+  :root, :root[data-theme], :root:not([data-theme]) {
+    color-scheme: light;
+  --color-bg: #F7F8F6;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F1F4F0;
+  --color-sunken: #FAFBF9;
+  --color-neutral-100: #EFF2EE;
+  --color-neutral-200: #E3E8E1;
+  --color-neutral-300: #CBD3C8;
+  --color-divider: #DDE3DA;
+  --color-divider-strong: #C3CCBF;
+  --color-text: #17201A;
+  --color-text-2: #4C574D;
+  --color-text-muted: #6B776A;
+  --color-text-faint: #9AA598;
+  --color-accent: #00853E;
+  --color-accent-hover: #006E33;
+  --color-accent-soft: #E4F2E9;
+  --color-accent-line: #A9D6BC;
+  --color-accent-text: #006B32;
+  --color-accent-2: #A85A00;
+  --color-accent-2-soft: #FBF0DF;
+  --color-accent-2-line: #E6CFA5;
+  --color-danger: #B3261E;
+  --color-danger-soft: #FCEAE8;
+  --color-danger-line: #EFC8C4;
+  --color-info: #1B62B5;
+  --color-info-soft: #E9F0FA;
+  --color-info-line: #C9DCF1;
+  --color-violet: #6F2FAE;
+  --color-violet-soft: #F1E9FA;
+  --color-violet-line: #D5BDED;
+  --shadow-sm: 0 1px 2px rgba(23,32,26,.06), 0 1px 3px rgba(23,32,26,.05);
+  --shadow-lg: 0 12px 40px rgba(23,32,26,.16);
+  --scrim: rgba(23,32,26,.45);
+  --grid-line: rgba(23,32,26,.07);
+  }
+  @page { margin: 0.45in; }
   .nav, .app-side, .app-rail, .no-print { display: none !important; }
   .app-main { grid-template-columns: 1fr !important; padding: 0 !important; }
   body { background: #fff; }
+  /* Browsers drop background colors when printing unless told not to; the
+     class blocks are colored boxes with white text, so keep their color. */
+  .cal-block { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-only { display: block !important; }
+  /* Shrink the calendar on paper so it and the sections table share one page */
+  .print-cal { zoom: 0.74; overflow: visible !important; }
+  .print-sections { break-inside: avoid; }
 }
+.print-only { display: none; }
