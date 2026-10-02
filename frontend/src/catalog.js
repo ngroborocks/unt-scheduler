@@ -1,34 +1,37 @@
 // ─── CATALOG LOADER ──────────────────────────────────────────────────────────
-// Loads the chunked catalog produced by backend/build-catalog.js.
+// Loads course data from the source the user picked (see dataSource.js):
 //
-// Startup cost is one small index file listing every course code, title and
-// section count — enough to drive the typeahead. Full section data is fetched
-// per subject only when a course from that subject is actually opened, and is
-// then cached for the session. Typing "MATH" quietly prefetches MATH in the
-// background, so by the time you press Enter the data is usually already there.
+//   builtin (default) — the chunked catalog produced by backend/build-catalog.js.
+//     Startup cost is one small index file listing every course code, title and
+//     section count — enough to drive the typeahead. Full section data is
+//     fetched per subject only when a course from that subject is opened, and
+//     is then cached for the session. Typing "MATH" quietly prefetches MATH.
 //
-// Lookups are Map-based, so resolving a course code is a hash hit rather than a
-// scan over the whole university.
+//   vsb — the live term feed from vsb.untgrades.app, downloaded by the browser
+//     and adapted with feedAdapter.js (the same code the importer uses). Titles
+//     and credits come from the built-in index, so nothing extra ships. Every
+//     subject is in memory once it loads. If the feed can't be had (and there
+//     is no saved copy) the built-in catalog is used and catalogMeta() says why.
 //
-// If the catalog files are missing (dev server without a build, or an offline
-// load), everything falls back to the catalog bundled in courseData.js.
+// Either way the rest of the app sees the same rows, subject chunks and
+// instructor index. Lookups are Map-based, so resolving a course code is a hash
+// hit rather than a scan over the whole university.
 
-// The catalog ships as static JSON in public/catalog/. It is NOT bundled into
-// the JS: at ~3,400 courses that would be a multi-megabyte chunk on every load.
-// If those files are missing the app says so rather than silently pretending
-// the catalog is empty.
-async function bundledCourses() { return {}; }
+import { adaptFeed } from './feedAdapter.js';
+import { getDataSource, sourceInfo, fetchVsbFeed } from './dataSource.js';
 
 const BASE = `${import.meta.env?.BASE_URL || '/'}catalog`;
 
 const state = {
   ready: false,
-  usingFallback: false,
   loadFailed: false,
-  rows: [],                 // [{ key, name, credits, sections, tams, unverified, subject, searchText }]
+  rows: [],                 // [{ key, name, credits, sections, tams, unverified, subject, number, flatKey, searchName }]
   byKey: new Map(),         // "MATH 1710" -> row
   bySubject: new Map(),     // "MATH" -> row[]
   meta: null,
+  live: false,              // true when sections come from the live feed
+  rawFeed: null,            // the live feed object (vsb source only)
+  liveInstructors: null,    // instructor -> course keys, built from the live feed
 };
 
 const chunks = new Map();       // subject -> Promise<{ key: course }>
@@ -36,6 +39,15 @@ let indexPromise = null;
 let instructorPromise = null;
 
 const subjectOf = key => key.split(' ')[0];
+
+// Same normalization the typeahead applies to queries, so "pre calculus"
+// finds "Pre-Calculus" and "masters thesis" finds "Master’s Thesis".
+export const normalizeText = s => String(s || '').toUpperCase()
+  .replace(/['’`]/g, '').replace(/[^A-Z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+
+function resetRows() {
+  state.rows = []; state.byKey.clear(); state.bySubject.clear();
+}
 
 function addRow(row) {
   state.rows.push(row);
@@ -51,49 +63,157 @@ function makeRow({ key, name, credits, sections, tams, unverified }) {
     number: key.split(' ')[1] || '',
     flatKey: key.replace(/\s/g, ''),
     // Precomputed so the typeahead never re-normalizes on every keystroke.
-    searchName: name.toUpperCase(),
+    searchName: normalizeText(name),
   };
 }
 
-// Fall back to whatever is compiled into the bundle.
-async function loadBundled() {
-  state.loadFailed = true;
-  const REAL_COURSES = await bundledCourses();
-  state.rows = []; state.byKey.clear(); state.bySubject.clear();
-  for (const [key, course] of Object.entries(REAL_COURSES)) {
-    addRow(makeRow({
-      key,
-      name: course.name || key,
-      credits: course.credits ?? 3,
-      sections: (course.sections || []).length,
-      tams: (course.sections || []).some(s => s.tamsDesignated || s.tamsOnly),
-      unverified: course.verified === false,
-    }));
-  }
-  state.usingFallback = true;
-  state.ready = true;
+async function fetchJson(url, timeoutMs) {
+  const r = await fetch(url, timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : undefined);
+  if (!r.ok) throw new Error(`${url} ${r.status}`);
+  return r.json();
 }
 
+async function loadBuiltinIndex() {
+  const [index, meta] = await Promise.all([
+    fetchJson(`${BASE}/index.json`, 8000),
+    fetchJson(`${BASE}/meta.json`).catch(() => null),
+  ]);
+  if (!Array.isArray(index) || !index.length) throw new Error('empty index');
+  return { index, meta };
+}
+
+function useBuiltin(index, meta, dataSource) {
+  resetRows();
+  for (const r of index) {
+    addRow(makeRow({ key: r.k, name: r.n, credits: r.c, sections: r.s, tams: !!r.t, unverified: !!r.v }));
+  }
+  state.live = false;
+  state.rawFeed = null;
+  state.meta = { ...(meta || {}), dataSource };
+}
+
+// Live feed -> the same structures the built-in catalog fills.
+async function useLiveFeed(index, builtinMeta, requested) {
+  const [got, instructors] = await Promise.all([
+    fetchVsbFeed(),
+    fetchJson(`${BASE}/instructors.json`, 10000).catch(() => ({})),
+  ]);
+  const { feed } = got;
+
+  // Titles/credits from the built-in index; instructor names spelled the way
+  // the baked ratings (and the built-in catalog) spell them.
+  const titles = {}, info = {};
+  for (const r of index) {
+    if (r.n && r.n !== r.k) titles[r.k] = r.n;
+    if (r.c != null) info[r.k] = { credits: r.c };
+  }
+  const known = new Map(Object.keys(instructors || {}).map(n => [n.toLowerCase().replace(/\s+/g, ' '), n]));
+  const canonical = n => known.get(n.toLowerCase().replace(/\s+/g, ' ')) || n;
+
+  const adapted = adaptFeed(feed, { titles, info, canonical });
+  const keys = Object.keys(adapted.courses).sort();
+  if (!keys.length) throw new Error('feed has no sections');
+
+  resetRows();
+  chunks.clear();
+  const groups = {}, byInstructor = {};
+  let sectionCount = 0;
+  for (const key of keys) {
+    const course = adapted.courses[key];
+    const sections = course.sections || [];
+    sectionCount += sections.length;
+    addRow(makeRow({
+      key, name: course.name || key, credits: course.credits ?? null, sections: sections.length,
+      tams: sections.some(s => s.tamsDesignated || s.tamsOnly), unverified: course.verified === false,
+    }));
+    (groups[subjectOf(key)] ||= {})[key] = course;
+    for (const s of sections) {
+      for (const raw of [s.instructor, ...(s.coInstructors || [])]) {
+        const n = (raw || '').trim();
+        if (!n || /^(staff|none|tba|tbd|tams staff)$/i.test(n)) continue;
+        (byInstructor[n] ||= new Set()).add(key);
+      }
+    }
+  }
+  for (const [subj, group] of Object.entries(groups)) chunks.set(subj, Promise.resolve(group));
+  state.liveInstructors = Object.fromEntries(Object.entries(byInstructor).map(([n, s]) => [n, [...s]]));
+
+  state.live = true;
+  state.rawFeed = feed;
+  state.meta = {
+    ...(builtinMeta || {}),
+    generated: new Date(got.fetchedAt).toISOString(),
+    term: adapted.term || builtinMeta?.term,
+    termStart: adapted.termStart || builtinMeta?.termStart || null,
+    termEnd: adapted.termEnd || builtinMeta?.termEnd || null,
+    source: 'vsb.untgrades.app',
+    sourceUpdatedAt: feed.updated_at || null,
+    courses: keys.length,
+    sections: sectionCount,
+    subjects: Object.entries(groups).sort().map(([code, g]) => ({
+      code, courses: Object.keys(g).length,
+      sections: Object.values(g).reduce((n, c) => n + c.sections.length, 0),
+    })),
+    issues: adapted.issues.length,
+    dataSource: {
+      id: 'vsb', requested, label: sourceInfo('vsb').label,
+      updatedAt: feed.updated_at || null,
+      fetchedAt: got.fetchedAt,
+      fromCache: got.fromCache,
+      stale: got.stale,                 // network failed; showing the last saved copy
+      error: got.error,                 // why the refresh failed (when stale)
+      fallback: false,
+    },
+  };
+}
+
+/**
+ * Load the catalog from the chosen source. Resolves the internal state once
+ * rows are ready; call catalogMeta() for what was loaded.
+ */
 export function ensureCatalog() {
   if (indexPromise) return indexPromise;
   indexPromise = (async () => {
+    const requested = getDataSource();
+    let index, meta;
     try {
-      const [index, meta] = await Promise.all([
-        fetch(`${BASE}/index.json`, { signal: AbortSignal.timeout(8000) }).then(r => {
-          if (!r.ok) throw new Error(`index ${r.status}`);
-          return r.json();
-        }),
-        fetch(`${BASE}/meta.json`).then(r => (r.ok ? r.json() : null)).catch(() => null),
-      ]);
-      if (!Array.isArray(index) || !index.length) throw new Error('empty index');
-      for (const r of index) {
-        addRow(makeRow({ key: r.k, name: r.n, credits: r.c, sections: r.s, tams: !!r.t, unverified: !!r.v }));
+      ({ index, meta } = await loadBuiltinIndex());
+    } catch (e) {
+      index = []; meta = null;
+      if (requested !== 'vsb') {
+        state.loadFailed = true;
+        state.meta = { dataSource: { id: 'builtin', requested, label: sourceInfo('builtin').label, error: e?.message || String(e), fallback: false } };
+        state.ready = true;
+        return state;
       }
-      state.meta = meta;
-      state.ready = true;
-    } catch {
-      await loadBundled();
     }
+
+    const builtinSource = (error = null) => ({
+      id: 'builtin', requested, label: sourceInfo('builtin').label,
+      updatedAt: meta?.sourceUpdatedAt || null, fetchedAt: null, fromCache: false, stale: false,
+      error, fallback: requested !== 'builtin',
+    });
+
+    if (requested === 'vsb') {
+      try {
+        await useLiveFeed(index, meta, requested);
+        state.ready = true;
+        return state;
+      } catch (e) {
+        if (!index.length) {
+          state.loadFailed = true;
+          state.meta = { dataSource: { ...builtinSource(e?.message || String(e)) } };
+          state.ready = true;
+          return state;
+        }
+        useBuiltin(index, meta, builtinSource(e?.message || String(e)));
+        state.ready = true;
+        return state;
+      }
+    }
+
+    useBuiltin(index, meta, builtinSource());
+    state.ready = true;
     return state;
   })();
   return indexPromise;
@@ -102,9 +222,19 @@ export function ensureCatalog() {
 // ─── SYNCHRONOUS ACCESSORS (typeahead runs on every keystroke) ───────────────
 export function catalogRows()          { return state.rows; }
 export function catalogReady()         { return state.ready; }
-export function usingBundledCatalog()  { return state.usingFallback; }
+export function usingBundledCatalog()  { return false; }
 export function catalogFailed()        { return state.loadFailed; }
+/**
+ * Term info plus `dataSource`:
+ *   { id: 'builtin'|'vsb'  (what is actually showing),
+ *     requested            (what the user picked),
+ *     label, updatedAt     (feed's updated_at), fetchedAt (ms, live only),
+ *     fromCache, stale, error, fallback (true = picked vsb, showing builtin) }
+ */
 export function catalogMeta()          { return state.meta; }
+/** The live feed object when the vsb source is active, else null. */
+export function catalogRawFeed()       { return state.rawFeed; }
+export function usingLiveData()        { return state.live; }
 export function courseRow(key)         { return state.byKey.get(normalizeKey(key)) || null; }
 export function subjectRows(subject)   { return state.bySubject.get(String(subject).toUpperCase()) || []; }
 export function allSubjects()          { return [...state.bySubject.keys()].sort(); }
@@ -117,20 +247,16 @@ export function normalizeKey(key) {
 export function loadSubject(subject) {
   const subj = String(subject).toUpperCase();
   if (chunks.has(subj)) return chunks.get(subj);
+  // Until the source is known, don't fetch a built-in chunk the live feed replaces.
+  if (!state.ready) return ensureCatalog().then(() => loadSubject(subj));
+  if (state.live) return Promise.resolve({}); // live data is all in memory already
 
   const job = (async () => {
-    if (state.usingFallback) {
-      const all = await bundledCourses();
-      return Object.fromEntries(Object.entries(all).filter(([k]) => subjectOf(k) === subj));
-    }
     try {
-      const r = await fetch(`${BASE}/subjects/${subj}.json`, { signal: AbortSignal.timeout(10000) });
-      if (!r.ok) throw new Error(`subject ${subj} ${r.status}`);
-      return await r.json();
+      return await fetchJson(`${BASE}/subjects/${encodeURIComponent(subj)}.json`, 10000);
     } catch {
-      // Bundled data is better than nothing for this subject.
-      const all = await bundledCourses();
-      return Object.fromEntries(Object.entries(all).filter(([k]) => subjectOf(k) === subj));
+      chunks.delete(subj); // let a later attempt retry
+      return {};
     }
   })();
 
@@ -142,9 +268,7 @@ export function loadSubject(subject) {
 export async function loadCourse(key) {
   const k = normalizeKey(key);
   const group = await loadSubject(subjectOf(k));
-  if (group[k]) return group[k];
-  const all = await bundledCourses();
-  return all[k] || null;
+  return group[k] || null;
 }
 
 /** Warm a subject in the background. Safe to call on every keystroke. */
@@ -157,18 +281,8 @@ export function prefetchSubject(subject) {
 export function loadInstructorIndex() {
   if (instructorPromise) return instructorPromise;
   instructorPromise = (async () => {
-    if (state.usingFallback) {
-      const map = {};
-      const REAL_COURSES = await bundledCourses();
-      for (const [key, course] of Object.entries(REAL_COURSES)) {
-        for (const s of course.sections || []) {
-          const n = (s.instructor || '').trim();
-          if (!n || /^(staff|none|tba|tbd|tams staff)$/i.test(n)) continue;
-          (map[n] ||= []).includes(key) || map[n].push(key);
-        }
-      }
-      return map;
-    }
+    await ensureCatalog();
+    if (state.live) return state.liveInstructors || {};
     try {
       const r = await fetch(`${BASE}/instructors.json`, { signal: AbortSignal.timeout(10000) });
       return r.ok ? await r.json() : {};

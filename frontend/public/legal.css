@@ -1,0 +1,46 @@
+/* Shared styles for terms.html and privacy.html (plain pages, no app JS). */
+:root {
+  color-scheme: light;
+  --bg: #F7F8F6; --surface: #FFFFFF; --text: #17201A; --text-2: #4C574D; --muted: #6B776A;
+  --line: #DDE3DA; --accent: #00853E; --accent-text: #006B32; --accent-soft: #E4F2E9; --accent-line: #A9D6BC;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0B0F0C; --surface: #121712; --text: #E6ECE5; --text-2: #B5C0B3; --muted: #8E9A8C;
+    --line: #243024; --accent: #34A85F; --accent-text: #5CC583; --accent-soft: #10281A; --accent-line: #1F4A30;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B0F0C; --surface: #121712; --text: #E6ECE5; --text-2: #B5C0B3; --muted: #8E9A8C;
+  --line: #243024; --accent: #34A85F; --accent-text: #5CC583; --accent-soft: #10281A; --accent-line: #1F4A30;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: 32px 18px 64px;
+}
+main { max-width: 720px; margin: 0 auto; }
+a { color: var(--accent-text); }
+.back { display: inline-block; margin-bottom: 20px; font-size: 14px; font-weight: 600; text-decoration: none; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -0.015em; }
+.date { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+h2 { font-size: 19px; margin: 34px 0 8px; letter-spacing: -0.01em; }
+p, li { color: var(--text-2); }
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
+code { font: 13.5px ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+.summary {
+  background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 8px;
+  padding: 14px 18px; margin: 0 0 8px;
+}
+.summary p { margin: 6px 0; color: var(--text); }
+.summary ul { margin: 6px 0; }
+.summary li { color: var(--text); }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 8px 0; }
+.table-wrap { overflow-x: auto; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text-2); }
+th { color: var(--text); font-weight: 600; }
+footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }

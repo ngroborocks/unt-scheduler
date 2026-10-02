@@ -7,7 +7,7 @@
 // uppercase fields, scoring so the thing you meant lands first.
 
 import {
-  catalogRows, courseRow, subjectRows, normalizeKey,
+  catalogRows, courseRow, subjectRows, normalizeKey, normalizeText,
   loadInstructorIndex, loadSubject,
 } from './catalog.js';
 
@@ -36,7 +36,7 @@ export function fmtTime(h, m) {
 
 // Shorthand students actually type -> words that appear in catalog titles.
 const ALIASES = {
-  CALC: 'CALCULUS', PRECALC: 'PRE-CALCULUS', LINALG: 'LINEAR ALGEBRA',
+  CALC: 'CALCULUS', PRECALC: 'PRE CALCULUS', LINALG: 'LINEAR ALGEBRA',
   DIFFEQ: 'DIFFERENTIAL EQUATIONS', ODE: 'DIFFERENTIAL EQUATIONS',
   STATS: 'STATISTICS', STAT: 'STATISTICS', PROB: 'PROBABILITY',
   ORGO: 'ORGANIC CHEMISTRY', CHEM: 'CHEMISTRY', PHYS: 'PHYSICS',
@@ -45,7 +45,11 @@ const ALIASES = {
   RHET: 'RHETORIC', DISCRETE: 'DISCRETE', ENG: 'ENGLISH',
 };
 
-const norm = s => String(s || '').toUpperCase().replace(/[^A-Z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+// Must match how catalog.js builds row.searchName.
+const norm = normalizeText;
+
+// Words that appear in half the titles; they don't count toward a partial match.
+const STOP = new Set(['AND', 'OF', 'THE', 'IN', 'TO', 'FOR', 'A', 'AN', 'ON', 'WITH']);
 
 function splitCode(q) {
   const m = q.match(/^([A-Z]{2,6})\s*(\d{1,4}[A-Z]?)?$/);
@@ -101,23 +105,31 @@ export function searchCourses(query, limit = 12) {
   }
 
   // ── 3. Everything else ───────────────────────────────────────────────────
-  const words = q.split(' ').map(w => ALIASES[w] || w);
+  // "calc 1" -> "CALCULUS I": a lone 1-4 after a word is a course-sequence numeral.
+  const ROMAN = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV' };
+  const words = q.split(' ').map(w => ALIASES[w] || w)
+    .map((w, i, all) => (i > 0 && all.length > 1 && ROMAN[w] && !/^\d/.test(all[0]) ? ROMAN[w] : w));
   const expanded = words.join(' ');
+  const keyWords = words.filter(w => !STOP.has(w));
+  // A query word matches the start of a title word ("electr" -> "ELECTRICITY");
+  // one- and two-letter words must match a whole word ("I" is not "INTRO").
+  const hasWord = (padded, w) => padded.includes(w.length <= 2 ? ` ${w} ` : ` ${w}`);
 
   for (const row of catalogRows()) {
     if (results.has(row.key) && results.get(row.key).score >= 700) continue;
 
     if (row.flatKey === flatQ)            { offer(row, 1000, 'code'); continue; }
     if (row.flatKey.startsWith(flatQ))    { offer(row, 800 - row.flatKey.length, 'code'); continue; }
-    if (code?.number && row.number.startsWith(code.number)) offer(row, 480, 'number');
+    if (code?.number && !code.subject && row.number.startsWith(code.number)) offer(row, 480, 'number');
 
     const name = row.searchName;
     if (name === expanded)            offer(row, 900, 'title');
     else if (name.startsWith(expanded)) offer(row, 640, 'title');
     else if (name.includes(expanded))   offer(row, 520, 'title');
     else {
-      const hits = words.reduce((n, w) => n + (name.includes(w) ? 1 : 0), 0);
-      if (hits === words.length)      offer(row, 400 + hits * 10, 'title');
+      const padded = ` ${name} `;
+      const hits = keyWords.reduce((n, w) => n + (hasWord(padded, w) ? 1 : 0), 0);
+      if (hits && hits === keyWords.length) offer(row, 400 + hits * 10, 'title');
       else if (hits)                  offer(row, 220 + hits * 10, 'title');
       else if (flatQ.length >= 4 && isSubsequence(flatQ, name.replace(/\s/g, ''))) offer(row, 150, 'title');
     }

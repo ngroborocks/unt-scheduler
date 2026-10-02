@@ -1,7 +1,13 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo, lazy, Suspense } from 'react';
 import { fetchSectionsForCourse, fetchRMP, rmpUnavailable, STATIC_SITE } from './api.js';
 import { searchCourses, lookupCourse, fmtTime, instructorsForCourse } from './courseSearch.js';
-import { ensureCatalog, prefetchSubject, catalogMeta } from './catalog.js';
+import { ensureCatalog, prefetchSubject, catalogMeta, catalogRawFeed, loadCourse } from './catalog.js';
+import { DATA_SOURCES, setDataSource } from './dataSource.js';
+import { termStats } from './classStats.js';
+import StatsTicker from './StatsTicker.jsx';
+// Leaflet + building data load only when someone opens the map (and map tiles
+// come from OpenStreetMap only then — see privacy.html).
+const CampusMap = lazy(() => import('./campusMap/CampusMap.jsx'));
 import { useScheduler } from './useScheduler.js';
 import { useTheme } from './useTheme.js';
 import { validateTAMS } from './tamsRules.js';
@@ -1130,6 +1136,7 @@ export default function App() {
   const [toast, setToast]           = useState({msg:'',type:'success'});
   const [showAuto, setShowAuto]     = useState(false);
   const [showExport, setShowExport] = useState(false);
+  const [showMap, setShowMap]       = useState(false);
   // First visit: open the how-to intro once. The header button reopens it.
   const [showIntro, setShowIntro]   = useState(() => { try { return localStorage.getItem(INTRO_KEY) !== '1'; } catch { return false; } });
   const closeIntro = useCallback(() => { setShowIntro(false); try { localStorage.setItem(INTRO_KEY, '1'); } catch {} }, []);
@@ -1158,6 +1165,24 @@ export default function App() {
   // TAMS mode hides online sections entirely, so the Online filter can't stay selected.
   useEffect(() => { if (tamsMode && typeFilter === 'online') setTypeFilter('all'); }, [tamsMode, typeFilter]);
   useEffect(() => { ensureCatalog().then(() => setCatalogInfo(catalogMeta())); }, []);
+
+  // Ticker numbers use class_stats.py's counting: the importer bakes them into
+  // meta.json for the built-in catalog; live data is counted here from the raw feed.
+  const tickerStats = useMemo(() => {
+    if (!catalogInfo) return null;
+    const raw = catalogInfo.dataSource?.id === 'vsb' ? catalogRawFeed() : null;
+    return raw ? termStats(raw) : (catalogInfo.stats || null);
+  }, [catalogInfo]);
+
+  // Once per page load, refresh saved courses from whichever data source is active.
+  const refreshedRef = useRef(false);
+  useEffect(() => {
+    if (!catalogInfo || refreshedRef.current || !sched.groups.length) return;
+    refreshedRef.current = true;
+    const keys = [...new Set(sched.groups.flatMap(g => g.courses.map(c => c.key)))];
+    Promise.all(keys.map(k => loadCourse(k).then(c => [k, c]).catch(() => [k, null])))
+      .then(pairs => sched.refreshCourses(Object.fromEntries(pairs.filter(([, c]) => c))));
+  }, [catalogInfo, sched.groups.length]);
 
   const tamsViolations = tamsMode ? validateTAMS(sched.groups, sched.selected) : [];
   const errorCount = tamsViolations.filter(v=>v.severity==='error').length;
@@ -1274,6 +1299,24 @@ export default function App() {
         {/* LEFT — find classes */}
         <div className="app-side" style={{display:'flex',flexDirection:'column',gap:'var(--space-3)',minWidth:0}}>
           <h4 style={{margin:0}}>Find classes</h4>
+
+          {/* Where the course data comes from, and how many classes it has */}
+          <div className="data-row">
+            <label className="data-source">
+              <span className="text-muted">Data</span>
+              <select className="input" value={catalogInfo?.dataSource?.requested || 'builtin'}
+                onChange={e=>setDataSource(e.target.value)} aria-label="Course data source">
+                {DATA_SOURCES.map(s=><option key={s.id} value={s.id} title={s.description}>{s.label}</option>)}
+              </select>
+            </label>
+            <StatsTicker stats={tickerStats} loadingText={catalogInfo ? null : 'Loading…'}/>
+            {catalogInfo?.dataSource?.fallback && (
+              <span className="data-warn">Couldn't load live data{catalogInfo.dataSource.error ? ` (${catalogInfo.dataSource.error})` : ''} — showing the built-in catalog.</span>
+            )}
+            {catalogInfo?.dataSource?.stale && (
+              <span className="data-warn">Offline — showing live data saved {new Date(catalogInfo.dataSource.fetchedAt).toLocaleString()}.</span>
+            )}
+          </div>
           <SearchBar onAdd={handleAdd} showToast={showToast}/>
 
           <div style={{display:'flex',alignItems:'center',gap:'var(--space-3)',flexWrap:'wrap'}}>
@@ -1382,6 +1425,25 @@ export default function App() {
           {chosen.length>0 && <SectionsList chosen={chosen} term={catalogInfo?.term}/>}
 
           {chosen.length>0 && (
+            <div className="card elev-sm no-print" style={{marginTop:'var(--space-3)',gap:8}}>
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8,flexWrap:'wrap'}}>
+                <div>
+                  <div className="card-title" style={{margin:0}}>Campus map</div>
+                  <span className="text-muted" style={{fontSize:11.5}}>Your classes for each day, in order, with walking time between buildings</span>
+                </div>
+                <button className="btn btn-secondary btn-sm" onClick={()=>setShowMap(v=>!v)} aria-expanded={showMap}>
+                  {showMap ? 'Hide map' : 'Show campus map'}
+                </button>
+              </div>
+              {showMap && (
+                <Suspense fallback={<div className="text-muted" style={{fontSize:12}}>Loading map…</div>}>
+                  <CampusMap sections={chosen}/>
+                </Suspense>
+              )}
+            </div>
+          )}
+
+          {chosen.length>0 && (
             <div style={{display:'flex',gap:6,flexWrap:'wrap',marginTop:'var(--space-3)'}} className="no-print">
               <button className="btn btn-ghost btn-sm" onClick={()=>{sched.clearSchedule();showToast('Schedule cleared');}}>Clear schedule</button>
               {sched.schedules.length>0 && <button className="btn btn-ghost btn-sm" onClick={sched.exitBrowsing}>Stop browsing options</button>}
@@ -1415,6 +1477,12 @@ export default function App() {
           )}
         </div>
       </main>
+
+      <footer className="app-footer no-print">
+        <span>Unofficial student project — not affiliated with or endorsed by the University of North Texas or TAMS. Confirm everything in myUNT.</span>
+        <span>Course data: public UNT class schedule via <a href="https://vsb.untgrades.app" target="_blank" rel="noreferrer">untgrades.app</a> · Ratings: <a href="https://www.ratemyprofessors.com" target="_blank" rel="noreferrer">Rate My Professors</a></span>
+        <span><a href="/terms.html">Terms of Use</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="mailto:neilgupta999@gmail.com">Contact</a></span>
+      </footer>
 
       {compareGroup && (
         <CompareModal group={compareGroup}

@@ -4,7 +4,9 @@ const axios = require('axios');
 const { lookupProfessor, lookupMany, selfTest, SCHOOL_ID } = require('./rmp.js');
 
 const app = express();
-app.use(cors());
+// Local-only tool: only the dev site on this machine may call it. The myUNT
+// cookie it can hold is a full login session.
+app.use(cors({ origin: ['http://localhost:3000', 'http://127.0.0.1:3000'] }));
 app.use(express.json());
 
 const PS_STRM     = process.env.PS_STRM     || '1272';
@@ -99,7 +101,7 @@ app.get('/api/rmp/health', async (_, res) => {
 
 // ─── START ────────────────────────────────────────────────────────────────────
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => {
+app.listen(PORT, '127.0.0.1', () => { // not reachable from other devices on the network
   console.log(`\n🦅  UNT Scheduler API  →  http://localhost:${PORT}`);
   console.log(`    RMP school:  UNT Denton (${Buffer.from(SCHOOL_ID, 'base64').toString()})`);
   console.log(`    PeopleSoft:  STRM ${PS_STRM}`);

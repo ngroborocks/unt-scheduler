@@ -47,3 +47,12 @@ backend/raw/
 # Design mockups from Claude (reference only)
 *.dc.html
 support.js
+
+# Python
+__pycache__/
+*.pyc
+
+# Drop-off folder for new data/assets; integrate what you need, never commit it
+_incoming/
+backend/campus-map/osm_buildings_raw.json
+backend/campus-map/buildings.json

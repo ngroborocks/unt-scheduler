@@ -1,0 +1,81 @@
+/* Campus map. Colors come from the app's tokens in index.css, so it follows
+   the app's System / Light / Dark setting (and print's forced light palette).
+   The hex values are fallbacks for use outside the app. */
+.cm {
+  --cm-green: var(--color-accent, #00853E);
+  --cm-ink: var(--color-text, #1d2421);
+  --cm-mute: var(--color-text-muted, #5d6a63);
+  --cm-line: var(--color-divider, #d7ded9);
+  --cm-bg: var(--color-surface, #fff);
+  --cm-warn: var(--color-accent-2, #a4410e);
+  --cm-warn-bg: var(--color-accent-2-soft, #fdf0e7);
+  --cm-map-h: 380px;
+  color: var(--cm-ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.cm-days { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.cm-day {
+  border: 1px solid var(--cm-line); background: var(--cm-bg); color: var(--cm-ink);
+  padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit;
+}
+.cm-day[aria-pressed="true"] { background: var(--cm-green); border-color: var(--cm-green); color: #fff; }
+.cm-day:disabled { opacity: .4; cursor: default; }
+.cm-day:focus-visible { outline: 2px solid var(--cm-green); outline-offset: 2px; }
+.cm-map {
+  height: var(--cm-map-h); border-radius: 10px; border: 1px solid var(--cm-line);
+  background: var(--color-surface-2, #eef1ee); z-index: 0; /* keep Leaflet panes under app modals */
+}
+.cm-route { list-style: none; margin: 12px 0 0; padding: 0; }
+.cm-stop { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; }
+.cm-n {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--cm-green);
+  color: #fff; font-weight: 600; font-size: 12px; display: grid; place-items: center;
+}
+.cm-stop b { font-weight: 600; }
+.cm-stop span { color: var(--cm-mute); }
+.cm-leg {
+  margin-left: 11px; padding: 2px 0 2px 21px; border-left: 2px dashed var(--cm-line);
+  color: var(--cm-mute); font-size: 13px;
+}
+.cm-leg.tight { color: var(--cm-warn); font-weight: 600; }
+.cm-note {
+  margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: var(--cm-warn-bg);
+  color: var(--cm-warn); font-size: 13px;
+}
+.cm-empty { color: var(--cm-mute); padding: 8px 0; }
+.cm-pin {
+  background: var(--cm-green, #00853E); color: #fff; border: 2px solid #fff; border-radius: 50%;
+  font: 600 12px/20px system-ui, sans-serif; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.35);
+  white-space: nowrap;
+}
+.cm-pin.cm-pin-wide { border-radius: 12px; }
+
+/* Leaflet chrome in the app's palette */
+.cm .leaflet-container { font: inherit; background: var(--color-surface-2, #eef1ee); }
+.cm .leaflet-popup-content-wrapper, .cm .leaflet-popup-tip {
+  background: var(--cm-bg); color: var(--cm-ink);
+}
+.cm .leaflet-bar a { background: var(--cm-bg); color: var(--cm-ink); border-bottom-color: var(--cm-line); }
+.cm .leaflet-control-attribution { background: color-mix(in srgb, var(--cm-bg) 85%, transparent); color: var(--cm-mute); }
+.cm .leaflet-control-attribution a { color: var(--cm-green); }
+
+/* Dark theme: darken the (light) OSM tiles so the map doesn't glare. */
+:root[data-theme="dark"] .cm .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .cm .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9);
+  }
+}
+@media print {
+  .cm .leaflet-tile-pane { filter: none !important; }
+  .cm .leaflet-control-zoom { display: none; }
+  .cm-days { display: none; }
+}
+
+@media (max-width: 520px) {
+  .cm { --cm-map-h: 280px; }
+  .cm-day { padding: 5px 11px; }
+}

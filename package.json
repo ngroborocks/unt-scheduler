@@ -8,6 +8,9 @@
   "scripts": {
     "data": "node backend/import-term.js",
     "build": "npm ci --include=dev --prefix frontend && npm run build --prefix frontend",
-    "preview": "npm run preview --prefix frontend"
+    "preview": "npm run preview --prefix frontend",
+    "test:js": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/*.test.mjs\"",
+    "test:py": "python -m pytest test_class_stats.py -q",
+    "test": "npm run test:js && npm run test:py"
   }
 }

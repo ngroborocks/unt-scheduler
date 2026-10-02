@@ -1,0 +1,222 @@
+{
+  "NTDP": {
+    "name": "Discovery Park",
+    "lat": 33.253942,
+    "lng": -97.15276
+  },
+  "DP": {
+    "name": "Discovery Park",
+    "lat": 33.253942,
+    "lng": -97.15276
+  },
+  "BLB": {
+    "name": "Business Leadership Building (BLB)",
+    "lat": 33.20887,
+    "lng": -97.147699
+  },
+  "LANG": {
+    "name": "Language Building (LANG)",
+    "lat": 33.214059,
+    "lng": -97.146653
+  },
+  "WH": {
+    "name": "Wooten Hall (WH)",
+    "lat": 33.209856,
+    "lng": -97.145676
+  },
+  "MUSI": {
+    "name": "Music Building (MUSI)",
+    "lat": 33.210675,
+    "lng": -97.150027
+  },
+  "GAB": {
+    "name": "General Academic Building (GAB)",
+    "lat": 33.213187,
+    "lng": -97.148148
+  },
+  "ART": {
+    "name": "Art Building (ART)",
+    "lat": 33.213116,
+    "lng": -97.145249
+  },
+  "CHEM": {
+    "name": "Chemistry Building (CHEM)",
+    "lat": 33.214041,
+    "lng": -97.149979
+  },
+  "LIFE": {
+    "name": "Life Sciences Complex (LIFE)",
+    "lat": 33.212147,
+    "lng": -97.149033
+  },
+  "ENV": {
+    "name": "Environmental Education, Science & Technology (ENV SCI)",
+    "lat": 33.214164,
+    "lng": -97.151385
+  },
+  "RTFP": {
+    "name": "Radio, TV, Film & Performing Arts Building (RTFP)",
+    "lat": 33.2121,
+    "lng": -97.145694
+  },
+  "PHYS": {
+    "name": "Physics Building (PHYS)",
+    "lat": 33.213071,
+    "lng": -97.146661
+  },
+  "CURY": {
+    "name": "Curry Hall (CURY)",
+    "lat": 33.213533,
+    "lng": -97.146688
+  },
+  "MATT": {
+    "name": "Matthews Hall (MATT)",
+    "lat": 33.209883,
+    "lng": -97.146718
+  },
+  "CHIL": {
+    "name": "Chilton Hall (CHIL)",
+    "lat": 33.211025,
+    "lng": -97.151296
+  },
+  "AUDB": {
+    "name": "Auditorium Building (AUDB)",
+    "lat": 33.213954,
+    "lng": -97.1473
+  },
+  "SAGE": {
+    "name": "Sage Hall (SAGE)",
+    "lat": 33.212107,
+    "lng": -97.146742
+  },
+  "GATE": {
+    "name": "Gateway Center (GATE)",
+    "lat": 33.207708,
+    "lng": -97.154246
+  },
+  "HKRY": {
+    "name": "Hickory Hall (HKRY)",
+    "lat": 33.214238,
+    "lng": -97.147901
+  },
+  "TH": {
+    "name": "Terrill Hall (TH)",
+    "lat": 33.213175,
+    "lng": -97.149584
+  },
+  "SYMR": {
+    "name": "Sycamore Hall (SYMR)",
+    "lat": 33.212132,
+    "lng": -97.147929
+  },
+  "MUSA": {
+    "name": "Music Annex (MUSA)",
+    "lat": 33.209704,
+    "lng": -97.150096
+  },
+  "PEB": {
+    "name": "Physical Education Building (PEB)",
+    "lat": 33.210842,
+    "lng": -97.152955
+  },
+  "DATH": {
+    "name": "Dance & Theatre Building (DATH)",
+    "lat": 33.212102,
+    "lng": -97.141702
+  },
+  "PAC": {
+    "name": "Murchison Performing Arts Center (PAC)",
+    "lat": 33.206366,
+    "lng": -97.155064
+  },
+  "PACX": {
+    "name": "Performing Arts Center Annex (PACX)",
+    "lat": 33.206517,
+    "lng": -97.155798
+  },
+  "ESSC": {
+    "name": "Eagle Student Services Center (ESSC)",
+    "lat": 33.210327,
+    "lng": -97.147947
+  },
+  "COL": {
+    "name": "Coliseum (COL)",
+    "lat": 33.208674,
+    "lng": -97.154065
+  },
+  "ATH1": {
+    "name": "Air Force ROTC Building (ATH1)",
+    "lat": 33.207629,
+    "lng": -97.156596
+  },
+  "ATH2": {
+    "name": "Track and Field Building (ATH2)",
+    "lat": 33.207995,
+    "lng": -97.156591
+  },
+  "WSC1": {
+    "name": "Welch Street Complex 1 (WSC1)",
+    "lat": 33.211195,
+    "lng": -97.143892
+  },
+  "WSC2": {
+    "name": "Welch Street Complex 2 (WSC2)",
+    "lat": 33.210737,
+    "lng": -97.144023
+  },
+  "MGYM": {
+    "name": "Ken Bahnsen Gym (MGYM)",
+    "lat": 33.209947,
+    "lng": -97.153568
+  },
+  "BAIN": {
+    "name": "Bain Hall (BAIN)",
+    "lat": 33.209684,
+    "lng": -97.152496
+  },
+  "MGV": {
+    "name": "Building P (MGVP)",
+    "lat": 33.20118,
+    "lng": -97.162007
+  },
+  "MHA": {
+    "name": "Matthews Hall Annex",
+    "lat": 33.211179,
+    "lng": -97.145165
+  },
+  "SPHS": {
+    "name": "Speech & Hearing Clinic (SPHS)",
+    "lat": 33.212228,
+    "lng": -97.141969
+  },
+  "LIBR": {
+    "name": "Willis Library (LIBR)",
+    "lat": 33.210123,
+    "lng": -97.149007
+  },
+  "UU": {
+    "name": "University Union (UU)",
+    "lat": 33.210639,
+    "lng": -97.147288
+  },
+  "SRB": {
+    "name": "Science Research Building (SRB)",
+    "lat": 33.214097,
+    "lng": -97.148964
+  },
+  "ADMN": {
+    "name": "Hurley Administration Building (ADMN)",
+    "lat": 33.211161,
+    "lng": -97.148482
+  },
+  "RECS": {
+    "name": "Pohl Recreation Center (RECS)",
+    "lat": 33.212074,
+    "lng": -97.15404
+  },
+  "HNRS": {
+    "name": "Honors Hall (HNRS)",
+    "lat": 33.207123,
+    "lng": -97.151728
+  }
+}

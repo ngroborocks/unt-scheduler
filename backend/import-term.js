@@ -31,126 +31,16 @@ const FILE = opt('file');
 const URL  = process.env.TERM_URL || `https://vsb.untgrades.app/data/${TERM}.json`;
 const COURSE_INFO = path.join(__dirname, 'course-info.json');
 const RMP_FILE    = path.join(__dirname, '../frontend/public/rmp.json');
+const CATALOG_INDEX = path.join(__dirname, 'catalog-index.json');            // course code -> full title
+const ADAPTER     = path.join(__dirname, '../frontend/src/feedAdapter.js'); // shared with the browser
+const CLASS_STATS = path.join(__dirname, '../frontend/src/classStats.js');  // class_stats.py, ported
 
-// ─── PARSING HELPERS ─────────────────────────────────────────────────────────
-const DAY_NAMES = { M: 'Monday', T: 'Tuesday', W: 'Wednesday', R: 'Thursday', F: 'Friday', S: 'Saturday', U: 'Sunday' };
+// Parsing and cleanup live in frontend/src/feedAdapter.js, shared with the
+// browser's "VSB (live)" data source so both always read the feed the same way.
 
-function parseDays(s) {
-  return [...String(s || '').toUpperCase()].map(c => DAY_NAMES[c]).filter(Boolean);
-}
-
-// "10:10AM" -> { h: 10, m: 10 }
-function parseTime(t) {
-  const m = String(t || '').match(/(\d{1,2}):(\d{2})\s*([AP])M/i);
-  if (!m) return null;
-  let h = Number(m[1]);
-  const pm = m[3].toUpperCase() === 'P';
-  if (pm && h !== 12) h += 12;
-  if (!pm && h === 12) h = 0;
-  return { h, m: Number(m[2]) };
-}
-
-// "01/11/2027 - 05/07/2027" -> { start: "2027-01-11", end: "2027-05-07" }
-function parseDates(s) {
-  const m = String(s || '').match(/(\d{2})\/(\d{2})\/(\d{4})\s*-\s*(\d{2})\/(\d{2})\/(\d{4})/);
-  return m ? { start: `${m[3]}-${m[1]}-${m[2]}`, end: `${m[6]}-${m[4]}-${m[5]}` } : null;
-}
-
-// RMP names are stored "First Middle Last". The feed has "Last,First Middle",
-// and co-taught rows list several: "Barr,Alexander, Zhou,Hanquan".
+// RMP names are stored "First Middle Last"; match feed names to them case-insensitively.
 const rmpKeys = new Map(); // lowercase -> exact key in rmp.json
-function canonicalName(name) {
-  return rmpKeys.get(name.toLowerCase().replace(/\s+/g, ' ')) || name;
-}
-function parseInstructors(raw) {
-  if (!raw || /^(none|staff|tba|tbd)$/i.test(raw.trim())) return [];
-  return raw.split(/,\s+/).map(part => {
-    const [last, first] = part.split(',').map(s => (s || '').trim());
-    const name = first ? `${first} ${last}` : last;
-    return canonicalName(name.replace(/\s+/g, ' ').trim());
-  }).filter(Boolean);
-}
-
-// The scraper occasionally puts an instructor name in the room column on
-// unscheduled rows ("Presley,Shannon Renee"), and uses "None" for no room.
-function cleanRoom(room) {
-  const r = String(room || '').trim();
-  if (!r || /^(none|tba|no facility assigned)$/i.test(r)) return 'TBA';
-  if (/^unt internet course$/i.test(r)) return 'Online';
-  if (/^[^\d]+,[^\d]+$/.test(r)) return 'TBA'; // a person's name, not a room
-  return r;
-}
-
-// Labels matter beyond display: TAMS rules treat a long once-a-week Lab or
-// Recitation differently from a once-a-week "marathon" lecture.
-// Frisco is ~40 minutes from Denton. The solver uses this to keep a Denton class
-// and a Frisco class from being scheduled back to back.
-function campusOf(room) {
-  if (!room || room === 'TBA' || room === 'Online') return null;
-  return /^(FRLD|Frisco)\b/i.test(room) ? 'Frisco' : 'Denton';
-}
-
-function componentFor(index, sectionNum, courseName) {
-  if (index === 0) return /\bLAB\b/i.test(courseName || '') ? 'Lab' : 'Lecture';
-  if (/^3\d\d$/.test(sectionNum)) return 'Lab';
-  return 'Recitation';
-}
-
-function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
-
-// ─── ONE ENROLLMENT OPTION -> ONE SECTION ────────────────────────────────────
-// For lecture + recitation (+ lab) courses, the feed lists every valid pairing as
-// its own option. Each becomes one pickable section with several meetings, so a
-// student can never end up with a lecture and a recitation that don't go together.
-function adaptOption(courseKey, opt, courseName) {
-  const parts = (Array.isArray(opt.linked_sections) && opt.linked_sections.length) ? opt.linked_sections : [opt];
-  let anyOnline = false, anyTimed = false, anyTBA = false;
-
-  const meetings = parts.map((p, i) => {
-    const room = cleanRoom(p.room);
-    const days = parseDays(p.days);
-    const start = parseTime(p.start_time), end = parseTime(p.end_time);
-    const component = componentFor(i, String(p.section || ''), courseName);
-    const who = parseInstructors(p.instructor);
-    const base = { room, component };
-    if (who.length) base.instructor = who.join(', ');
-
-    if (days.length && start && end) {
-      anyTimed = true;
-      const campus = campusOf(room);
-      return { ...base, days, startH: start.h, startM: start.m, endH: end.h, endM: end.m, ...(campus ? { campus } : {}) };
-    }
-    if (room === 'Online') anyOnline = true; else anyTBA = true;
-    return { ...base, days: [], startH: 0, startM: 0, endH: 0, endM: 0, ...(room === 'Online' ? { online: true } : { tba: true }) };
-  });
-
-  const leadNames = parseInstructors(parts[0].instructor || opt.instructor);
-  const allNames = [...new Set(parts.flatMap(p => parseInstructors(p.instructor)))];
-  const instructor = leadNames[0] || allNames[0] || 'Staff';
-  const coInstructors = allNames.filter(n => n !== instructor);
-
-  const type = anyOnline && anyTimed ? 'flipped' : anyOnline && !anyTimed && !anyTBA ? 'online' : 'inperson';
-  const dates = parseDates(opt.meeting_dates || parts[0].meeting_dates);
-  const classNumbers = String(opt.class_number || parts.map(p => p.class_number).join('+'));
-
-  const sec = {
-    id: `${slug(courseKey)}-${slug(classNumbers)}`,
-    num: String(opt.section || parts.map(p => p.section).join(' + ')),
-    crn: classNumbers,
-    instructor,
-    type,
-    seats: typeof opt.open_seats === 'number' ? opt.open_seats : null,
-    maxSeats: typeof opt.total_seats === 'number' ? opt.total_seats : null,
-    meetings,
-  };
-  if (coInstructors.length) sec.coInstructors = coInstructors;
-  if (opt.status && opt.status !== 'Open') sec.status = opt.status;           // "Closed", "Wait List"
-  if (opt.session && opt.session !== 'Regular Academic Session') sec.session = opt.session;
-  if (dates) sec.dates = dates;
-  if (anyTBA) sec.timeTBA = true;
-  if (meetings.some(m => m.campus === 'Frisco')) sec.campus = 'Frisco';
-  return sec;
-}
+const canonicalName = name => rmpKeys.get(name.toLowerCase().replace(/\s+/g, ' ')) || name;
 
 // ─── MAIN ────────────────────────────────────────────────────────────────────
 // Returns { feed, raw } — the raw text is hashed to tell whether anything changed.
@@ -169,12 +59,6 @@ async function loadFeed() {
   return { feed: JSON.parse(raw), raw };
 }
 
-function termLabel(raw, fallback) {
-  // "2027 Spring" -> "Spring 2027"
-  const m = String(raw || '').match(/(\d{4})\s+(\w+)/);
-  return m ? `${m[2]} ${m[1]}` : (raw || fallback);
-}
-
 (async () => {
   let feed, raw;
   try {
@@ -191,7 +75,7 @@ function termLabel(raw, fallback) {
   // That keeps "no new data" from turning into a pointless commit.
   const read = f => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '');
   const inputsHash = require('crypto').createHash('sha1')
-    .update([TERM, raw, read(COURSE_INFO), read(RMP_FILE),
+    .update([TERM, raw, read(COURSE_INFO), read(RMP_FILE), read(CATALOG_INDEX), read(ADAPTER), read(CLASS_STATS),
              read(__filename), read(path.join(__dirname, 'build-catalog.js'))].join('\u0000'))
     .digest('hex').slice(0, 16);
   const META = path.join(__dirname, '../frontend/public/catalog/meta.json');
@@ -207,26 +91,20 @@ function termLabel(raw, fallback) {
     for (const name of Object.keys(rmp.ratings || rmp)) rmpKeys.set(name.toLowerCase().replace(/\s+/g, ' '), name);
   }
 
-  const courses = {};
-  const windows = {};
-  for (const [key, c] of Object.entries(feed.courses)) {
-    const opts = c.sections || [];
-    if (!opts.length) continue; // not offered this term
-    const sections = opts.map(o => adaptOption(key, o, info[key]?.name));
-    for (const s of sections) if (s.dates && !s.session) {
-      const w = `${s.dates.start}|${s.dates.end}`; windows[w] = (windows[w] || 0) + 1;
-    }
-    courses[key] = {
-      name: info[key]?.name || key,
-      credits: info[key]?.credits ?? null,
-      verified: true,
-      sections,
-    };
+  const titles = fs.existsSync(CATALOG_INDEX) ? JSON.parse(fs.readFileSync(CATALOG_INDEX, 'utf8')) : {};
+  const { adaptFeed } = await import(require('url').pathToFileURL(ADAPTER).href);
+  const adapted = adaptFeed(feed, { titles, info, canonical: canonicalName });
+  const { courses, termStart, termEnd } = adapted;
+  const term = adapted.term || TERM;
+  if (adapted.issues.length) {
+    console.warn(`⚠ ${adapted.issues.length} value(s) couldn't be read and are shown as TBA instead, e.g.:`);
+    for (const i of adapted.issues.slice(0, 5)) console.warn(`    ${i.course} §${i.section}: ${i.issue}`);
   }
 
-  // The regular session's dates become the term window (used for calendar export).
-  const [termStart, termEnd] = (Object.entries(windows).sort((a, b) => b[1] - a[1])[0]?.[0] || '|').split('|');
-  const term = termLabel(feed.term, TERM);
+  // Class counts for the ticker, from the raw feed — class_stats.py's logic
+  // (ported in frontend/src/classStats.js; tests/ checks the two agree).
+  const { termStats } = await import(require('url').pathToFileURL(CLASS_STATS).href);
+  const stats = termStats(feed);
 
   const result = buildCatalog(courses, {
     term,
@@ -235,9 +113,11 @@ function termLabel(raw, fallback) {
     termEnd: termEnd || null,
     source: 'vsb.untgrades.app',
     sourceUpdatedAt: feed.updated_at || null,
+    stats,
     inputsHash,
     strm: undefined,
   });
+  console.log(`  ${stats.classes.toLocaleString()} classes (${stats.options.toLocaleString()} enrollment options), ${stats.fullClasses} full, as of ${stats.updatedAt}`);
 
   const rated = new Set();
   for (const c of Object.values(courses)) for (const s of c.sections) if (rmpKeys.has(s.instructor.toLowerCase())) rated.add(s.instructor);

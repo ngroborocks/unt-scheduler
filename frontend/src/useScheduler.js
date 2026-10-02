@@ -30,6 +30,26 @@ export function useScheduler() {
   // Any change to the course list or eliminations invalidates generated results.
   const dropResults = useCallback(() => { setSchedules([]); setScheduleIdx(0); setSearchStats(null); }, []);
 
+  // Saved courses carry their own copy of the sections. After the catalog loads
+  // (or the data source changes), swap in the current data so seats, rooms and
+  // instructors are up to date. Section ids are stable, so picks are kept;
+  // a pick whose section no longer exists is dropped.
+  const refreshCourses = useCallback((fresh) => {
+    setGroups(prev => {
+      const next = prev.map(g => ({ ...g, courses: g.courses.map(c => fresh[c.key] ? { ...c, ...fresh[c.key], key: c.key } : c) }));
+      setSelected(sel => {
+        const out = { ...sel };
+        for (const [gid, sid] of Object.entries(sel)) {
+          const g = next.find(x => x.groupId === gid);
+          if (!g || !g.courses.some(c => c.sections?.some(s => s.id === sid))) delete out[gid];
+        }
+        return out;
+      });
+      return next;
+    });
+    dropResults();
+  }, [dropResults]);
+
   const addGroup = useCallback((courseObjects) => {
     let added = false;
     setGroups(prev => {
@@ -128,7 +148,7 @@ export function useScheduler() {
     schedules, scheduleIdx, searchStats,
     addGroup, removeGroup, eliminateSection, restoreSection,
     selectSection, deselectSection, clearSchedule, exitBrowsing,
-    runSearch, nextSchedule, prevSchedule, applySchedule,
+    runSearch, nextSchedule, prevSchedule, applySchedule, refreshCourses,
   };
 }
 
