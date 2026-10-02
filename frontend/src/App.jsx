@@ -195,7 +195,7 @@ export function SectionRow({ sec, courseKey, isSel, isElim, color, rmp, rmpLoadi
 
 // ─── COURSE GROUP ────────────────────────────────────────────────────────────
 export function CourseGroup({ group, color, eliminated, selected, typeFilter, seatsFilter, tamsMode,
-                       onRemoveGroup, onSelect, onDeselect, onElim, onRestore, onRmpLoaded, onCompare }) {
+                       onRemoveGroup, onSelect, onDeselect, onElim, onRestore, onRmpLoaded, onCompare, onClearFilters }) {
   const [open, setOpen] = useState(true);
   const [rmpMap, setRmpMap] = useState({});
 
@@ -219,6 +219,23 @@ export function CourseGroup({ group, color, eliminated, selected, typeFilter, se
     .filter(s => typeFilter==='all' || s.type===typeFilter)
     .filter(s => seatsFilter==='all' || s.seats==null || s.seats > 0);
 
+  // When filters hide everything, say exactly why instead of implying the course
+  // is empty — e.g. HIST 2620 has no fully in-person sections, only flipped
+  // (online lecture + in-person recitation) and online ones.
+  const total = allSections.length;
+  const hiddenNote = (() => {
+    if (visible.length || !total) return null;
+    const TYPE_NAMES = { inperson:'in-person', flipped:'flipped', online:'online', hybrid:'hybrid' };
+    if (typeFilter !== 'all' && !allSections.some(s => s.type === typeFilter)) {
+      const counts = {};
+      for (const s of allSections) counts[s.type] = (counts[s.type] || 0) + 1;
+      const have = Object.entries(counts).map(([k, n]) => `${n} ${TYPE_NAMES[k] || k}`).join(' and ');
+      return `This course has no ${TYPE_NAMES[typeFilter] || typeFilter} sections — its ${total} sections are ${have}.`;
+    }
+    if (seatsFilter === 'open') return `All ${total} sections are full.`;
+    return `The current filters hide all ${total} sections.`;
+  })();
+
   const isAlt  = group.courses.length > 1;
   const label  = group.courses.map(c=>c.key).join(' / ');
   const course = group.courses[0];
@@ -237,7 +254,7 @@ export function CourseGroup({ group, color, eliminated, selected, typeFilter, se
             {unverified && <span className="tag tag-accent-2">Verify in myUNT</span>}
           </div>
           <div className="text-muted" style={{fontSize:12,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>
-            {isAlt ? `${group.courses.length} options` : course?.name}{course?.credits!=null?` · ${course.credits} hrs`:' · credits unknown'} · {visible.length} section{visible.length===1?'':'s'}
+            {isAlt ? `${group.courses.length} options` : course?.name}{course?.credits!=null?` · ${course.credits} hrs`:' · credits unknown'} · {visible.length===total ? `${total} section${total===1?'':'s'}` : `${visible.length}/${total} sections`}
           </div>
         </div>
         <button className="btn btn-secondary btn-sm" title="Compare professors side by side"
@@ -252,7 +269,12 @@ export function CourseGroup({ group, color, eliminated, selected, typeFilter, se
       )}
 
       {open && (visible.length===0
-        ? <div className="text-muted" style={{padding:14,fontSize:12,textAlign:'center'}}>No sections match the current filters.</div>
+        ? <div className="text-muted" style={{padding:14,fontSize:12,textAlign:'center',lineHeight:1.5}}>
+            {hiddenNote || 'No sections match the current filters.'}
+            {total>0 && onClearFilters && <div style={{marginTop:8}}>
+              <button className="btn btn-secondary btn-sm" onClick={onClearFilters}>Show all {total} sections</button>
+            </div>}
+          </div>
         : visible.map(sec=>{
             const rm = rmpMap[sec.instructor];
             return <SectionRow key={sec.id} sec={sec} courseKey={sec.courseKey}
@@ -926,6 +948,7 @@ export default function App() {
               color={sched.colorMap[g.groupId]||COLORS[gi%COLORS.length]}
               eliminated={sched.eliminated} selected={sched.selected}
               typeFilter={typeFilter} seatsFilter={seatsFilter} tamsMode={tamsMode}
+              onClearFilters={()=>{ setTypeFilter('all'); setSeatsFilter('all'); }}
               onRemoveGroup={sched.removeGroup}
               onSelect={handleSelect}
               onDeselect={sched.deselectSection}
