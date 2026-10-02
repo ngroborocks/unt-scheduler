@@ -1,13 +1,13 @@
 # UNT Schedule Builder — notes for Claude
 
 Unofficial schedule builder for UNT students (built for TAMS). Live at
-https://unt-schedualer.onrender.com — a **Render Static Site** deployed from `main`
-of github.com/ngroborocks/unt-scheduler (renamed from unt-schedualer; the Render URL kept the old spelling). Every push to `main` redeploys.
+https://unt-scheduler.onrender.com — a **Render Static Site** deployed from `main`
+of github.com/ngroborocks/unt-scheduler. Every push to `main` redeploys.
 
 ## Layout
 
 ```
-unt-schedualer/
+unt-scheduler/
 ├── package.json            root scripts: `npm run build` (what Render runs), `npm run data`
 ├── render.yaml             Render static-site config (build: npm run build, publish: frontend/dist)
 ├── .github/workflows/
