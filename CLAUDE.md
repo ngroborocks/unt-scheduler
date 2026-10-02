@@ -60,6 +60,7 @@ unt-scheduler/
 - Conflicts: sections in non-overlapping date windows (8-week halves, winter session) don't clash; Denton↔Frisco same-day needs 60 min (`CAMPUS_TRAVEL_MIN`).
 - Schedule options are numbered 1, 2, 3… via `optionLabel()` in `App.jsx`; use it rather than formatting the number inline.
 - Campus switch (All / Denton / Frisco) and TAMS mode filter both the course list and the solver through `campusAllows()` / `noOnline` in `scheduleSearch.js`. TAMS mode = Denton only, no fully online sections.
+- Visit counter: `frontend/src/analytics.js` sends one GoatCounter pixel per visit (`/`) plus a `first-visit` event once per browser. Off until `VITE_GOATCOUNTER` is set in `frontend/.env.production`; never counts localhost or Do Not Track.
 - Shuffle: each visitor gets a random seed (`unt_shuffle_seed` in localStorage). Section lists are shuffled by it, and the builder adds a stable ±`SHUFFLE_POINTS` nudge per schedule so students don't all get the same #1 (seats fill evenly). It shows in "Why it ranked here". `shuffleSeed: null` turns it off (tests).
 - Calendar export: `calendarEvents()` / `buildICS()` in `App.jsx` (RFC 5545: UID, DTSTAMP, VTIMEZONE, escaping, folding; UNTIL in UTC). The calendar grid stretches past 7 AM–9 PM and adds Sat/Sun only when a picked class needs it.
 - Print: `@media print` in `index.css` forces the light palette; course blocks use class `cal-block`; `.print-only` content is hidden on screen.

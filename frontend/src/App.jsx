@@ -7,6 +7,7 @@ import { useTheme } from './useTheme.js';
 import { validateTAMS } from './tamsRules.js';
 import { DEFAULT_PREFS, campusAllows, seededRandom } from './scheduleSearch.js';
 import { CookieModal } from './CookieModal.jsx';
+import { COUNTING } from './analytics.js';
 
 const DAY_LABELS = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
 const DAY_TO_LETTER = { Monday:'M', Tuesday:'T', Wednesday:'W', Thursday:'R', Friday:'F', Saturday:'S', Sunday:'U' };
@@ -1233,7 +1234,7 @@ export default function App() {
             : 'Loading catalog…'}>
           {catalogInfo?.term || 'Loading…'}
         </span>
-        <span className="tag tag-outline" title="Student-built tool, not affiliated with UNT. Always confirm sections and seats in myUNT before registering.">unofficial</span>
+        <span className="tag tag-outline" title={`Student-built tool, not affiliated with UNT. Always confirm sections and seats in myUNT before registering.${COUNTING?' Visits are counted anonymously (GoatCounter: no cookies, no IP addresses stored).':''}`}>unofficial</span>
 
         <div style={{marginLeft:'auto',display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
           {tamsMode ? (
