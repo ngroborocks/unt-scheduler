@@ -201,6 +201,17 @@ export function SectionRow({ sec, courseKey, isSel, isElim, color, rmp, rmpLoadi
 }
 
 // ─── COURSE GROUP ────────────────────────────────────────────────────────────
+// Section-type filter. 'campus' = anything with an in-person part (in-person or
+// flipped) — what most students mean by "not online", and what TAMS allows.
+const TYPE_FILTERS = [
+  { id:'all',      label:'All',                 match: () => true },
+  { id:'campus',   label:'In-person + Flipped', match: s => s.type === 'inperson' || s.type === 'flipped', name:'in-person or flipped' },
+  { id:'inperson', label:'In-person',           match: s => s.type === 'inperson', name:'in-person' },
+  { id:'flipped',  label:'Flipped',             match: s => s.type === 'flipped',  name:'flipped' },
+  { id:'online',   label:'Online',              match: s => s.type === 'online',   name:'online' },
+];
+const typeMatcher = id => (TYPE_FILTERS.find(f => f.id === id) || TYPE_FILTERS[0]).match;
+
 export function CourseGroup({ group, color, eliminated, selected, typeFilter, seatsFilter, tamsMode,
                        onRemoveGroup, onSelect, onDeselect, onElim, onRestore, onRmpLoaded, onCompare, onClearFilters }) {
   const [open, setOpen] = useState(true);
@@ -223,7 +234,7 @@ export function CourseGroup({ group, color, eliminated, selected, typeFilter, se
 
   const visible = allSections
     .filter(s => tamsMode || !s.tamsOnly)
-    .filter(s => typeFilter==='all' || s.type===typeFilter)
+    .filter(typeMatcher(typeFilter))
     .filter(s => seatsFilter==='all' || s.seats==null || s.seats > 0);
 
   // When filters hide everything, say exactly why instead of implying the course
@@ -233,11 +244,12 @@ export function CourseGroup({ group, color, eliminated, selected, typeFilter, se
   const hiddenNote = (() => {
     if (visible.length || !total) return null;
     const TYPE_NAMES = { inperson:'in-person', flipped:'flipped', online:'online', hybrid:'hybrid' };
-    if (typeFilter !== 'all' && !allSections.some(s => s.type === typeFilter)) {
+    if (typeFilter !== 'all' && !allSections.some(typeMatcher(typeFilter))) {
       const counts = {};
       for (const s of allSections) counts[s.type] = (counts[s.type] || 0) + 1;
       const have = Object.entries(counts).map(([k, n]) => `${n} ${TYPE_NAMES[k] || k}`).join(' and ');
-      return `This course has no ${TYPE_NAMES[typeFilter] || typeFilter} sections — its ${total} sections are ${have}.`;
+      const want = TYPE_FILTERS.find(f => f.id === typeFilter)?.name || typeFilter;
+      return `This course has no ${want} sections — its ${total} sections are ${have}.`;
     }
     if (seatsFilter === 'open') return `All ${total} sections are full.`;
     return `The current filters hide all ${total} sections.`;
@@ -634,7 +646,7 @@ const INTRO_STEPS = [
     body: <>Each course lists every section with its times, room, instructor, open seats and Rate My Professor score. Lecture + recitation pairs are already matched up, so anything you see is a real combination.</>,
     tip: <>Tags tell you what's special: <b>Flipped</b> (online lecture + in-person recitation), <b>Frisco</b>, <b>1st/2nd 8 weeks</b>, <b>Waitlist</b>, <b>time TBA</b>. Use the arrow on a course to collapse it.</> },
   { title: 'Filter and rule things out',
-    body: <>The <b>All / In-person / Flipped / Online</b> and <b>Open seats</b> switches above the list narrow every course at once. <b>Rule out</b> hides a section you'd never take.</>,
+    body: <>The <b>All / In-person + Flipped / In-person / Flipped / Online</b> and <b>Open seats</b> switches above the list narrow every course at once. <b>Rule out</b> hides a section you'd never take.</>,
     tip: <>Turn on <b>TAMS rules</b> in the header if you're a TAMS student — it checks credit hours, the Monday 5–6 PM seminar, online limits and more.</> },
   { title: 'Let it build your schedule',
     body: <>Click <b>Build my schedule</b>. It checks every combination, skips anything that clashes (including Denton ↔ Frisco travel), and ranks the rest by your preferences — no early mornings, fewer days, better professors…</>,
@@ -1016,9 +1028,10 @@ export default function App() {
         <span className="tag tag-outline" title="Student-built tool, not affiliated with UNT. Always confirm sections and seats in myUNT before registering.">unofficial</span>
 
         <div style={{marginLeft:'auto',display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-          <label className="btn btn-ghost btn-sm" style={{gap:7}} title="Apply TAMS registration rules">
-            <input type="checkbox" checked={tamsMode} onChange={()=>setTamsMode(t=>!t)}
-              style={{width:14,height:14,accentColor:'var(--color-accent)',cursor:'pointer'}}/>
+          <label className={`toggle${tamsMode?' is-on':''}`}
+            title={tamsMode ? 'TAMS rules are on — checking credit hours, the Monday seminar, online limits and more' : 'Turn on if you are a TAMS student'}>
+            <input type="checkbox" role="switch" checked={tamsMode} onChange={()=>setTamsMode(t=>!t)}/>
+            <span className="toggle-track" aria-hidden="true"><span className="toggle-knob"/></span>
             TAMS rules
             {tamsMode && errorCount>0 && <span className="tag tag-danger">{errorCount}</span>}
             {tamsMode && errorCount===0 && warnCount>0 && <span className="tag tag-accent-2">{warnCount}</span>}
@@ -1051,7 +1064,7 @@ export default function App() {
           </div>
 
           <div className="seg" style={{flexWrap:'wrap'}}>
-            {[['all','All'],['inperson','In-person'],['flipped','Flipped'],['online','Online']].map(([id,label])=>(
+            {TYPE_FILTERS.map(({id,label})=>(
               <label key={id} className="seg-opt">
                 <input type="radio" name="ctype" checked={typeFilter===id} onChange={()=>setTypeFilter(id)}/>{label}
               </label>
