@@ -1,17 +1,19 @@
 {
   "name": "unt-scheduler-backend",
   "version": "1.0.0",
-  "description": "UNT Schedule Builder API — proxies VSB + RMP",
+  "description": "UNT Schedule Builder \u2014 term data importer, RMP baking, and optional local API",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "catalog": "node build-catalog.js",
+    "catalog": "node import-term.js",
     "import": "node convert.js",
     "ratings": "node prebake-rmp.js",
-    "prepare-data": "node build-catalog.js && node prebake-rmp.js",
+    "prepare-data": "node import-term.js && node prebake-rmp.js",
     "fetch": "node unt-fetch.js",
-    "probe": "node unt-fetch.js probe"
+    "probe": "node unt-fetch.js probe",
+    "term": "node import-term.js",
+    "catalog-legacy": "node build-catalog.js"
   },
   "dependencies": {
     "axios": "^1.6.0",

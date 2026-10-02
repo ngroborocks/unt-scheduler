@@ -1,143 +1,81 @@
 # 🦅 UNT Schedule Builder
-**Fall 2026 · Built for UNT Denton**
+**Spring 2027 · Built for UNT Denton · unofficial student project**
 
 Pick your courses, let it search every conflict-free combination, and browse the
 best ones on a weekly calendar — with Rate My Professor ratings, side-by-side
 professor comparison, light/dark themes, and calendar export.
 
-TAMS students can flip on **TAMS Mode** for the extra registration rules; it is
+TAMS students can flip on **TAMS rules** for the extra registration rules; it is
 off by default and the choice is remembered.
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Run it on your computer
 
 ```bash
-# Terminal 1 — Backend API
-cd backend
-npm install
-node server.js          # → http://localhost:3001
-
-# Terminal 2 — Frontend
 cd frontend
 npm install
 npm run dev             # → http://localhost:3000
 ```
 
-The frontend proxies `/api` to the backend, so both need to be running. Course
-data is bundled in the frontend, so the app works offline — the backend is what
-provides Rate My Professor ratings and (optionally) live myUNT seat counts.
+That's all the public site needs. The course data already lives in
+`frontend/public/catalog/`.
 
----
-
-## 📁 Project Structure
-
-```
-unt-scheduler/
-├── backend/
-│   ├── server.js          # Express API: /api/sections, /api/rmp, /api/cookie
-│   ├── rmp.js             # Rate My Professor lookup: matching, cache, throttle
-│   ├── convert.js         # Imports a class list → frontend/src/courseData.js
-│   ├── build-catalog.js   # Splits the catalog into on-demand chunks
-│   ├── prebake-rmp.js     # Bakes ratings → frontend/public/rmp.json
-│   └── browser-scraper.js # Paste into myUNT DevTools to scrape sections
-└── frontend/
-    ├── public/
-    │   ├── catalog/           # index.json + subjects/*.json (generated)
-    │   └── rmp.json           # prebaked ratings (generated)
-    ├── src/
-    │   ├── App.jsx            # UI
-    │   ├── courseData.js      # Source catalog (curated + imported, merged)
-    │   ├── catalog.js         # Chunk loader, Map lookups, prefetch
-    │   ├── courseSearch.js    # Typeahead ranking + professor grouping
-    │   ├── scheduleSearch.js  # Schedule solver (CSP: MRV + forward checking)
-    │   ├── tamsRules.js       # TAMS rule validation
-    │   ├── useScheduler.js    # App state
-    │   ├── useTheme.js        # light / dark / system
-    │   ├── index.css          # Theme variables (both palettes)
-    │   └── api.js             # Backend calls + RMP batching
-    └── vite.config.js
-```
-
-### Regenerating data
+Optional — the backend adds live Rate My Professor lookups for professors not in
+the baked ratings, and live myUNT seat counts with your own cookie:
 
 ```bash
 cd backend
-npm run import -- classes.csv   # only when you have a new class list
-npm run prepare-data            # rebuild chunks + ratings from the catalog
+npm install
+node server.js          # → http://localhost:3001 (the dev server proxies /api to it)
 ```
-
-`prepare-data` runs `build-catalog.js` then `prebake-rmp.js`, and is incremental
-— it only looks up instructors it hasn't seen. Run it after any catalog change,
-and before deploying.
 
 ---
 
-## 🔌 Pulling Live Data from myUNT
+## 📦 Where the data comes from
 
-Every myUNT endpoint sits behind your login, so the fetcher runs locally with
-your session cookie:
+Every Spring 2027 section — days, times, rooms, instructors, seats, and which
+lecture goes with which recitation — comes from the term feed at
+`vsb.untgrades.app/data/spring-2027.json`.
 
 ```bash
-cd backend
-node unt-fetch.js probe          # check the cookie, see what comes back
-node unt-fetch.js all            # pull every subject
-node convert.js unt_fall2026_classes.json && npm run prepare-data
+npm run data                                   # download the feed and rebuild the catalog
+node backend/import-term.js --file spring-2027.json   # or build from a copy you already have
+node backend/import-term.js --term fall-2027           # a future term, once the feed publishes it
 ```
 
-**Full walkthrough: [docs/PULLING-UNT-CLASSES.md](docs/PULLING-UNT-CLASSES.md)** —
-including how to copy the cookie, what each error means, and how to undo an import.
+`import-term.js` writes the chunked catalog into `frontend/public/catalog/`:
 
-The cookie is a live login. It goes in `backend/.env` (gitignored) and nowhere
-else, and you should log out of myUNT when you're done pulling.
+| File | Size (gzipped) | When it loads |
+|---|---|---|
+| `index.json` | ~28 kB | on startup — every course code and title, for the search box |
+| `subjects/PHYS.json` etc. | 1–12 kB each | only when someone opens a course in that subject |
+| `instructors.json` | ~28 kB | lazily, for "who teaches what" |
 
----
+So a visitor downloads about 30 kB of data to start and a few kB per subject
+after that — it stays fast no matter how many people open it on registration
+morning, because every file is static and cached on Render's CDN.
 
-## 📥 Loading a New Class List
+If the feed can't be reached, the importer keeps the catalog already in the repo
+and exits cleanly, so a deploy never breaks because the feed was down.
 
-`convert.js` imports a class list and **merges** it into the catalog:
+**How the feed maps onto the app**
 
-```bash
-cd backend
-node convert.js path/to/classes.csv     # .csv, .tsv, or .json
-node convert.js classes.csv --replace   # discard the existing catalog instead
-```
-
-It accepts either the JSON produced by `browser-scraper.js` or a spreadsheet
-export, and figures out column names from a list of aliases (Subject, Catalog
-Nbr, Section, Class Nbr/CRN, Days, Times, Room, Instructor, Open Seats…). If a
-column isn't recognized, it prints the header it saw — add the name to
-`COLUMN_ALIASES` in `convert.js`.
-
-**Why merge and not overwrite:** `courseData.js` carries TAMS knowledge that
-appears in no UNT export — `tamsDesignated`, `tamsOnly`, and the notes shown in
-the sidebar. On import, times/rooms/instructors/seats/CRNs come from the new
-file, those annotations are carried across by section number or CRN, and
-TAMS-only sections missing from the import are preserved. The old catalog is
-backed up to `courseData.backup-<timestamp>.js` every run.
-
-Multiple rows for the same section (lecture + lab + recitation) are combined
-into one section with several meetings.
+* Each enrollment option becomes one section. For lecture + recitation (+ lab)
+  courses, the feed lists every valid pairing, so a student can never end up with
+  a lecture and a recitation that don't belong together.
+* 8-week and 3-week winter sections keep their dates. The solver knows a first-8-
+  weeks class and a second-8-weeks class at the same time don't conflict, and
+  calendar export uses each section's real start and end dates.
+* Meetings with no time yet are tagged **time TBA** instead of being hidden.
+* Course titles and the few known credit hours come from `backend/course-info.json`.
+  The feed has no credit hours, so most courses show "credits unknown" — add any
+  you know to that file and run `npm run data`.
+* Instructor names are matched to the baked ratings in `frontend/public/rmp.json`.
+  To look up professors who are new this term, run `npm run ratings` in `backend/`
+  (needs the backend's dependencies) and commit the updated `rmp.json`.
 
 ---
-
-## ⚡ Why It Stays Fast on Registration Morning
-
-Everything on the critical path is small, static, and cacheable — there is no
-per-student server work to queue behind.
-
-| | |
-|---|---|
-| **Chunked catalog** | Startup loads `catalog/index.json` (one terse row per course) — enough for the typeahead. Full section data is fetched one subject at a time, only when a course is opened, then cached for the session. |
-| **Prefetch while typing** | The subjects behind your visible suggestions are warmed in the background, so pressing Enter usually hits data that already arrived. |
-| **Map lookups, not scans** | Course codes resolve through a hash map; only free text walks the index, over precomputed uppercase fields. |
-| **Prebaked ratings** | `rmp.json` ships with the build — ratings render on first paint with zero requests and no rate-limit exposure. |
-| **Catalog out of the bundle** | The bundled fallback catalog is dynamically imported, so the main JS bundle does not grow as the catalog grows. |
-
-The practical result: the JS bundle stays flat no matter how many sections the
-term has, and a student who opens the app does one small index fetch plus a
-static JSON per subject they actually touch — all CDN-cacheable, so the load
-does not scale with how many people register at once.
 
 ## 🎨 Theme
 
@@ -185,8 +123,10 @@ nothing, the modal names the course that blocked it and why, e.g.
 
 ## ⭐ Rate My Professor
 
-Ratings come from RMP's GraphQL API through the backend proxy at
-`/api/rmp/batch` (the browser can't call RMP directly — no CORS headers).
+On the public site, ratings come only from `frontend/public/rmp.json`, baked at
+build time. When running locally with the backend, professors missing from the
+bake are looked up live through `/api/rmp/batch` (the browser can't call RMP
+directly — no CORS headers).
 
 Two settings this depends on, both easy to get wrong:
 
@@ -215,44 +155,41 @@ into one batched call.
 
 ---
 
-## 🌐 Deploying
+## 🌐 Deploying (Render, free)
 
-Static frontend + tiny API. The API is required for ratings, so both need to be
-hosted; the backend is stateless apart from its RMP cache.
+The public site is a **Render Static Site** — no server to run or pay for, no
+sleep/wake delay, and served from a CDN.
 
-```bash
-# Frontend build
-cd frontend
-echo "VITE_API_BASE=https://your-backend-url/api" > .env.local
-npm run build          # → dist/
-```
+| Setting | Value |
+|---|---|
+| Build Command | `npm run build` |
+| Publish Directory | `frontend/dist` |
+| Branch | `main` |
 
-`api.js` reads `VITE_API_BASE` and falls back to `/api`, so no code edit is
-needed. Deploy `dist/` to any static host and point it at the backend URL.
+`npm run build` downloads the latest term data, then builds the frontend. The
+production build (`frontend/.env.production`) is the public mode: no backend
+calls, no myUNT cookie login, ratings only from the baked file.
 
-Note: on a serverless host the RMP disk cache doesn't persist between
-invocations — lookups still work, they just re-fetch more often.
+**Keeping seat counts fresh:** `.github/workflows/refresh-data.yml` asks Render to
+rebuild every 6 hours. Set it up once by copying the site's Deploy Hook from
+Render into a GitHub secret named `RENDER_DEPLOY_HOOK` (details at the top of that
+file). Without it, data refreshes whenever you push.
 
 ---
 
-## 🔧 Environment Variables
+## 🔧 Environment Variables (backend, local only)
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `PS_COOKIE` | `''` | myUNT session cookie (live seat counts) |
-| `PS_STRM` | `1268` | PeopleSoft term code for Fall 2026 |
+| `PS_COOKIE` | `''` | myUNT session cookie (live seat counts) — never set this on a public host |
+| `PS_STRM` | `1272` | PeopleSoft term code (Spring 2027) |
 | `INSTITUTION` | `NT752` | UNT institution code |
 | `RMP_SCHOOL_ID` | `U2Nob29sLTEyNTI=` | RMP school (UNT Denton) |
 | `PORT` | `3001` | Backend port |
 
-### Semester Term Codes
-
-| Semester | PeopleSoft STRM | VSB (see note) |
-|----------|----------------|----------------|
-| Fall 2026 | `1268` | not in VSB |
-| Spring 2027 | `1272` | n/a |
-| Summer 2027 | `1276` | n/a |
-| Fall 2027 | `1278` | n/a |
+The older Fall 2026 pipeline (`convert.js`, `unt-fetch.js`, `courseData.js`,
+`docs/PULLING-UNT-CLASSES.md`) is still in the repo for reference but is no longer
+how the site gets its data.
 
 ---
 
@@ -260,19 +197,21 @@ invocations — lookups still work, they just re-fetch more often.
 
 | Feature | Status |
 |---------|--------|
-| Bundled UNT Fall 2026 catalog | ✓ merge-on-import via `convert.js` |
-| Rate My Professor ratings | ✓ batched, cached, surname-verified matching |
+| Full Spring 2027 catalog with meeting times | ✓ 3,041 courses · 8,628 sections |
+| Lecture + recitation pairing | ✓ only valid combinations offered |
+| 8-week / winter sessions | ✓ date-aware conflicts and calendar export |
+| Rate My Professor ratings | ✓ baked into the build, zero requests |
 | Course typeahead | ✓ code, title, alias, typo, and instructor matching |
 | Alternate course groups | ✓ (e.g. HIST 2610 / HIST 2620) |
 | Section eliminator | ✓ |
 | Clash detection | ✓ |
 | Auto-generate (CSP solver) | ✓ exhaustive within budget, ranked, diverse |
 | Constraint prefs | ✓ time filters + RMP/days/gaps/lunch/TAMS ranking |
-| TAMS rule validation | ✓ 12 rules, as filter or tiebreak |
+| TAMS rule validation | ✓ as filter or tiebreak |
 | Visual weekly calendar | ✓ |
 | ICS + PDF export | ✓ |
 | localStorage persistence | ✓ |
 
 ---
 
-*Made with 🟢 for TAMS @ UNT Denton*
+*Made with 🟢 for TAMS @ UNT Denton · Not affiliated with UNT — always confirm in myUNT.*

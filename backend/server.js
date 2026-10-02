@@ -7,7 +7,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const PS_STRM     = process.env.PS_STRM     || '1268';
+const PS_STRM     = process.env.PS_STRM     || '1272';
 const INSTITUTION = process.env.INSTITUTION || 'NT752';
 let   PS_COOKIE   = process.env.PS_COOKIE   || '';
 

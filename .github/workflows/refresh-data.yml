@@ -1,0 +1,31 @@
+# Keeps seat counts fresh on the public site.
+#
+# Every 6 hours this asks Render to rebuild. Each rebuild re-downloads the term
+# data, so the site never drifts more than ~6 hours from the source.
+#
+# One-time setup (optional — without it the site only refreshes when you push):
+#   1. Render → your static site → Settings → Deploy Hook → copy the URL
+#   2. GitHub → this repo → Settings → Secrets and variables → Actions
+#      → New repository secret, name: RENDER_DEPLOY_HOOK, value: that URL
+#
+# You can also run it by hand: GitHub → Actions → Refresh course data → Run workflow.
+name: Refresh course data
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours (UTC), off the hour
+  workflow_dispatch: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger a Render rebuild
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "RENDER_DEPLOY_HOOK secret isn't set — skipping. See the setup notes at the top of this file."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Rebuild requested."

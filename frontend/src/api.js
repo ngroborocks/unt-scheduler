@@ -3,16 +3,24 @@ import { loadCourse } from './catalog.js';
 const BASE = import.meta.env?.VITE_API_BASE || '/api';
 const PUBLIC = import.meta.env?.BASE_URL || '/';
 
+// VITE_STATIC=1 is the public build (Render static site): there is no backend,
+// so never call /api — no 2.5 s timeouts per course, no "is the backend
+// running?" messages, and no myUNT cookie login. Everything comes from the
+// static catalog and the baked ratings.
+export const STATIC_SITE = import.meta.env?.VITE_STATIC === '1';
+
 // ─── SECTIONS ────────────────────────────────────────────────────────────────
 export async function fetchSectionsForCourse(subject, course) {
   const key = `${subject.toUpperCase()} ${course.toUpperCase()}`;
 
   // Live seat counts, if a myUNT cookie is configured. Short timeout — this is
   // an enhancement, never something to wait on.
-  try {
-    const r = await fetch(`${BASE}/sections?subject=${subject}&course=${course}`, { signal: AbortSignal.timeout(2500) });
-    if (r.ok) { const d = await r.json(); if (d.sections?.length) return { sections: d.sections, source: d.source }; }
-  } catch {}
+  if (!STATIC_SITE) {
+    try {
+      const r = await fetch(`${BASE}/sections?subject=${subject}&course=${course}`, { signal: AbortSignal.timeout(2500) });
+      if (r.ok) { const d = await r.json(); if (d.sections?.length) return { sections: d.sections, source: d.source }; }
+    } catch {}
+  }
 
   const data = await loadCourse(key);
   if (data) {
@@ -91,6 +99,12 @@ async function flush() {
     else misses.push(name);
   }
   if (!misses.length) return;
+
+  // Public build: nobody to ask. Not in the bake simply means "unrated".
+  if (STATIC_SITE) {
+    for (const name of misses) { rmpCache.set(name, null); waiters.get(name).forEach(fn => fn(null)); }
+    return;
+  }
 
   let results = {};
   try {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { fetchSectionsForCourse, fetchRMP, rmpUnavailable } from './api.js';
+import { fetchSectionsForCourse, fetchRMP, rmpUnavailable, STATIC_SITE } from './api.js';
 import { searchCourses, lookupCourse, fmtTime, instructorsForCourse } from './courseSearch.js';
 import { ensureCatalog, prefetchSubject, catalogMeta } from './catalog.js';
 import { useScheduler } from './useScheduler.js';
@@ -9,7 +9,24 @@ import { DEFAULT_PREFS } from './scheduleSearch.js';
 import { CookieModal } from './CookieModal.jsx';
 
 const DAY_LABELS = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
-const DAY_TO_LETTER = { Monday:'M', Tuesday:'T', Wednesday:'W', Thursday:'R', Friday:'F' };
+const DAY_TO_LETTER = { Monday:'M', Tuesday:'T', Wednesday:'W', Thursday:'R', Friday:'F', Saturday:'S', Sunday:'U' };
+
+// "2027-03-15" -> "Mar 15"
+function fmtShortDate(iso) {
+  const d = new Date(iso + 'T12:00:00');
+  return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+}
+// Short label for anything that isn't the regular full semester, or null.
+function sessionLabel(sec) {
+  if (!sec.session) return null;
+  const range = sec.dates ? ` · ${fmtShortDate(sec.dates.start)}–${fmtShortDate(sec.dates.end)}` : '';
+  const name = /eight week - first/i.test(sec.session)  ? '1st 8 weeks'
+             : /eight week - second/i.test(sec.session) ? '2nd 8 weeks'
+             : /3 week/i.test(sec.session)              ? 'Winter (3 wk)'
+             : /dual credit/i.test(sec.session)         ? 'Dual credit'
+             : sec.session;
+  return name + range;
+}
 const HOURS = Array.from({ length: 14 }, (_, i) => i + 7);
 const CAL_H = 46, HDR_H = 26;
 
@@ -27,7 +44,9 @@ function sectionTimes(sec) {
   const lines = (sec.meetings||[]).filter(m=>m.days?.length).map(m=>{
     const days = m.days.map(d=>DAY_TO_LETTER[d]||d[0]).join('');
     const comp = m.component&&m.component!=='Lecture'?` ${m.component}`:'';
-    return `${days} ${fmtTime(m.startH,m.startM)}–${fmtTime(m.endH,m.endM)}${comp}`;
+    // Recitations are often led by someone else (usually a grad student) — say who.
+    const who  = m.instructor && m.instructor !== sec.instructor ? ` · ${m.instructor}` : '';
+    return `${days} ${fmtTime(m.startH,m.startM)}–${fmtTime(m.endH,m.endM)}${comp}${who}`;
   });
   return lines;
 }
@@ -63,7 +82,7 @@ function Toast({ msg, type }) {
 export function RmpStat({ rmp, courseKey }) {
   if (!rmp || rmp.rating == null) {
     return <span className="text-muted" style={{fontSize:10}}
-      title={rmpUnavailable()?'Rating service unreachable — is the backend running?':'No Rate My Professor page for this instructor'}>
+      title={rmpUnavailable()?'Rating service unreachable — is the backend running?':'No Rate My Professor rating on file for this instructor'}>
       {rmpUnavailable() ? 'ratings offline' : 'unrated'}
     </span>;
   }
@@ -103,8 +122,14 @@ export function SectionRow({ sec, courseKey, isSel, isElim, color, rmp, rmpLoadi
     flipped: {label:'Flipped',   cls:'tag-violet'},
   }[sec.type] || {label:'In-person', cls:'tag-neutral'};
 
-  const full = sec.seats === 0;
-  const low  = sec.seats != null && sec.seats > 0 && sec.seats <= 5;
+  const full = sec.seats === 0 || sec.status === 'Closed';
+  const low  = !full && sec.seats != null && sec.seats > 0 && sec.seats <= 5;
+  const meetings  = sec.meetings || [];
+  const hasOnline = meetings.some(m => m.online) && !isAsync; // flipped: show the online part too
+  const tbaParts  = meetings.filter(m => m.tba);
+  const hasTBA    = tbaParts.length > 0 || !!sec.timeTBA;
+  const session   = sessionLabel(sec);
+  const rooms     = [...new Set(meetings.filter(m => m.days?.length && m.room && m.room !== 'TBA').map(m => m.room))].join(' · ');
 
   return (
     <div style={{padding:'10px 12px',borderTop:'1px solid var(--color-neutral-100)',opacity:isElim?0.45:1,
@@ -121,17 +146,28 @@ export function SectionRow({ sec, courseKey, isSel, isElim, color, rmp, rmpLoadi
         {rmpLoading ? <Spinner size={10}/> : <RmpStat rmp={rmp} courseKey={courseKey}/>}
       </div>
 
-      <div style={{fontSize:13,fontWeight:600,margin:'2px 0 3px',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{sec.instructor}</div>
+      <div style={{fontSize:13,fontWeight:600,margin:'2px 0 3px',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}
+        title={sec.coInstructors?.length ? `Also teaching: ${sec.coInstructors.join(', ')}` : undefined}>
+        {sec.instructor}
+      </div>
 
       <div style={{marginBottom:6}}>
         {sec.timesUnknown
           ? <div style={{fontSize:12,color:'var(--color-accent-2)',fontWeight:600}}>Meeting times not in this data — check myUNT</div>
-          : isAsync
+          : isAsync && !hasTBA
           ? <div style={{fontSize:12,color:'var(--color-info)',fontWeight:600}}>{sec.type==='flipped'?'Online lecture + in-person recitation':'Asynchronous online'}</div>
-          : times.map((line,i)=>(
-              <div key={i} className="mono" style={{fontSize:12,color:i===0?'var(--color-accent-text)':'var(--color-text-2)',lineHeight:1.6}}>{line}</div>
-            ))}
-        {sec.meetings?.[0]?.room && !isAsync && <div className="text-muted" style={{fontSize:11}}>{sec.meetings[0].room}</div>}
+          : <>
+              {hasOnline && <div style={{fontSize:12,color:'var(--color-info)',fontWeight:600,lineHeight:1.6}}>Online lecture</div>}
+              {times.map((line,i)=>(
+                <div key={i} className="mono" style={{fontSize:12,color:i===0&&!hasOnline?'var(--color-accent-text)':'var(--color-text-2)',lineHeight:1.6}}>{line}</div>
+              ))}
+              {tbaParts.map((m,i)=>(
+                <div key={`tba${i}`} style={{fontSize:12,color:'var(--color-accent-2)',fontWeight:600,lineHeight:1.6}}>
+                  {m.component||'Class'} time not set yet (TBA){m.instructor&&m.instructor!==sec.instructor?` · ${m.instructor}`:''}
+                </div>
+              ))}
+            </>}
+        {rooms && <div className="text-muted" style={{fontSize:11}}>{rooms}</div>}
         {sec.notes && <div className="text-muted" style={{fontSize:11,marginTop:3,lineHeight:1.45}}>{sec.notes}</div>}
       </div>
 
@@ -143,9 +179,13 @@ export function SectionRow({ sec, courseKey, isSel, isElim, color, rmp, rmpLoadi
           ? <button className="btn btn-ghost btn-sm" onClick={onRestore}>Restore</button>
           : <button className="btn btn-ghost btn-sm" onClick={onElim} title="Hide this section from auto-generate">Rule out</button>}
         <span className={`tag ${typeTag.cls}`}>{typeTag.label}</span>
-        {full && <span className="tag tag-danger">Full</span>}
+        {session && <span className="tag tag-info" title={sec.session}>{session}</span>}
+        {sec.campus==='Frisco' && <span className="tag tag-violet" title="Meets at UNT Frisco — about 40 minutes from Denton. The scheduler leaves an hour between Denton and Frisco classes.">Frisco</span>}
+        {sec.status==='Wait List' && <span className="tag tag-danger" title="Only a waitlist is open for this section">Waitlist</span>}
+        {full && sec.status!=='Wait List' && <span className="tag tag-danger">Full</span>}
         {low  && <span className="tag tag-accent-2">{sec.seats} seats</span>}
         {!full && !low && sec.seats!=null && <span className="tag tag-outline">{sec.seats} seats</span>}
+        {hasTBA && <span className="tag tag-accent-2" title="Part of this section has no meeting time yet. It won't block other classes on the calendar — check myUNT before registering.">time TBA</span>}
         {sec.timesUnknown && <span className="tag tag-accent-2" title="This section can't be auto-scheduled until its meeting times are loaded">no times</span>}
         {tamsMode && sec.type==='online' && <span className="tag tag-danger">TAMS: not allowed</span>}
       </div>
@@ -543,9 +583,21 @@ function ThemeToggle() {
 }
 
 // ─── ICS EXPORT ──────────────────────────────────────────────────────────────
-function doExportICS(groups, selected) {
-  const byday = {Monday:'MO',Tuesday:'TU',Wednesday:'WE',Thursday:'TH',Friday:'FR'};
+// First date on/after `startIso` that falls on one of `days`. DTSTART must be a
+// real class day, or calendar apps add a phantom extra class on the start date.
+function firstClassDay(startIso, days) {
+  const idx = {Sunday:0,Monday:1,Tuesday:2,Wednesday:3,Thursday:4,Friday:5,Saturday:6};
+  const want = new Set(days.map(d=>idx[d]));
+  const d = new Date(startIso+'T12:00:00');
+  for (let i=0; i<7 && !want.has(d.getDay()); i++) d.setDate(d.getDate()+1);
+  return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function doExportICS(groups, selected, meta) {
+  const byday = {Monday:'MO',Tuesday:'TU',Wednesday:'WE',Thursday:'TH',Friday:'FR',Saturday:'SA',Sunday:'SU'};
   const pad = n => String(n).padStart(2,'0');
+  // Term window from the catalog; a section's own dates (8-week, winter) win.
+  const termStart = meta?.termStart || '2027-01-11', termEnd = meta?.termEnd || '2027-05-07';
   let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//UNT Schedule Builder//EN\r\n';
   for (const [gid,sid] of Object.entries(selected)) {
     const g = groups.find(x=>x.groupId===gid); if(!g) continue;
@@ -556,16 +608,18 @@ function doExportICS(groups, selected) {
       if(!m.days?.length) continue;
       const days = m.days.map(d=>byday[d]).filter(Boolean).join(',');
       ics += `BEGIN:VEVENT\r\nSUMMARY:${ck}${m.component&&m.component!=='Lecture'?` (${m.component})`:''}\r\n`;
-      ics += `DTSTART;TZID=America/Chicago:20260817T${pad(m.startH)}${pad(m.startM)}00\r\n`;
-      ics += `DTEND;TZID=America/Chicago:20260817T${pad(m.endH)}${pad(m.endM)}00\r\n`;
-      ics += `RRULE:FREQ=WEEKLY;BYDAY=${days};UNTIL=20261211T235959Z\r\n`;
-      ics += `LOCATION:${m.room}\r\nDESCRIPTION:${ck} – ${sec.instructor} | CRN ${sec.crn}\r\nEND:VEVENT\r\n`;
+      const start = sec.dates?.start || termStart, end = sec.dates?.end || termEnd;
+      const first = firstClassDay(start, m.days);
+      ics += `DTSTART;TZID=America/Chicago:${first}T${pad(m.startH)}${pad(m.startM)}00\r\n`;
+      ics += `DTEND;TZID=America/Chicago:${first}T${pad(m.endH)}${pad(m.endM)}00\r\n`;
+      ics += `RRULE:FREQ=WEEKLY;BYDAY=${days};UNTIL=${end.replace(/-/g,'')}T235959Z\r\n`;
+      ics += `LOCATION:${m.room}\r\nDESCRIPTION:${ck} – ${m.instructor||sec.instructor} | CRN ${sec.crn}\r\nEND:VEVENT\r\n`;
     }
   }
   ics += 'END:VCALENDAR';
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
-  a.download = 'UNT_Fall2026.ics';
+  a.download = `UNT_${(meta?.term||'Schedule').replace(/\s+/g,'')}.ics`;
   a.click();
 }
 
@@ -805,9 +859,12 @@ export default function App() {
           <span>Scheduler</span>
         </div>
 
-        <span className="tag tag-neutral" title={catalogInfo?`${catalogInfo.courses} courses · ${catalogInfo.sections} sections`:'Loading catalog…'}>
-          {catalogInfo?.term || 'Fall 2026'}
+        <span className="tag tag-neutral" title={catalogInfo
+            ? `${catalogInfo.courses} courses · ${catalogInfo.sections} sections${catalogInfo.sourceUpdatedAt?` · seats as of ${new Date(catalogInfo.sourceUpdatedAt).toLocaleString()}`:''}`
+            : 'Loading catalog…'}>
+          {catalogInfo?.term || 'Loading…'}
         </span>
+        <span className="tag tag-outline" title="Student-built tool, not affiliated with UNT. Always confirm sections and seats in myUNT before registering.">unofficial</span>
 
         <div style={{marginLeft:'auto',display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
           <label className="btn btn-ghost btn-sm" style={{gap:7}} title="Apply TAMS registration rules">
@@ -819,9 +876,10 @@ export default function App() {
             {tamsMode && errorCount===0 && warnCount===0 && sched.totalCredits>0 && <span className="tag tag-accent">ok</span>}
           </label>
           <ThemeToggle/>
-          <button className="btn btn-ghost btn-sm" onClick={()=>setShowCookie(true)}>
+          {/* The cookie login is a full myUNT session — only ever offered when you run it on your own machine */}
+          {!STATIC_SITE && <button className="btn btn-ghost btn-sm" onClick={()=>setShowCookie(true)}>
             {isLive ? '● Live seats' : '○ Live seats'}
-          </button>
+          </button>}
         </div>
       </nav>
 
@@ -902,7 +960,7 @@ export default function App() {
             )}
 
             <div style={{display:'flex',gap:6}} className="no-print">
-              <button className="btn btn-secondary" onClick={()=>doExportICS(sched.groups,sched.selected)} disabled={!chosen.length}>Export .ics</button>
+              <button className="btn btn-secondary" onClick={()=>doExportICS(sched.groups,sched.selected,catalogInfo)} disabled={!chosen.length}>Export .ics</button>
               <button className="btn btn-secondary" onClick={()=>{showToast('Opening print dialog…');setTimeout(()=>window.print(),300);}} disabled={!chosen.length}>Print</button>
               <button className="btn btn-primary blueprint" onClick={()=>sched.groups.length?setShowAuto(true):showToast('Add some courses first','error')}>
                 <i className="corner tl"/><i className="corner tr"/><i className="corner bl"/><i className="corner br"/>
@@ -979,7 +1037,7 @@ export default function App() {
           onClose={()=>setCompareGroup(null)}/>
       )}
       {showAuto && <AutoModal onClose={()=>setShowAuto(false)} onGenerate={handleGenerate} tamsMode={tamsMode}/>}
-      {showCookie && <CookieModal onClose={()=>setShowCookie(false)} onSaved={()=>{setIsLive(true);showToast('Live seat counts enabled');}}/>}
+      {showCookie && !STATIC_SITE && <CookieModal onClose={()=>setShowCookie(false)} onSaved={()=>{setIsLive(true);showToast('Live seat counts enabled');}}/>}
       {toast.msg && <Toast msg={toast.msg} type={toast.type}/>}
     </div>
   );

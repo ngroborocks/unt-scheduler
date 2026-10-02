@@ -1,0 +1,13 @@
+{
+  "name": "unt-schedule-builder",
+  "private": true,
+  "description": "Builds the public site: pulls the latest term data, then builds the static frontend into frontend/dist",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "data": "node backend/import-term.js",
+    "build": "node backend/import-term.js && npm ci --include=dev --prefix frontend && npm run build --prefix frontend",
+    "preview": "npm run preview --prefix frontend"
+  }
+}

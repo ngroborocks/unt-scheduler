@@ -64,20 +64,50 @@ function toIntervals(section) {
     for (const d of m.days) {
       const di = DAY_INDEX[d];
       if (di === undefined) continue;
-      intervals.push([di * 1440 + start, di * 1440 + end]);
+      intervals.push([di * 1440 + start, di * 1440 + end, m.campus || null]);
     }
   }
   intervals.sort((a, b) => a[0] - b[0]);
   return intervals;
 }
 
-function intervalsOverlap(a, b) {
-  let i = 0, j = 0;
-  while (i < a.length && j < b.length) {
-    if (a[i][0] < b[j][1] && b[j][0] < a[i][1]) return true;
-    if (a[i][1] <= b[j][1]) i++; else j++;
+// Denton ↔ Frisco is a ~40 minute drive. Two classes on different campuses the
+// same day need at least this much time between them, or the schedule only
+// works on paper.
+export const CAMPUS_TRAVEL_MIN = 60;
+
+// `touchConflicts`: TAMS policy treats back-to-back with a 0-minute gap as an
+// overlap, so when TAMS rules are enforced, touching intervals conflict too.
+// Sections have only a handful of meetings each, so a plain pairwise check is
+// as fast as anything cleverer here.
+export function intervalsOverlap(a, b, touchConflicts = false) {
+  for (const x of a) {
+    for (const y of b) {
+      const travel = x[2] && y[2] && x[2] !== y[2] ? CAMPUS_TRAVEL_MIN : 0;
+      if (x[0] < y[1] + travel && y[0] < x[1] + travel) return true;
+      if (touchConflicts && (x[0] === y[1] || y[0] === x[1])) return true;
+    }
   }
   return false;
+}
+
+export { toIntervals };
+
+// ─── DATE WINDOWS ────────────────────────────────────────────────────────────
+// A first-8-weeks section and a second-8-weeks section can share a time slot
+// without ever meeting on the same day — and the 3-week winter session doesn't
+// overlap the regular semester at all. Sections without dates are treated as
+// spanning the whole term, which is the safe assumption.
+export function dateWindow(section) {
+  const d = section?.dates;
+  if (!d?.start || !d?.end) return null;
+  const s = Date.parse(d.start + 'T00:00:00'), e = Date.parse(d.end + 'T00:00:00');
+  return Number.isFinite(s) && Number.isFinite(e) ? [s, e] : null;
+}
+
+export function windowsOverlap(a, b) {
+  if (!a || !b) return true;
+  return a[0] <= b[1] && b[0] <= a[1];
 }
 
 // ─── HARD FILTERS ────────────────────────────────────────────────────────────
@@ -212,10 +242,23 @@ export function generateSchedules(groups, eliminated = {}, prefs = {}, rmpScores
       (c.sections || []).map(s => ({ section: s, courseKey: c.key, credits: c.credits ?? 3 })),
     );
     const live = all.filter(o => !eliminated[o.section.id]);
-    const kept = [], dropped = [];
+    let kept = [];
+    const dropped = [];
     for (const o of live) {
       const reason = rejectReason(o.section, P);
       if (reason) dropped.push(reason); else kept.push(o);
+    }
+
+    // TAMS bans 100%-online sections unless the course isn't offered any other
+    // way. Drop them *before* the search: online sections never clash, so they
+    // score well, and filtering them only afterwards meant every top-ranked
+    // candidate was online and "Enforce TAMS rules" came back empty.
+    if (P.enforceTAMS) {
+      const inPerson = kept.filter(o => o.section.type !== 'online');
+      if (inPerson.length && inPerson.length < kept.length) {
+        for (let i = inPerson.length; i < kept.length; i++) dropped.push('fully online (TAMS)');
+        kept = inPerson;
+      }
     }
 
     const label = g.courses.map(c => c.key).join(' / ');
@@ -234,7 +277,7 @@ export function generateSchedules(groups, eliminated = {}, prefs = {}, rmpScores
 
     const start = options.length;
     for (const o of kept) {
-      options.push({ ...o, groupId: g.groupId, index: options.length, intervals: toIntervals(o.section) });
+      options.push({ ...o, groupId: g.groupId, index: options.length, intervals: toIntervals(o.section), window: dateWindow(o.section) });
     }
     domains.push(Array.from({ length: kept.length }, (_, i) => start + i));
   }
@@ -247,7 +290,8 @@ export function generateSchedules(groups, eliminated = {}, prefs = {}, rmpScores
   const conflicts = new Uint8Array(n * n);
   for (let i = 0; i < n; i++) {
     for (let j = i + 1; j < n; j++) {
-      if (intervalsOverlap(options[i].intervals, options[j].intervals)) {
+      if (windowsOverlap(options[i].window, options[j].window) &&
+          intervalsOverlap(options[i].intervals, options[j].intervals, P.enforceTAMS)) {
         conflicts[i * n + j] = 1;
         conflicts[j * n + i] = 1;
       }

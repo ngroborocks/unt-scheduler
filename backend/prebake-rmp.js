@@ -24,7 +24,8 @@ const fs   = require('fs');
 const path = require('path');
 const { lookupProfessor } = require('./rmp.js');
 
-const SRC = path.join(__dirname, '../frontend/src/courseData.js');
+// Instructor names come from the current catalog (built by import-term.js).
+const INSTRUCTORS = path.join(__dirname, '../frontend/public/catalog/instructors.json');
 const OUT = path.join(__dirname, '../frontend/public/rmp.json');
 
 const SKIP = /^(staff|none|tba|tbd|tams staff)$/i;
@@ -32,21 +33,14 @@ const SKIP = /^(staff|none|tba|tbd|tams staff)$/i;
 (async () => {
   const refresh = process.argv.includes('--refresh');
 
-  if (!fs.existsSync(SRC)) {
-    console.error(`❌ ${SRC} not found — run convert.js first.`);
+  if (!fs.existsSync(INSTRUCTORS)) {
+    console.error(`❌ ${INSTRUCTORS} not found — run "npm run term" first.`);
     process.exit(1);
   }
 
-  const mod = await import('file://' + SRC.replace(/\\/g, '/') + '?t=' + Date.now());
-  const courses = mod.REAL_COURSES || {};
-
-  const names = new Set();
-  for (const course of Object.values(courses)) {
-    for (const sec of course.sections || []) {
-      const n = (sec.instructor || '').trim();
-      if (n && !SKIP.test(n)) names.add(n);
-    }
-  }
+  const names = new Set(
+    Object.keys(JSON.parse(fs.readFileSync(INSTRUCTORS, 'utf8'))).filter(n => !SKIP.test(n.trim())),
+  );
 
   let existing = {};
   if (!refresh && fs.existsSync(OUT)) {

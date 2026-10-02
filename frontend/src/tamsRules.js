@@ -142,19 +142,23 @@ export function validateTAMS(groups, selected) {
   // ── 10. CSCE 2100 + 2110 cannot both be taken ────────────────────────────
   const csceCourses = selectedSections.map(x => x.courseKey);
   if (csceCourses.includes('CSCE 2100') && csceCourses.includes('CSCE 2110')) {
-    violations.push({ severity:'error', rule:'CSCE 2100/2110', message:'Cannot enroll in both CSCE 2100 and CSCE 2110 in Fall 2026.' });
+    violations.push({ severity:'error', rule:'CSCE 2100/2110', message:'Cannot enroll in both CSCE 2100 and CSCE 2110 in the same semester.' });
   }
 
   // ── 11. No waitlisted sections ───────────────────────────────────────────
   for (const { sec, courseKey } of selectedSections) {
-    if (sec.seats === 0 && sec.waitlist) {
+    if ((sec.seats === 0 && sec.waitlist) || sec.status === 'Wait List') {
       violations.push({ severity:'error', rule:'Waitlist', message:`${courseKey} is waitlisted — TAMS students CANNOT enroll in waitlisted sections.` });
     }
   }
 
   // ── 12. MATH 2700 should use section 210 unless it conflicts ────────────
+  // Only meaningful when the data actually marks a TAMS section for this term —
+  // otherwise this would nag on every MATH 2700 pick.
   const math2700 = selectedSections.find(x => x.courseKey === 'MATH 2700');
-  if (math2700 && !math2700.sec.tamsDesignated) {
+  const mathGroup = math2700 && groups.find(x => x.groupId === math2700.groupId);
+  const hasDesignated = mathGroup?.courses.some(c => c.sections?.some(s => s.tamsDesignated));
+  if (math2700 && hasDesignated && !math2700.sec.tamsDesignated) {
     violations.push({ severity:'warn', rule:'MATH 2700 Section', message:'TAMS students should use MATH 2700.210 (TAMS-designated section) unless it conflicts with a required course.' });
   }
 

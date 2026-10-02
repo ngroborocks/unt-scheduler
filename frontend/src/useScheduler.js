@@ -1,7 +1,9 @@
 import { useState, useCallback, useEffect } from 'react';
-import { generateSchedules } from './scheduleSearch.js';
+import { generateSchedules, dateWindow, windowsOverlap, CAMPUS_TRAVEL_MIN } from './scheduleSearch.js';
 
-const LS_KEY = 'unt_sched_v4';
+// v5: Spring 2027 term feed. Section ids changed with the new data, so saved
+// Fall picks would point at sections that no longer exist — start clean.
+const LS_KEY = 'unt_sched_v5';
 
 function load() { try { const r=localStorage.getItem(LS_KEY); return r?JSON.parse(r):null; } catch { return null; } }
 function save(s) { try { localStorage.setItem(LS_KEY,JSON.stringify(s)); } catch {} }
@@ -136,6 +138,7 @@ function checkClash(excludeGid, sec, selected, groups) {
     let other=null;
     for(const c of g.courses){ other=c.sections?.find(s=>s.id===sid); if(other){other={...other,courseKey:c.key};break;} }
     if(!other) continue;
+    if(!windowsOverlap(dateWindow(sec), dateWindow(other))) continue; // e.g. 8-week first vs second half
     for(const sm of sec.meetings||[]){
       if(!sm.days?.length) continue;
       for(const om of other.meetings||[]){
@@ -144,6 +147,10 @@ function checkClash(excludeGid, sec, selected, groups) {
         const s1=sm.startH*60+sm.startM, e1=sm.endH*60+sm.endM;
         const s2=om.startH*60+om.startM, e2=om.endH*60+om.endM;
         if(s1<e2&&e1>s2) return other.courseKey||gid;
+        // Different campuses the same day: leave time to drive between Denton and Frisco.
+        const travel = sm.campus && om.campus && sm.campus!==om.campus ? CAMPUS_TRAVEL_MIN : 0;
+        if(travel && s1<e2+travel && s2<e1+travel)
+          return `${other.courseKey||gid} — not enough time to get between ${sm.campus} and ${om.campus}`;
       }
     }
   }
