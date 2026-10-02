@@ -1,5 +1,6 @@
 # Render Blueprint (optional — you can also fill in the Static Site form by hand).
 # Static sites are free and served from Render's CDN, so there is no sleep/wake delay.
+# The build uses only the course data committed to this repo; it never downloads the feed.
 services:
   - type: web
     runtime: static

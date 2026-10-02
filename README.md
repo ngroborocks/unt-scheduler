@@ -39,10 +39,20 @@ lecture goes with which recitation — comes from the term feed at
 `vsb.untgrades.app/data/spring-2027.json`.
 
 ```bash
-npm run data                                   # download the feed and rebuild the catalog
+npm run data                                          # download the feed, rebuild the catalog if anything changed
 node backend/import-term.js --file spring-2027.json   # or build from a copy you already have
-node backend/import-term.js --term fall-2027           # a future term, once the feed publishes it
+node backend/import-term.js --term fall-2027          # a future term, once the feed publishes it
 ```
+
+Then commit `frontend/public/catalog/` and push. **The site is built only from the
+catalog committed to GitHub** — the hosting build never contacts the feed. If the
+feed hasn't changed since the last import, nothing is rewritten and there's nothing
+to commit.
+
+You can also refresh without your computer: GitHub → **Actions** → **Update course
+data** → **Run workflow**. It downloads the feed, and commits only if the data
+changed; that commit makes Render redeploy. To run it on a schedule, uncomment the
+`schedule:` lines in `.github/workflows/refresh-data.yml`.
 
 `import-term.js` writes the chunked catalog into `frontend/public/catalog/`:
 
@@ -56,8 +66,7 @@ So a visitor downloads about 30 kB of data to start and a few kB per subject
 after that — it stays fast no matter how many people open it on registration
 morning, because every file is static and cached on Render's CDN.
 
-If the feed can't be reached, the importer keeps the catalog already in the repo
-and exits cleanly, so a deploy never breaks because the feed was down.
+If the feed can't be reached, the importer leaves the existing catalog untouched.
 
 **How the feed maps onto the app**
 
@@ -166,14 +175,13 @@ sleep/wake delay, and served from a CDN.
 | Publish Directory | `frontend/dist` |
 | Branch | `main` |
 
-`npm run build` downloads the latest term data, then builds the frontend. The
-production build (`frontend/.env.production`) is the public mode: no backend
-calls, no myUNT cookie login, ratings only from the baked file.
+`npm run build` builds the frontend from the course data already in the repo — it
+never downloads anything from the feed. The production build
+(`frontend/.env.production`) is the public mode: no backend calls, no myUNT cookie
+login, ratings only from the baked file.
 
-**Keeping seat counts fresh:** `.github/workflows/refresh-data.yml` asks Render to
-rebuild every 6 hours. Set it up once by copying the site's Deploy Hook from
-Render into a GitHub secret named `RENDER_DEPLOY_HOOK` (details at the top of that
-file). Without it, data refreshes whenever you push.
+**Updating seat counts:** run `npm run data` and push, or use the **Update course
+data** GitHub Action (see "Where the data comes from"). Every push redeploys.
 
 ---
 

@@ -1,31 +1,44 @@
-# Keeps seat counts fresh on the public site.
+# Pulls fresh course data into this repo, so the site never has to.
 #
-# Every 6 hours this asks Render to rebuild. Each rebuild re-downloads the term
-# data, so the site never drifts more than ~6 hours from the source.
+# The site is built only from the catalog committed here (frontend/public/catalog).
+# This workflow downloads the term feed, rebuilds that catalog, and commits it —
+# but only if something actually changed. The commit makes Render redeploy.
 #
-# One-time setup (optional — without it the site only refreshes when you push):
-#   1. Render → your static site → Settings → Deploy Hook → copy the URL
-#   2. GitHub → this repo → Settings → Secrets and variables → Actions
-#      → New repository secret, name: RENDER_DEPLOY_HOOK, value: that URL
+# Run it by hand: GitHub → Actions → "Update course data" → Run workflow.
 #
-# You can also run it by hand: GitHub → Actions → Refresh course data → Run workflow.
-name: Refresh course data
+# To run it automatically, uncomment the `schedule:` lines below. Once a day is
+# plenty outside registration week; every 6 hours during it.
+name: Update course data
 
 on:
-  schedule:
-    - cron: "17 */6 * * *"   # every 6 hours (UTC), off the hour
   workflow_dispatch: {}
+  # schedule:
+  #   - cron: "17 11 * * *"     # daily, ~6 AM Central
+
+permissions:
+  contents: write
 
 jobs:
-  rebuild:
+  update:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger a Render rebuild
-        env:
-          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download feed and rebuild catalog
+        run: node backend/import-term.js
+
+      - name: Commit if the data changed
         run: |
-          if [ -z "$HOOK" ]; then
-            echo "RENDER_DEPLOY_HOOK secret isn't set — skipping. See the setup notes at the top of this file."
+          if git diff --quiet -- frontend/public/catalog; then
+            echo "No changes — nothing to commit."
             exit 0
           fi
-          curl -fsS -X POST "$HOOK" > /dev/null && echo "Rebuild requested."
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/catalog
+          git commit -m "Update course data"
+          git push

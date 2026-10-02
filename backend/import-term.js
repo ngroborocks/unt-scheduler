@@ -5,16 +5,19 @@
  *   node import-term.js                         download spring-2027 and build
  *   node import-term.js --file spring-2027.json  build from a file you already have
  *   node import-term.js --term fall-2027         a different term the feed publishes
+ *   node import-term.js --force                  rebuild even if the feed hasn't changed
  *
  * Output is the same chunked catalog as before (frontend/public/catalog/), so the
- * app itself doesn't care where the data came from.
+ * app itself doesn't care where the data came from. That folder is committed to
+ * GitHub, and the site is built from the copy in GitHub — the hosting build never
+ * contacts the feed. Run this (or the "Update course data" GitHub Action) when you
+ * want fresher data, then commit the result.
  *
- * If the download fails, the catalog already committed to the repo is left exactly
- * as it is and the script exits successfully — a flaky feed must never take the
- * site down at deploy time.
+ * If the feed hasn't changed since the last import, nothing is rewritten, so there
+ * is nothing to commit. If the download fails, the existing catalog is left exactly
+ * as it is.
  *
- * Uses only Node built-ins (Node 18+), so the Render build doesn't need to install
- * the backend's dependencies just to run this.
+ * Uses only Node built-ins (Node 18+).
  */
 const fs = require('fs');
 const path = require('path');
@@ -150,15 +153,20 @@ function adaptOption(courseKey, opt, courseName) {
 }
 
 // ─── MAIN ────────────────────────────────────────────────────────────────────
+// Returns { feed, raw } — the raw text is hashed to tell whether anything changed.
+// (The feed's own updated_at isn't enough: its contents have changed without it.)
 async function loadFeed() {
+  let raw;
   if (FILE) {
     console.log(`Reading ${FILE}`);
-    return JSON.parse(fs.readFileSync(FILE, 'utf8'));
+    raw = fs.readFileSync(FILE, 'utf8');
+  } else {
+    console.log(`Downloading ${URL}`);
+    const r = await fetch(URL, { signal: AbortSignal.timeout(120000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    raw = await r.text();
   }
-  console.log(`Downloading ${URL}`);
-  const r = await fetch(URL, { signal: AbortSignal.timeout(120000) });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r.json();
+  return { feed: JSON.parse(raw), raw };
 }
 
 function termLabel(raw, fallback) {
@@ -168,13 +176,28 @@ function termLabel(raw, fallback) {
 }
 
 (async () => {
-  let feed;
+  let feed, raw;
   try {
-    feed = await loadFeed();
+    ({ feed, raw } = await loadFeed());
     if (!feed?.courses || !Object.keys(feed.courses).length) throw new Error('feed has no courses');
   } catch (e) {
     if (FILE) { console.error(`❌ Could not read ${FILE}: ${e.message}`); process.exit(1); }
     console.warn(`⚠ Could not get the term feed (${e.message}). Keeping the catalog already in the repo.`);
+    process.exit(0);
+  }
+
+  // Skip the rebuild when nothing that feeds it has changed — the feed's contents,
+  // the course titles/credits file, the ratings file, or this code.
+  // That keeps "no new data" from turning into a pointless commit.
+  const read = f => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '');
+  const inputsHash = require('crypto').createHash('sha1')
+    .update([TERM, raw, read(COURSE_INFO), read(RMP_FILE),
+             read(__filename), read(path.join(__dirname, 'build-catalog.js'))].join('\u0000'))
+    .digest('hex').slice(0, 16);
+  const META = path.join(__dirname, '../frontend/public/catalog/meta.json');
+  const previous = (() => { try { return JSON.parse(read(META)); } catch { return {}; } })();
+  if (!args.includes('--force') && previous.inputsHash === inputsHash) {
+    console.log(`✓ Already up to date — the feed hasn't changed since the last import. Nothing to commit.`);
     process.exit(0);
   }
 
@@ -212,6 +235,7 @@ function termLabel(raw, fallback) {
     termEnd: termEnd || null,
     source: 'vsb.untgrades.app',
     sourceUpdatedAt: feed.updated_at || null,
+    inputsHash,
     strm: undefined,
   });
 
