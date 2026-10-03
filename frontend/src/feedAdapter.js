@@ -273,6 +273,9 @@ export function termLabel(raw, fallback) {
   return m ? `${m[2]} ${m[1]}` : (raw || fallback);
 }
 
+// "…Laboratory", "… Lab", "Laboratory in …" — not "Labor Economics".
+export const LAB_TITLE = /\blab(oratory|s)?\b/i;
+
 // Whole feed -> { courses, termStart, termEnd, term, issues }.
 //   titles:  { "MATH 1680": "Elementary Probability and Statistics" } (catalog-index)
 //   info:    { "MATH 1680": { name, credits } } (course-info: credits, fallback names)
@@ -288,7 +291,11 @@ export function adaptFeed(feed, { titles = {}, info = {}, canonical } = {}) {
     for (const s of sections) if (s.dates && !s.session) {
       const w = `${s.dates.start}|${s.dates.end}`; windows[w] = (windows[w] || 0) + 1;
     }
-    courses[key] = { name, credits: info[key]?.credits ?? null, verified: true, sections };
+    // Credit hours: known value from course-info, else 1 for lab courses (most UNT
+    // labs are 1 hour; counting them as the default 3 inflated schedule totals).
+    const known = info[key]?.credits ?? null;
+    const estimate = known == null && LAB_TITLE.test(name) ? 1 : null;
+    courses[key] = { name, credits: known ?? estimate, ...(estimate != null ? { creditsEstimated: true } : {}), verified: true, sections };
   }
   // The regular session's dates become the term window (used for calendar export).
   const [termStart, termEnd] = (Object.entries(windows).sort((a, b) => b[1] - a[1])[0]?.[0] || '|').split('|');

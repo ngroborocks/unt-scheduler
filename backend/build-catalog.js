@@ -57,7 +57,7 @@ function buildCatalog(courses, meta = {}, { quiet = false } = {}) {
   fs.mkdirSync(path.join(TMP, 'subjects'), { recursive: true });
 
   // ── index: deliberately terse, this file is on the critical path ──────────
-  // k=key n=name c=credits (null = unknown) s=sectionCount t=hasTamsSection v=unverified
+  // k=key n=name c=credits (null = unknown) s=sectionCount t=hasTamsSection v=unverified e=creditsEstimated
   const index = [];
   const bySubject = {};
   const instructors = {};
@@ -70,6 +70,7 @@ function buildCatalog(courses, meta = {}, { quiet = false } = {}) {
     const row = { k: key, n: course.name || key, c: course.credits ?? null, s: sections.length };
     if (sections.some(x => x.tamsDesignated || x.tamsOnly)) row.t = 1;
     if (course.verified === false) row.v = 1;
+    if (course.creditsEstimated) row.e = 1; // credits is an estimate (lab courses), not official
     index.push(row);
 
     (bySubject[subject] ||= {})[key] = course;

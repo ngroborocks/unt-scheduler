@@ -55,7 +55,7 @@ export function useScheduler() {
     setGroups(prev => {
       const newKeys = courseObjects.map(c=>c.key).sort().join('|');
       if (prev.find(g=>g.courses.map(c=>c.key).sort().join('|')===newKeys)) return prev;
-      const gid = 'g'+Date.now();
+      const gid = 'g'+Date.now()+Math.random().toString(36).slice(2,6); // unique even when several are added at once
       setColorMap(cm => ({ ...cm, [gid]: COLORS[prev.length%COLORS.length] }));
       added = true;
       // Newest course first, right under the search box where you just typed it.

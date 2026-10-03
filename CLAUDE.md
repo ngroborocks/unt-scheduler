@@ -64,6 +64,9 @@ unt-scheduler/
 - Class counts follow `class_stats.py` (source of truth; JS port `frontend/src/classStats.js`). The importer writes `stats` into `catalog/meta.json`; the ticker shows it. `npm test` runs `tests/*.test.mjs` (incl. MATH 1680 = 19 options / 25 classes / 0 full) plus `pytest test_class_stats.py`; CI in `.github/workflows/test.yml`.
 - Data source dropdown (`frontend/src/dataSource.js`): `builtin` (default) or `vsb` (browser fetches vsb.untgrades.app, cached 30 min in Cache Storage, falls back to built-in).
 - Campus map: `frontend/src/campusMap/` (Leaflet from npm, lazy-loaded behind "Show campus map"; tiles from OSM only after opening). Building coordinates in `campusMap/buildings.json`; regenerate with `backend/campus-map/fetch_buildings.py` (writes buildings.json next to it; copy it into `frontend/src/campusMap/`).
+- Credit hours: `backend/course-info.json` (official; TAMS-track courses come from `CREDITS` in `frontend/src/tamsPathways.js`, i.e. the TAMS academic-tracks page). Lab courses with no official value are estimated at 1 hr (`LAB_TITLE` in feedAdapter.js; index row `e:1`, card shows "(est.)"). Unknown non-labs stay null ("credits unknown"); never default a course to 3 when adding it.
+- TAMS pathways: `frontend/src/tamsPathways.js` (17 tracks, TAMS years only, from https://tams.unt.edu/academics/academic-tracks/index.html) + `PathwayPanel.jsx`, shown only in TAMS mode; "Add … & build" adds the term's classes and runs the builder with TAMS rules. Update the data file when TAMS changes the page.
+- Live seats per course: with the VSB source, adding a course calls `refreshLiveCourse()` (catalog.js) — a revalidating request (304 when unchanged), at most once a minute, then swaps in just that course.
 - Visit counter: `frontend/src/analytics.js` sends one GoatCounter pixel per visit (`/`) plus a `first-visit` event once per browser. Off until `VITE_GOATCOUNTER` is set in `frontend/.env.production`; never counts localhost or Do Not Track.
 - Shuffle: each visitor gets a random seed (`unt_shuffle_seed` in localStorage). Section lists are shuffled by it, and the builder adds a stable ±`SHUFFLE_POINTS` nudge per schedule so students don't all get the same #1 (seats fill evenly). It shows in "Why it ranked here". `shuffleSeed: null` turns it off (tests).
 - Calendar export: `calendarEvents()` / `buildICS()` in `App.jsx` (RFC 5545: UID, DTSTAMP, VTIMEZONE, escaping, folding; UNTIL in UTC). The calendar grid stretches past 7 AM–9 PM and adds Sat/Sun only when a picked class needs it.
@@ -73,6 +76,5 @@ unt-scheduler/
 
 ## Open items
 - Decide whether "Special Dual Credit Session" sections (e.g. HIST 2620 §450) should be hidden or de-ranked by default.
-- Credit hours for common courses (PHYS 2240 is 1, not 3).
 - Run `npm run ratings` for professors new this spring (~1,125 of the instructors are rated today).
 - Phone layout is one long column; could collapse course cards by default on narrow screens.

@@ -86,7 +86,7 @@ function parseFeed(text) {
  * is neither a download nor a usable copy.
  *   force: skip the fresh-copy shortcut and try the network first.
  */
-export async function fetchVsbFeed({ url = VSB_FEED_URL, force = false, maxAgeMs = FEED_MAX_AGE_MS, timeoutMs = 45000 } = {}) {
+export async function fetchVsbFeed({ url = VSB_FEED_URL, force = false, revalidate = false, maxAgeMs = FEED_MAX_AGE_MS, timeoutMs = 45000 } = {}) {
   const cache = await openCache();
   const cached = await readCached(cache, url);
 
@@ -96,7 +96,9 @@ export async function fetchVsbFeed({ url = VSB_FEED_URL, force = false, maxAgeMs
   }
 
   try {
-    const r = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+    // revalidate: ask the server even if the browser's HTTP cache is fresh. It
+    // sends an ETag, so an unchanged feed costs a tiny 304 instead of ~850 KB.
+    const r = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), cache: revalidate ? 'no-cache' : 'default' });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const text = await r.text();
     const feed = parseFeed(text);

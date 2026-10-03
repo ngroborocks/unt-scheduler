@@ -484,3 +484,13 @@ input::placeholder, textarea::placeholder { color: var(--color-text-faint); }
 .data-source { display: inline-flex; align-items: center; gap: 6px; }
 .data-source .input { width: auto; padding: 3px 8px; font-size: 12px; height: auto; }
 .data-warn { flex-basis: 100%; color: var(--color-accent-2); font-size: 11.5px; }
+
+/* ─── TAMS PATHWAY PANEL ───────────────────────────────────────────────── */
+.pathway-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pathway-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 8px; padding: 6px 0; border-bottom: 1px solid var(--color-divider); font-size: 12.5px; }
+.pathway-list li.is-other { color: var(--color-text-muted); }
+.pathway-main { min-width: 0; flex: 1 1 auto; }
+.pathway-side { flex: none; font-size: 11.5px; }
+.pathway-note { flex-basis: 100%; font-size: 11px; color: var(--color-text-muted); }
+.pathway-pick { width: auto; padding: 2px 6px; font-size: 12px; height: auto; font-family: var(--font-mono); }
+.pathway-elective { margin-left: 6px; width: 8.5em; }

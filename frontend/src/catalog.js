@@ -105,12 +105,13 @@ async function useLiveFeed(index, builtinMeta, requested) {
   const titles = {}, info = {};
   for (const r of index) {
     if (r.n && r.n !== r.k) titles[r.k] = r.n;
-    if (r.c != null) info[r.k] = { credits: r.c };
+    if (r.c != null && !r.e) info[r.k] = { credits: r.c }; // estimates are recomputed by the adapter
   }
   const known = new Map(Object.keys(instructors || {}).map(n => [n.toLowerCase().replace(/\s+/g, ' '), n]));
   const canonical = n => known.get(n.toLowerCase().replace(/\s+/g, ' ')) || n;
 
   const adapted = adaptFeed(feed, { titles, info, canonical });
+  state.liveCtx = { titles, info, canonical };
   const keys = Object.keys(adapted.courses).sort();
   if (!keys.length) throw new Error('feed has no sections');
 
@@ -165,6 +166,38 @@ async function useLiveFeed(index, builtinMeta, requested) {
       fallback: false,
     },
   };
+}
+
+// ─── COURSE-BY-COURSE LIVE SEATS ─────────────────────────────────────────────
+// With the live source, a course's seats are re-checked the moment someone adds
+// it. VSB only publishes the whole term file, so this re-requests that file with
+// revalidation (a ~0 KB 304 when nothing changed) and swaps in just this course.
+// Checks are spaced at least LIVE_RECHECK_MS apart so adding five courses
+// doesn't mean five requests.
+const LIVE_RECHECK_MS = 60 * 1000;
+let lastLiveCheck = null; // Promise of the latest revalidated fetch
+
+export async function refreshLiveCourse(key) {
+  if (!state.live || !state.liveCtx) return null;
+  const k = normalizeKey(key);
+  if (!lastLiveCheck || Date.now() - lastLiveCheck.at > LIVE_RECHECK_MS) {
+    lastLiveCheck = { at: Date.now(), job: fetchVsbFeed({ force: true, revalidate: true }) };
+  }
+  let got;
+  try { got = await lastLiveCheck.job; } catch { return null; }
+  const raw = got.feed?.courses?.[k];
+  if (!raw?.sections?.length) return null;
+  state.rawFeed = got.feed;
+  const course = adaptFeed({ courses: { [k]: raw }, term: got.feed.term }, state.liveCtx).courses[k];
+  if (!course) return null;
+  const group = await loadSubject(subjectOf(k));
+  group[k] = course;
+  state.meta = {
+    ...state.meta,
+    sourceUpdatedAt: got.feed.updated_at || state.meta?.sourceUpdatedAt || null,
+    dataSource: { ...state.meta?.dataSource, updatedAt: got.feed.updated_at || null, fetchedAt: got.fetchedAt, fromCache: got.fromCache, stale: got.stale, error: got.error },
+  };
+  return { key: k, ...course };
 }
 
 /**

@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo, lazy, Suspense } from 'react';
 import { fetchSectionsForCourse, fetchRMP, rmpUnavailable, STATIC_SITE } from './api.js';
 import { searchCourses, lookupCourse, fmtTime, instructorsForCourse } from './courseSearch.js';
-import { ensureCatalog, prefetchSubject, catalogMeta, catalogRawFeed, loadCourse } from './catalog.js';
+import { ensureCatalog, prefetchSubject, catalogMeta, catalogRawFeed, loadCourse, refreshLiveCourse } from './catalog.js';
 import { DATA_SOURCES, setDataSource } from './dataSource.js';
 import { termStats } from './classStats.js';
 import StatsTicker from './StatsTicker.jsx';
+import PathwayPanel from './PathwayPanel.jsx';
 // Leaflet + building data load only when someone opens the map (and map tiles
 // come from OpenStreetMap only then — see privacy.html).
 const CampusMap = lazy(() => import('./campusMap/CampusMap.jsx'));
@@ -305,7 +306,7 @@ export function CourseGroup({ group, color, eliminated, selected, typeFilter, se
             {unverified && <span className="tag tag-accent-2">Verify in myUNT</span>}
           </div>
           <div className="text-muted" style={{fontSize:12,lineHeight:1.4}}>
-            {isAlt ? `${group.courses.length} options` : course?.name}{course?.credits!=null?` · ${course.credits} hrs`:' · credits unknown'} · {visible.length===total ? `${total} section${total===1?'':'s'}` : `${visible.length}/${total} sections`}
+            {isAlt ? `${group.courses.length} options` : course?.name}{course?.credits!=null?` · ${course.credits} hr${course.credits===1?'':'s'}${course.creditsEstimated?' (est.)':''}`:' · credits unknown'} · {visible.length===total ? `${total} section${total===1?'':'s'}` : `${visible.length}/${total} sections`}
           </div>
         </div>
         <button className="btn btn-secondary btn-sm" title="Compare professors side by side"
@@ -1012,9 +1013,12 @@ function SearchBar({ onAdd, showToast }) {
         const { sections, source } = await fetchSectionsForCourse(p.subject,p.course);
         if(!sections.length) return null;
         const meta = lookupCourse(p.key);
+        const full = await loadCourse(p.key).catch(()=>null);
+        // Real credit hours, or null ("credits unknown") — never a silent 3.
+        const credits = full?.credits ?? meta?.credits ?? null;
         return { key:p.key, subject:p.subject, course:p.course,
           name: sections[0]?.title || meta?.name || p.key,
-          credits: sections[0]?.credits || meta?.credits || 3,
+          credits, ...(full?.creditsEstimated ? { creditsEstimated: true } : {}),
           sections, source, notes: meta?.notes, verified: meta?.verified !== false };
       }));
       const valid = objs.filter(Boolean);
@@ -1137,6 +1141,9 @@ export default function App() {
   const [showAuto, setShowAuto]     = useState(false);
   const [showExport, setShowExport] = useState(false);
   const [showMap, setShowMap]       = useState(false);
+  const [pathwayBusy, setPathwayBusy] = useState(false);
+  const [buildTick, setBuildTick]   = useState(0);
+  const pendingBuildRef = useRef(false);
   // First visit: open the how-to intro once. The header button reopens it.
   const [showIntro, setShowIntro]   = useState(() => { try { return localStorage.getItem(INTRO_KEY) !== '1'; } catch { return false; } });
   const closeIntro = useCallback(() => { setShowIntro(false); try { localStorage.setItem(INTRO_KEY, '1'); } catch {} }, []);
@@ -1209,6 +1216,13 @@ export default function App() {
   const handleAdd = useCallback(courses=>{
     const ok = sched.addGroup(courses);
     showToast(ok===false ? 'Already added' : `Added ${courses.map(c=>c.key).join(' / ')}`, ok===false?'error':'success');
+    // Live data: pull this course's latest seats right away (see refreshLiveCourse).
+    if (ok!==false && catalogMeta()?.dataSource?.id==='vsb') {
+      Promise.all(courses.map(c=>refreshLiveCourse(c.key))).then(fresh=>{
+        const map = Object.fromEntries(fresh.filter(Boolean).map(c=>[c.key,c]));
+        if (Object.keys(map).length) { sched.refreshCourses(map); setCatalogInfo(catalogMeta()); }
+      });
+    }
   },[sched,showToast]);
 
   const handleSelect = useCallback((gid,sid)=>{
@@ -1218,6 +1232,29 @@ export default function App() {
 
   const handleRmpLoaded = useCallback((name,rmp)=>{ setRmpScores(p=>({...p,[name]:rmp})); },[]);
   const handleGenerate  = useCallback(prefs=>sched.runSearch({...prefs, campus, noOnline:tamsMode, shuffleSeed:SHUFFLE_SEED},rmpScores),[sched,rmpScores,campus,tamsMode]);
+
+  // TAMS pathway: add the semester's classes from the official track, then build.
+  const handlePathway = useCallback(async groupKeys=>{
+    setPathwayBusy(true);
+    try {
+      const groups = await Promise.all(groupKeys.map(keys=>Promise.all(keys.map(async k=>{
+        const c = await loadCourse(k).catch(()=>null);
+        return c ? { ...c, key:k, subject:k.split(' ')[0], course:k.split(' ')[1] } : null;
+      })).then(list=>list.filter(Boolean))));
+      let added = 0;
+      for (const g of groups) if (g.length && sched.addGroup(g)!==false) added++;
+      showToast(`Added ${added} class${added===1?'':'es'} from your pathway — building your schedule…`);
+      pendingBuildRef.current = true;
+      setBuildTick(t=>t+1);
+    } finally { setPathwayBusy(false); }
+  },[sched,showToast]);
+  useEffect(()=>{
+    if (!pendingBuildRef.current) return;
+    pendingBuildRef.current = false;
+    const { count } = handleGenerate({ ...DEFAULT_PREFS, enforceTAMS:true });
+    showToast(count ? `Built ${count} schedule option${count===1?'':'s'} — showing the best. Use ‹ › to compare.`
+                    : "These classes don't all fit together — open Build my schedule to loosen filters, or rule some sections out.", count?'success':'error');
+  },[buildTick, sched.groups]);
 
   // Everything currently on the calendar, for the header line and rail.
   const chosen = useMemo(()=>{
@@ -1301,6 +1338,11 @@ export default function App() {
           <h4 style={{margin:0}}>Find classes</h4>
 
           {/* Where the course data comes from, and how many classes it has */}
+          {tamsMode && (
+            <PathwayPanel term={catalogInfo?.term} busy={pathwayBusy} onApply={handlePathway}
+              addedKeys={new Set(sched.groups.flatMap(g=>g.courses.map(c=>c.key)))}/>
+          )}
+
           <div className="data-row">
             <label className="data-source">
               <span className="text-muted">Data</span>
