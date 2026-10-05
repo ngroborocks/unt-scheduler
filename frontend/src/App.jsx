@@ -8,7 +8,11 @@ import StatsTicker from './StatsTicker.jsx';
 import PathwayPanel from './PathwayPanel.jsx';
 // Leaflet + building data load only when someone opens the map (and map tiles
 // come from OpenStreetMap only then — see privacy.html).
-const CampusMap = lazy(() => import('./campusMap/CampusMap.jsx'));
+// If the site was redeployed while this tab was open, the old map file is gone:
+// ask for a refresh (saved schedules are kept) instead of crashing.
+const CampusMap = lazy(() => import('./campusMap/CampusMap.jsx').catch(() => ({
+  default: () => <div className="text-muted" style={{fontSize:12}}>The site was just updated — refresh the page to load the map. Your schedule is saved.</div>,
+})));
 import { useScheduler } from './useScheduler.js';
 import { useTheme } from './useTheme.js';
 import { validateTAMS } from './tamsRules.js';
@@ -202,7 +206,7 @@ export function SectionRow({ sec, courseKey, isSel, isElim, color, rmp, rmpLoadi
       <div style={{display:'flex',gap:5,flexWrap:'wrap',alignItems:'center'}}>
         {isSel
           ? <button className="btn btn-secondary btn-sm" onClick={onRemove}>Remove</button>
-          : <button className="btn btn-primary btn-sm" onClick={onAdd} disabled={isElim}>Add</button>}
+          : <button className="btn btn-primary btn-sm" onClick={onAdd} title={isElim?'Bring this section back and add it':undefined}>Add</button>}
         {isElim
           ? <button className="btn btn-ghost btn-sm" onClick={onRestore}>Restore</button>
           : <button className="btn btn-ghost btn-sm" onClick={onElim} title="Hide this section from auto-generate">Rule out</button>}
@@ -221,6 +225,79 @@ export function SectionRow({ sec, courseKey, isSel, isElim, color, rmp, rmpLoadi
   );
 }
 
+// ─── LECTURE + ITS RECITATIONS ("Separately" mode) ────────────────────────────
+// The feed lists every valid lecture/recitation pairing as one section. In
+// "Separately" mode those pairings are grouped under their lecture: pick the
+// lecture, then one of its recitations. Every choice is still a real pairing,
+// so nothing downstream (solver, saved schedules) changes.
+const lectureKeyOf = sec => sec.meetings?.[0]?.classNumber || String(sec.crn || '').split('+')[0];
+function meetingLine(m) {
+  if (!m.days?.length) return m.online ? 'Online' : 'Time TBA';
+  return `${m.days.map(d=>DAY_TO_LETTER[d]||d[0]).join('')} ${fmtTime(m.startH,m.startM)}–${fmtTime(m.endH,m.endM)}`;
+}
+function LectureGroup({ secs, selectedId, eliminated, color, rmp, onSelect, onDeselect, onElimMany, onRestoreMany }) {
+  const lead = secs[0];
+  const lecNo = lectureKeyOf(lead);
+  const isLecture = m => (m.classNumber ? m.classNumber === lecNo : m === lead.meetings[0]);
+  const lecMeetings = (lead.meetings || []).filter(isLecture);
+  const lecSection = lecMeetings[0]?.section || String(lead.num).split(' + ')[0];
+  const chosen = secs.find(s => s.id === selectedId);
+  const [open, setOpen] = useState(!!chosen);
+  useEffect(() => { if (chosen) setOpen(true); }, [chosen?.id]);
+  const allOut = secs.every(s => eliminated[s.id]);
+  const full = lead.seats === 0 || lead.status === 'Closed';
+  const rooms = [...new Set(lecMeetings.map(m => m.room).filter(r => r && r !== 'TBA'))].join(' · ');
+  const hasRecitations = secs.length > 1 || (lead.meetings || []).some(m => !isLecture(m));
+  return (
+    <div className="lec-group" style={{opacity:allOut?0.5:1, borderLeftColor: chosen ? color : 'transparent'}}>
+      <div className="lec-head">
+        <div style={{minWidth:0}}>
+          <div className="mono" style={{fontSize:11,color:'var(--color-text-muted)'}}>Lecture {lecSection} · {lecNo}</div>
+          <div style={{fontWeight:600,fontSize:13}}>{lead.instructor}{rmp?.rating!=null && <span className="tag tag-accent" style={{marginLeft:6}}>★ {rmp.rating.toFixed(1)}</span>}</div>
+          <div className="mono" style={{fontSize:12,color:'var(--color-accent-text)'}}>{lecMeetings.map(meetingLine).join(' · ')}</div>
+          <div className="text-muted" style={{fontSize:11}}>{rooms || 'Room TBA'}{lead.campus==='Frisco'?' · Frisco':''}{full?' · Full':lead.seats!=null?` · ${lead.seats} seats`:''}</div>
+        </div>
+        <div style={{display:'flex',gap:5,flexWrap:'wrap',justifyContent:'flex-end',alignItems:'flex-start'}}>
+          {hasRecitations
+            ? <button className="btn btn-secondary btn-sm" onClick={()=>setOpen(o=>!o)} aria-expanded={open}>
+                {chosen ? 'Change recitation' : `Choose recitation (${secs.length})`}
+              </button>
+            : chosen ? <button className="btn btn-secondary btn-sm" onClick={onDeselect}>Remove</button>
+                     : <button className="btn btn-primary btn-sm" onClick={()=>onSelect(lead.id)}>Add</button>}
+          {allOut
+            ? <button className="btn btn-ghost btn-sm" onClick={()=>onRestoreMany(secs.map(s=>s.id))}>Restore</button>
+            : <button className="btn btn-ghost btn-sm" title="Rule out this lecture and all its recitations" onClick={()=>onElimMany(secs.map(s=>s.id))}>Rule out</button>}
+        </div>
+      </div>
+      {open && hasRecitations && (
+        <ul className="rec-list">
+          {secs.map(sec => {
+            const rec = (sec.meetings||[]).filter(m => !isLecture(m));
+            const isSel = sec.id === selectedId, isElim = !!eliminated[sec.id];
+            return (
+              <li key={sec.id} style={{opacity:isElim?0.45:1}} className={isSel?'is-sel':''}>
+                <span style={{minWidth:0}}>
+                  {rec.length ? rec.map((m,i)=>(
+                    <span key={i} style={{display:'block'}}>
+                      <b>{m.component||'Recitation'} {m.section}</b> <span className="mono">{meetingLine(m)}</span>
+                      <span className="text-muted"> · {m.room||'TBA'}{m.instructor && m.instructor!==lead.instructor ? ` · ${m.instructor}` : ''}</span>
+                    </span>)) : <span className="text-muted">Lecture only</span>}
+                </span>
+                <span style={{display:'flex',gap:4,flexShrink:0}}>
+                  {isSel ? <button className="btn btn-secondary btn-sm" onClick={onDeselect}>Remove</button>
+                         : <button className="btn btn-primary btn-sm" onClick={()=>onSelect(sec.id)}>Add</button>}
+                  {isElim ? <button className="btn btn-ghost btn-sm" onClick={()=>onRestoreMany([sec.id])}>Restore</button>
+                          : <button className="btn btn-ghost btn-sm" onClick={()=>onElimMany([sec.id])}>Rule out</button>}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 // ─── COURSE GROUP ────────────────────────────────────────────────────────────
 // Section-type filter. 'campus' = anything with an in-person part (in-person or
 // flipped) — what most students mean by "not online", and what TAMS allows.
@@ -233,8 +310,8 @@ const TYPE_FILTERS = [
 ];
 const typeMatcher = id => (TYPE_FILTERS.find(f => f.id === id) || TYPE_FILTERS[0]).match;
 
-export function CourseGroup({ group, color, eliminated, selected, typeFilter, seatsFilter, tamsMode, campus,
-                       onRemoveGroup, onSelect, onDeselect, onElim, onRestore, onRmpLoaded, onCompare, onClearFilters }) {
+export function CourseGroup({ group, color, eliminated, selected, typeFilter, seatsFilter, tamsMode, campus, pickMode,
+                       onRemoveGroup, onSelect, onDeselect, onElim, onRestore, onElimMany, onRestoreMany, onRmpLoaded, onCompare, onClearFilters }) {
   const [open, setOpen] = useState(true);
   const [rmpMap, setRmpMap] = useState({});
 
@@ -331,7 +408,35 @@ export function CourseGroup({ group, color, eliminated, selected, typeFilter, se
         <div style={{padding:'7px 12px',background:'var(--color-info-soft)',borderTop:'1px solid var(--color-info-line)',fontSize:11,color:'var(--color-info)',lineHeight:1.5}}>{course.notes}</div>
       )}
 
-      {open && (visible.length===0
+      {open && visible.length>0 && (() => {
+        const outCount = allSections.filter(s => eliminated[s.id]).length;
+        const canRuleOut = visible.some(s => !eliminated[s.id]);
+        return (
+          <div className="course-tools">
+            <span className="text-muted">{outCount ? `${outCount} ruled out` : "Rule out sections you won't take"}</span>
+            <span style={{display:'flex',gap:4}}>
+              {canRuleOut && <button className="btn btn-ghost btn-sm" title="Rule out every section shown, then click Add on the one you want"
+                onClick={()=>onElimMany(visible.filter(s=>!eliminated[s.id]).map(s=>s.id))}>Rule out all</button>}
+              {outCount>0 && <button className="btn btn-ghost btn-sm" onClick={()=>onRestoreMany(allSections.filter(s=>eliminated[s.id]).map(s=>s.id))}>Restore all</button>}
+            </span>
+          </div>
+        );
+      })()}
+
+      {open && visible.length>0 && pickMode==='separate' && visible.some(s=>String(s.crn).includes('+')) ? (() => {
+        const groups = new Map();
+        for (const sec of visible) {
+          const k = `${sec.courseKey}|${lectureKeyOf(sec)}`;
+          if (!groups.has(k)) groups.set(k, []);
+          groups.get(k).push(sec);
+        }
+        return [...groups.values()].map(secs => (
+          <LectureGroup key={secs[0].id} secs={secs} selectedId={selected[group.groupId]} eliminated={eliminated}
+            color={color} rmp={rmpMap[secs[0].instructor]?.data}
+            onSelect={sid=>onSelect(group.groupId,sid)} onDeselect={()=>onDeselect(group.groupId)}
+            onElimMany={onElimMany} onRestoreMany={onRestoreMany}/>
+        ));
+      })() : open && (visible.length===0
         ? <div className="text-muted" style={{padding:14,fontSize:12,textAlign:'center',lineHeight:1.5}}>
             {hiddenNote || 'No sections match the current filters.'}
             {total>0 && onClearFilters && <div style={{marginTop:8}}>
@@ -633,7 +738,12 @@ function AutoModal({ onClose, onGenerate, tamsMode }) {
 
             {result.stats.blockedGroups.map((b,i)=>(
               <div key={i} style={{fontSize:11,marginTop:5,lineHeight:1.5,color:'var(--color-danger)'}}>
-                <b>{b.label}</b> — {b.reason}
+                <b>Left out: {b.label}</b> — {b.reason}
+              </div>
+            ))}
+            {result.stats.relaxed?.map((r,i)=>(
+              <div key={'r'+i} style={{fontSize:11,marginTop:5,lineHeight:1.5,color:'var(--color-accent-2)'}}>
+                <b>{r.label}</b>: every section {r.reason}, so that filter was ignored for it.
               </div>
             ))}
             {result.stats.filtered.length>0 && (
@@ -1148,6 +1258,10 @@ export default function App() {
   const [showIntro, setShowIntro]   = useState(() => { try { return localStorage.getItem(INTRO_KEY) !== '1'; } catch { return false; } });
   const closeIntro = useCallback(() => { setShowIntro(false); try { localStorage.setItem(INTRO_KEY, '1'); } catch {} }, []);
   const [typeFilter, setTypeFilter] = useState('all');
+  // Lecture + recitation: pick the pairing in one go ("together") or the lecture
+  // first, then its recitation ("separate"). Remembered per browser.
+  const [pickMode, setPickMode] = useState(() => { try { return localStorage.getItem('unt_pick_mode') === 'separate' ? 'separate' : 'together'; } catch { return 'together'; } });
+  useEffect(() => { try { localStorage.setItem('unt_pick_mode', pickMode); } catch {} }, [pickMode]);
   const [seatsFilter, setSeatsFilter] = useState('all');
   const [rmpScores, setRmpScores]   = useState({});
   const [showCookie, setShowCookie] = useState(false);
@@ -1184,8 +1298,12 @@ export default function App() {
   // Once per page load, refresh saved courses from whichever data source is active.
   const refreshedRef = useRef(false);
   useEffect(() => {
-    if (!catalogInfo || refreshedRef.current || !sched.groups.length) return;
+    if (!catalogInfo || refreshedRef.current) return;
+    // Only courses restored from a previous visit need this. Mark it done even
+    // when there are none, so courses added later (or a fresh build's results)
+    // are never refreshed — that would throw away the generated options.
     refreshedRef.current = true;
+    if (!sched.groups.length) return;
     const keys = [...new Set(sched.groups.flatMap(g => g.courses.map(c => c.key)))];
     Promise.all(keys.map(k => loadCourse(k).then(c => [k, c]).catch(() => [k, null])))
       .then(pairs => sched.refreshCourses(Object.fromEntries(pairs.filter(([, c]) => c))));
@@ -1251,9 +1369,12 @@ export default function App() {
   useEffect(()=>{
     if (!pendingBuildRef.current) return;
     pendingBuildRef.current = false;
-    const { count } = handleGenerate({ ...DEFAULT_PREFS, enforceTAMS:true });
-    showToast(count ? `Built ${count} schedule option${count===1?'':'s'} — showing the best. Use ‹ › to compare.`
-                    : "These classes don't all fit together — open Build my schedule to loosen filters, or rule some sections out.", count?'success':'error');
+    const { count, stats } = handleGenerate({ ...DEFAULT_PREFS, enforceTAMS:true });
+    const left = (stats?.blockedGroups || []).map(b=>b.label).filter(Boolean);
+    showToast(!count ? "These classes can't be scheduled together — see the note above the calendar."
+              : left.length ? `Built your schedule — couldn't fit ${left.join(', ')} (see the note above the calendar).`
+              : `Built ${count} schedule option${count===1?'':'s'} with every class — use ‹ › to compare.`,
+              count && !left.length ? 'success' : 'error');
   },[buildTick, sched.groups]);
 
   // Everything currently on the calendar, for the header line and rail.
@@ -1369,6 +1490,14 @@ export default function App() {
             <span className="text-muted" style={{fontSize:12}}>{sectionCount} section{sectionCount===1?'':'s'}</span>
           </div>
 
+          <div className="pick-mode" title="Courses with a recitation or lab: pick the pair in one step, or the lecture first and then its recitation">
+            <span className="text-muted">Lecture + recitation</span>
+            <div className="seg">
+              <label className="seg-opt"><input type="radio" name="pickmode" checked={pickMode==='together'} onChange={()=>setPickMode('together')}/>Together</label>
+              <label className="seg-opt"><input type="radio" name="pickmode" checked={pickMode==='separate'} onChange={()=>setPickMode('separate')}/>Separately</label>
+            </div>
+          </div>
+
           <div className="seg" style={{flexWrap:'wrap'}}>
             {TYPE_FILTERS.filter(f => !(tamsMode && f.id==='online')).map(({id,label})=>(
               <label key={id} className="seg-opt">
@@ -1394,7 +1523,8 @@ export default function App() {
             <CourseGroup key={g.groupId} group={g}
               color={sched.colorMap[g.groupId]||COLORS[gi%COLORS.length]}
               eliminated={sched.eliminated} selected={sched.selected}
-              typeFilter={typeFilter} seatsFilter={seatsFilter} tamsMode={tamsMode} campus={campus}
+              typeFilter={typeFilter} seatsFilter={seatsFilter} tamsMode={tamsMode} campus={campus} pickMode={pickMode}
+              onElimMany={sched.eliminateMany} onRestoreMany={sched.restoreMany}
               onClearFilters={()=>{ setTypeFilter('all'); setSeatsFilter('all'); if(!tamsMode) setCampusPick('all'); }}
               onRemoveGroup={sched.removeGroup}
               onSelect={handleSelect}
@@ -1459,6 +1589,17 @@ export default function App() {
               {sched.schedules.length>0 && (
                 <button className="btn btn-ghost btn-sm no-print" onClick={sched.nextSchedule}>Try next option</button>
               )}
+            </div>
+          )}
+
+          {(sched.searchStats?.blockedGroups?.length > 0 || sched.searchStats?.relaxed?.length > 0) && (
+            <div className="build-note" role="status">
+              {sched.searchStats.blockedGroups.map((b,i)=>(
+                <div key={i}><b>Not in this schedule: {b.label}</b> — {b.reason}.</div>
+              ))}
+              {sched.searchStats.relaxed?.map((r,i)=>(
+                <div key={'r'+i} className="text-muted"><b>{r.label}</b>: every section {r.reason}, so that filter was ignored for it.</div>
+              ))}
             </div>
           )}
 

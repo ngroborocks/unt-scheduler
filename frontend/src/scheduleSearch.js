@@ -142,15 +142,27 @@ export function windowsOverlap(a, b) {
 
 // ─── HARD FILTERS ────────────────────────────────────────────────────────────
 // Returns null if the section is allowed, otherwise the reason it was dropped.
-function rejectReason(section, prefs) {
+// Hard filters: the section can't be used at all under the current settings.
+function hardRejectReason(section, prefs) {
   // A section whose meeting pattern we don't have cannot be scheduled around.
   // Treating it as "occupies no time" would silently produce schedules that
   // look conflict-free and aren't — the single worst thing this tool could do.
   // Online/async sections genuinely occupy no time, so they still pass.
   if (section.timesUnknown) return 'meeting times are missing from the current data';
   if (!campusAllows(section, prefs.campus)) return prefs.campus === 'denton' ? 'at the Frisco campus' : 'at the Denton campus';
-  if (prefs.noOnline && section.type === 'online') return 'fully online (TAMS)';
+  if (prefs.noOnline && section.type === 'online') return 'fully online (TAMS hides online sections)';
+  // TAMS seminar is Monday 5–6 PM. Checked per section so one course that always
+  // meets then is reported on its own instead of sinking every schedule.
+  if (prefs.enforceTAMS && (section.meetings || []).some(m => m.days?.includes('Monday') &&
+      m.startH * 60 + m.startM < 18 * 60 && m.endH * 60 + m.endM > 17 * 60)) {
+    return 'meets during the TAMS seminar (Monday 5–6 PM)';
+  }
+  return null;
+}
 
+// Preference filters ("no early mornings" etc.). If they'd remove every section
+// of a course, the builder relaxes them for that course rather than drop it.
+function rejectReason(section, prefs) {
   const timed = (section.meetings || []).filter(m => m.days?.length);
   if (!timed.length) return null; // async sections dodge every time filter
 
@@ -257,12 +269,16 @@ function scoreOf(metrics, prefs) {
   return { total: parts.reduce((s, p) => s + p.points, 0), parts };
 }
 
+// TAMS rules about the whole course list (credit totals) rather than section
+// choice. Picking different sections can't fix them, so they never block a pick.
+const SCHEDULE_WIDE = new Set(['Min Credits', 'Max Credits']);
+
 // ─── MAIN ENTRY ──────────────────────────────────────────────────────────────
 export function generateSchedules(groups, eliminated = {}, prefs = {}, rmpScores = {}, maxResults = 100) {
   const P = { ...DEFAULT_PREFS, ...prefs };
   const stats = {
     feasible: 0, explored: 0, truncated: false, shown: 0,
-    blockedGroups: [], filtered: [], searchedGroups: 0,
+    blockedGroups: [], filtered: [], relaxed: [], searchedGroups: 0,
   };
 
   // ── 1. Build each group's domain ───────────────────────────────────────────
@@ -274,11 +290,24 @@ export function generateSchedules(groups, eliminated = {}, prefs = {}, rmpScores
       (c.sections || []).map(s => ({ section: s, courseKey: c.key, credits: c.credits ?? 3 })),
     );
     const live = all.filter(o => !eliminated[o.section.id]);
-    let kept = [];
-    const dropped = [];
+    const usable = [], hardReasons = [];
     for (const o of live) {
+      const reason = hardRejectReason(o.section, P);
+      if (reason) hardReasons.push(reason); else usable.push(o);
+    }
+    let kept = [];
+    const dropped = [...hardReasons];
+    const prefReasons = [];
+    for (const o of usable) {
       const reason = rejectReason(o.section, P);
-      if (reason) dropped.push(reason); else kept.push(o);
+      if (reason) prefReasons.push(reason); else kept.push(o);
+    }
+    dropped.push(...prefReasons);
+    // Every course must make it into the schedule if it possibly can: when only
+    // preference filters ruled out all of its sections, ignore them for this one.
+    if (!kept.length && usable.length) {
+      kept = usable;
+      stats.relaxed.push({ label: g.courses.map(c => c.key).join(' / '), reason: [...new Set(prefReasons)].join('; ') });
     }
 
     // TAMS bans 100%-online sections unless the course isn't offered any other
@@ -300,10 +329,10 @@ export function generateSchedules(groups, eliminated = {}, prefs = {}, rmpScores
         groupId: g.groupId,
         label,
         reason: !all.length      ? 'has no sections in the catalog'
-              : !live.length     ? 'every section has been eliminated'
-              : `every section was filtered out (${[...new Set(dropped)].join('; ')})`,
+              : !live.length     ? 'every section is ruled out'
+              : `no section can be used — ${[...new Set(hardReasons)].join('; ')}`,
       });
-      continue; // searching on would produce schedules missing this course
+      continue; // can't be scheduled at all; reported in stats.blockedGroups
     }
     if (dropped.length) stats.filtered.push({ label, removed: dropped.length, kept: kept.length });
 
@@ -336,7 +365,7 @@ export function generateSchedules(groups, eliminated = {}, prefs = {}, rmpScores
   // bias the ranking, because a cut-off list is whatever depth-first order
   // happened to reach first rather than the actual best.
   const KEEP = Math.max(LIMITS.keep, maxResults * 10);
-  const deadline = Date.now() + LIMITS.timeMs;
+  let deadline = Date.now() + LIMITS.timeMs;
   const assigned = [];
   let pool = [];
   let worstKept = -Infinity;
@@ -365,6 +394,7 @@ export function generateSchedules(groups, eliminated = {}, prefs = {}, rmpScores
   }
 
   function search(remaining) {
+    // (see runSearch below for the entry point)
     if ((++stats.explored & 4095) === 0 && Date.now() > deadline) stats.truncated = true;
     if (stats.explored > LIMITS.nodes) stats.truncated = true;
     if (stats.truncated) return;
@@ -399,7 +429,33 @@ export function generateSchedules(groups, eliminated = {}, prefs = {}, rmpScores
     }
   }
 
-  search(domains);
+  const runSearch = (domainList, budgetMs) => {
+    pool = []; worstKept = -Infinity; stats.truncated = false;
+    deadline = Date.now() + budgetMs;
+    search(domainList);
+  };
+  runSearch(domains, LIMITS.timeMs);
+
+  // Nothing fits with every course: find the one course whose removal lets the
+  // rest fit (best-scoring result wins), schedule the others, and say which one
+  // was left out and why — never silently.
+  if (!pool.length && domains.length > 1) {
+    let best = null;
+    const per = Math.max(250, Math.floor(LIMITS.timeMs / domains.length));
+    for (let g = 0; g < domains.length; g++) {
+      runSearch(domains.filter((_, i) => i !== g), per);
+      if (pool.length) {
+        const top = Math.max(...pool.map(c => c.score));
+        if (!best || top > best.top) best = { g, top, pool: pool.slice() };
+      }
+    }
+    if (best) {
+      pool = best.pool;
+      const left = options[domains[best.g][0]];
+      const label = groups.find(x => x.groupId === left.groupId)?.courses.map(c => c.key).join(' / ') || left.courseKey;
+      stats.blockedGroups.push({ groupId: left.groupId, label, reason: 'no section fits around your other classes (every option clashes with them)' });
+    }
+  }
   if (!pool.length) return { schedules: [], stats };
 
   // ── 4. Rank, then validate only the best candidates ────────────────────────
@@ -415,7 +471,7 @@ export function generateSchedules(groups, eliminated = {}, prefs = {}, rmpScores
     for (const opt of cand.picked) schedule[opt.groupId] = opt.section.id;
     cand.schedule = schedule;
     cand.violations = validateTAMS(groups, schedule);
-    const errors = cand.violations.filter(v => v.severity === 'error').length;
+    const errors = cand.violations.filter(v => v.severity === 'error' && !SCHEDULE_WIDE.has(v.rule)).length;
     const warns  = cand.violations.length - errors;
     cand.tamsErrors = errors;
     cand.tamsWarns = warns;

@@ -82,12 +82,25 @@ export function useScheduler() {
     dropResults();
   }, [dropResults]);
 
+  // "Rule out all" / "Restore all" for a course (or one lecture's recitations).
+  const eliminateMany = useCallback((ids) => {
+    const set = new Set(ids);
+    setElim(p=>{ const n={...p}; for (const id of set) n[id]=true; return n; });
+    setSelected(p=>{ const n={...p}; for(const[g,s] of Object.entries(n)) if(set.has(s)) delete n[g]; return n; });
+    dropResults();
+  }, [dropResults]);
+  const restoreMany = useCallback((ids) => {
+    setElim(p=>{ const n={...p}; for (const id of ids) delete n[id]; return n; });
+    dropResults();
+  }, [dropResults]);
+
   const selectSection = useCallback((gid, sid, allGroups) => {
     const g = allGroups.find(x=>x.groupId===gid); if(!g) return {ok:false,error:'Group not found'};
     let sec=null;
     for(const c of g.courses){ sec=c.sections?.find(s=>s.id===sid); if(sec) break; }
     if(!sec) return {ok:false,error:'Section not found'};
-    if(eliminated[sid]) return {ok:false,error:'Section is eliminated'};
+    // Picking a ruled-out section brings it back ("rule out all, then add the one you want").
+    if(eliminated[sid]) setElim(p=>{ const n={...p}; delete n[sid]; return n; });
     const clash = checkClash(gid, sec, selected, allGroups);
     if(clash) return {ok:false,error:`Time clash with ${clash}`};
     setSelected(p=>({...p,[gid]:sid}));
@@ -148,7 +161,7 @@ export function useScheduler() {
     schedules, scheduleIdx, searchStats,
     addGroup, removeGroup, eliminateSection, restoreSection,
     selectSection, deselectSection, clearSchedule, exitBrowsing,
-    runSearch, nextSchedule, prevSchedule, applySchedule, refreshCourses,
+    runSearch, nextSchedule, prevSchedule, applySchedule, refreshCourses, eliminateMany, restoreMany,
   };
 }
 
