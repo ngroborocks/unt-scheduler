@@ -1306,7 +1306,20 @@ export default function App() {
     if (!sched.groups.length) return;
     const keys = [...new Set(sched.groups.flatMap(g => g.courses.map(c => c.key)))];
     Promise.all(keys.map(k => loadCourse(k).then(c => [k, c]).catch(() => [k, null])))
-      .then(pairs => sched.refreshCourses(Object.fromEntries(pairs.filter(([, c]) => c))));
+      .then(pairs => {
+        const fresh = Object.fromEntries(pairs.filter(([, c]) => c));
+        // The data refreshes daily: say so if a section someone picked was cancelled.
+        const gone = Object.entries(sched.selected).flatMap(([gid, sid]) => {
+          const g = sched.groups.find(x => x.groupId === gid);
+          if (!g || !g.courses.every(c => fresh[c.key])) return [];
+          const still = g.courses.some(c => fresh[c.key].sections?.some(s => s.id === sid));
+          if (still) return [];
+          const old = g.courses.flatMap(c => c.sections || []).find(s => s.id === sid);
+          return [`${g.courses.map(c => c.key).join(' / ')}${old ? ` §${old.num}` : ''}`];
+        });
+        sched.refreshCourses(fresh);
+        if (gone.length) showToast(`No longer offered: ${gone.join(', ')} — pick another section.`, 'error');
+      });
   }, [catalogInfo, sched.groups.length]);
 
   const tamsViolations = tamsMode ? validateTAMS(sched.groups, sched.selected) : [];

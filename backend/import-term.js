@@ -101,6 +101,18 @@ async function loadFeed() {
     for (const i of adapted.issues.slice(0, 5)) console.warn(`    ${i.course} §${i.section}: ${i.issue}`);
   }
 
+  // Never publish a partial download. The scraper behind the feed has produced
+  // partial files before, and with the daily refresh nobody is watching: a
+  // sudden drop of more than 20% in sections keeps the current catalog and
+  // fails loudly instead. (--allow-shrink if the drop is real, e.g. a new term.)
+  const sectionTotal = Object.values(courses).reduce((n, c) => n + (c.sections || []).length, 0);
+  if (!args.includes('--allow-shrink') && previous.termName === TERM && previous.sections &&
+      sectionTotal < previous.sections * 0.8) {
+    console.error(`❌ The feed has ${sectionTotal} sections, down from ${previous.sections} — that looks like a partial scrape.`);
+    console.error('   Keeping the current catalog. Re-run with --allow-shrink if the drop is real.');
+    process.exit(1);
+  }
+
   // Class counts for the ticker, from the raw feed — class_stats.py's logic
   // (ported in frontend/src/classStats.js; tests/ checks the two agree).
   const { termStats } = await import(require('url').pathToFileURL(CLASS_STATS).href);

@@ -11,7 +11,8 @@ unt-scheduler/
 ├── package.json            root scripts: `npm run build` (what Render runs), `npm run data`
 ├── render.yaml             Render static-site config (build: npm run build, publish: frontend/dist)
 ├── .github/workflows/
-│   └── refresh-data.yml    "Update course data" action: downloads the feed, commits catalog if changed
+│   ├── refresh-data.yml    "Update course data": DAILY (11:17 UTC) — downloads the feed, rebuilds, runs tests, commits catalog if changed → Render redeploys
+│   └── test.yml            npm test on every push/PR
 ├── frontend/               the site (Vite + React, no router)
 │   ├── .env.production     VITE_STATIC=1 → public build: no /api calls, no myUNT cookie login
 │   ├── public/
@@ -69,6 +70,7 @@ unt-scheduler/
 - Builder guarantee (`generateSchedules`): every course is placed if at all possible. Preference filters (no early/late, free days) are relaxed per course instead of dropping it (`stats.relaxed`); hard filters (ruled out, campus, TAMS online, TAMS Monday 5–6 PM seminar) and "clashes with everything" (leave-one-out search) put the course in `stats.blockedGroups` with a reason, shown above the calendar. TAMS credit totals (`SCHEDULE_WIDE`) never block picks. `tests/builder.test.mjs` checks this on every pathway.
 - Picking: "Lecture + recitation: Together / Separately" switch (`unt_pick_mode`). Separately groups a course's pairings under their lecture (`LectureGroup` in App.jsx, keyed by the first meeting's classNumber) — choices are still real pairings, so section ids and the solver are unchanged. Each course card has Rule out all / Restore all (`eliminateMany`/`restoreMany`); clicking Add on a ruled-out section restores and picks it.
 - Live seats per course: with the VSB source, adding a course calls `refreshLiveCourse()` (catalog.js) — a revalidating request (304 when unchanged), at most once a minute, then swaps in just that course.
+- Daily data refresh (`refresh-data.yml`): import-term.js refuses a feed with >20% fewer sections than the current catalog (partial scrape; `--allow-shrink` overrides), and the tests must pass before the commit. MATH 1680's exact myUNT counts are asserted only for the Oct 1 snapshot (`tests/math1680.test.mjs`); newer data gets invariant checks. If a saved pick's section disappears from the data, the app drops it on load and tells the student.
 - Visit counter: `frontend/src/analytics.js` sends one GoatCounter pixel per visit (`/`) plus a `first-visit` event once per browser. Off until `VITE_GOATCOUNTER` is set in `frontend/.env.production`; never counts localhost or Do Not Track.
 - Shuffle: each visitor gets a random seed (`unt_shuffle_seed` in localStorage). Section lists are shuffled by it, and the builder adds a stable ±`SHUFFLE_POINTS` nudge per schedule so students don't all get the same #1 (seats fill evenly). It shows in "Why it ranked here". `shuffleSeed: null` turns it off (tests).
 - Calendar export: `calendarEvents()` / `buildICS()` in `App.jsx` (RFC 5545: UID, DTSTAMP, VTIMEZONE, escaping, folding; UNTIL in UTC). The calendar grid stretches past 7 AM–9 PM and adds Sat/Sun only when a picked class needs it.
