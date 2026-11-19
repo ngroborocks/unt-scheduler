@@ -1,6 +1,6 @@
 # What to ask UNT for
 
-The registrar's Fall 2026 listing (`1268 Class Listings.xls`) gave us 12 columns.
+The registrar's Fall 2026 listing ([`data/fall-2026-class-listings.xls`](../data/fall-2026-class-listings.xls)) gave us 12 columns.
 Verified exhaustively: one sheet, 12 columns, **zero** time-shaped or day-pattern
 values anywhere in the file. The times genuinely aren't in it.
 

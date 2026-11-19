@@ -1,7 +1,7 @@
 {
   "name": "unt-scheduler-backend",
   "version": "1.0.0",
-  "description": "UNT Schedule Builder API — proxies VSB + RMP",
+  "description": "UNT Schedule Builder API — Rate My Professor proxy and data pipeline",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

@@ -20,35 +20,10 @@ app.post('/api/cookie', (req, res) => {
   res.json({ ok: true });
 });
 
-// ─── SERVE SCRAPED DATA ──────────────────────────────────────────────────────
-// If you've run scrape.js, the data is available at /api/scraped
-let scrapedData = null;
-try {
-  const scraped = require('./scraped_sections.json');
-  scrapedData = scraped;
-  console.log('    Scraped data loaded ✓ —', Object.keys(scraped).length, 'subjects');
-} catch { console.log('    No scraped_sections.json — run scrape.js to get live data'); }
-
-app.get('/api/scraped', (req, res) => {
-  if (!scrapedData) return res.json({ available: false });
-  res.json({ available: true, subjects: Object.keys(scrapedData), data: scrapedData });
-});
-
 // ─── SECTIONS PROXY (optional - frontend uses static data as fallback) ────────
 app.get('/api/sections', async (req, res) => {
   const { subject, course } = req.query;
   if (!subject || !course) return res.status(400).json({ error: 'subject and course required' });
-
-  // Serve from scraped data if available
-  if (scrapedData) {
-    const subjectData = scrapedData[subject.toUpperCase()] || [];
-    const courseSections = subjectData.filter(s =>
-      s.course === course || s.num?.startsWith(course) || s.crn === course
-    );
-    if (courseSections.length) {
-      return res.json({ sections: courseSections, source: 'scraped' });
-    }
-  }
 
   if (!PS_COOKIE) return res.json({ sections: [], source: 'no-cookie' });
 

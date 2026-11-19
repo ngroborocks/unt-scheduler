@@ -37,6 +37,14 @@
 const fs   = require('fs');
 const path = require('path');
 
+// Load backend/.env into process.env (real environment variables win).
+try {
+  for (const line of fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*)$/);
+    if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].trim().replace(/^["']|["']$/g, '');
+  }
+} catch {}
+
 const HOST        = 'https://my.unt.edu';
 const SITE        = process.env.PS_SITE        || 'ps_6';   // psc/<site>/ — varies per session
 const INSTITUTION = process.env.INSTITUTION    || 'NT752';

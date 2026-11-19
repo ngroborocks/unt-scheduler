@@ -2,8 +2,7 @@
 
 Everything on my.unt.edu sits behind your login, so this has to run on your
 machine with your session. Follow this top to bottom; it takes about 10 minutes.
-If you get stuck, the "If it goes wrong" section at the bottom is written so you
-can paste a step straight to Claude and get help.
+If you get stuck, see "If it goes wrong" at the bottom.
 
 ---
 
@@ -123,8 +122,7 @@ Go back to my.unt.edu and **sign out**. That invalidates the cookie you copied.
 
 ## If it goes wrong
 
-Each of these is a complete description of a problem — paste one to Claude along
-with what you saw, and it's enough to work from.
+Each of these describes a problem and how to fix it.
 
 **"No session cookie"**
 > `backend/.env` doesn't exist, or its `PS_COOKIE=` line is missing/misspelled.

@@ -1,0 +1,12 @@
+{
+  "name": "unt-schedule-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Conflict-free class schedule builder for UNT, with Rate My Professor ratings",
+  "scripts": {
+    "start": "node start.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
